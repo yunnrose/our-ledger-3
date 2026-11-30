@@ -230,8 +230,8 @@
         type="button"
         class="rpg-btn rpg-btn-wood px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0"
       >
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white shadow-sm"></span>
-        <span>同步狀態</span>
+        <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-white shadow-sm animate-pulse"></span>
+        <span id="syncHeaderLabel">同步狀態</span>
       </button>
     </header>
 
@@ -343,13 +343,13 @@
           </svg>
         </div>
 
-        <!-- 天秤核心結論文字（嚴格套用確認文案） -->
+        <!-- 天秤核心結論文字 -->
         <div class="text-center mt-1 bg-[#FFF8EB] border border-[#EBD6B3] rounded-2xl py-2.5 px-3">
-          <p id="scaleMainText" class="text-base sm:text-lg font-extrabold text-[#B85D00]">
-            Benson 需給 佩筠 $1,240 才能平衡
+          <p id="scaleMainText" class="text-base sm:text-lg font-extrabold text-[#2B8A3E]">
+            ✨ 目前兩邊完全平衡
           </p>
           <p id="scaleSubText" class="text-xs font-bold text-[#8C6D53] mt-0.5">
-            本關未結算 4 筆
+            正在讀取雲端紀錄...
           </p>
         </div>
       </section>
@@ -363,7 +363,7 @@
         >
           <span class="flex items-center gap-2">
             <span class="text-base">📜</span>
-            <span id="pendingDraftBtnText">還有 2 筆待補</span>
+            <span id="pendingDraftBtnText">還有 0 筆待補</span>
           </span>
           <span class="text-xs bg-white/70 px-2.5 py-1 rounded-full text-[#6E472B]">點我補金額 ➔</span>
         </button>
@@ -412,10 +412,10 @@
         </div>
 
         <h2 id="settleStatusTitle" class="text-lg sm:text-xl font-extrabold text-[#4A3525] mt-1">
-          Benson 需給 佩筠 $1,240 才能平衡
+          ✨ 目前兩邊完全平衡
         </h2>
         <p id="settleStatusSub" class="text-xs font-semibold text-[#8C6D53] mt-1">
-          共 4 筆未結算紀錄 · 達成平衡或完成轉帳封存即算過關！
+          達成平衡或完成轉帳封存即算過關！
         </p>
 
         <button
@@ -435,13 +435,13 @@
             <h3 id="baseLevelHeading" class="text-base font-extrabold text-[#4A3525] mt-0.5">基地 Lv.1 · 暖心咖啡角</h3>
           </div>
           <span id="baseEnergyText" class="text-xs font-extrabold text-[#6E472B] bg-[#FFF3D6] border border-[#E5C17B] px-2.5 py-1 rounded-xl shrink-0">
-            45 / 100 EXP
+            0 / 100 EXP
           </span>
         </div>
 
         <!-- 糖果斜紋經驗條 -->
         <div class="w-full h-3.5 rounded-full bg-[#F2E5D0] border-2 border-[#DFC49B] overflow-hidden my-3">
-          <div id="baseEnergyBar" class="candy-bar h-full bg-gradient-to-r from-[#52B788] to-[#38B000] rounded-full transition-all duration-500" style="width: 45%"></div>
+          <div id="baseEnergyBar" class="candy-bar h-full bg-gradient-to-r from-[#52B788] to-[#38B000] rounded-full transition-all duration-500" style="width: 8%"></div>
         </div>
 
         <p class="text-[11px] font-bold text-[#8C6D53] mb-3">
@@ -498,7 +498,7 @@
       <section class="rpg-card p-4 sm:p-5">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
-            <h3 id="selectedDateHeading" class="text-sm font-extrabold text-[#4A3525]">2026-11-30 冒險日誌</h3>
+            <h3 id="selectedDateHeading" class="text-sm font-extrabold text-[#4A3525]">冒險日誌</h3>
             <span id="selectedDateTotal" class="text-xs font-extrabold text-[#C87D00]">當日小計 $0</span>
           </div>
           <button
@@ -766,34 +766,34 @@
     <div class="modal-bounce rpg-card relative z-10 w-full max-w-sm p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-[#4A3525] flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          <span id="syncModalDot" class="w-3 h-3 rounded-full bg-amber-400"></span>
           <span>同步狀態</span>
         </h3>
         <button id="closeSyncModalBtn" type="button" class="text-xs font-bold text-[#8C6D53] px-2.5 py-1 rounded-lg bg-[#F5E9D4]">關閉</button>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-[#FFF8EB] border border-[#E5CFAF] space-y-2 text-xs font-bold text-[#5C4330]">
-        <div class="flex justify-between">
-          <span class="text-[#8C6D53]">本機冒險存檔</span>
-          <span class="text-[#2B8A3E]">已啟用（即時儲存）</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-[#8C6D53]">雲端即時同步</span>
+          <span id="syncConnText" class="text-[#B86B14] text-right">連線中...</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-[#8C6D53]">雙人雲端同步</span>
-          <span class="text-[#B86B14]">Firebase 待接通</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-[#8C6D53]">讀取資料路徑</span>
+          <span id="syncPathText" class="text-[#2B8A3E] font-mono text-right">/transactions</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-[#8C6D53]">共鳴協作規則</span>
-          <span>無需雙方確認 · 記完即算</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-[#8C6D53]">目前雲端筆數</span>
+          <span id="syncCountText">0 筆</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-[#8C6D53]">防覆蓋保護</span>
+          <span class="text-[#2B8A3E]">已啟用（單筆局部更新）</span>
         </div>
       </div>
 
-      <button
-        id="resetDemoBtn"
-        type="button"
-        class="rpg-btn rpg-btn-wood w-full py-2.5 px-3 rounded-2xl text-xs font-extrabold"
-      >
-        🔄 重置示範冒險資料
-      </button>
+      <p class="text-[11px] font-semibold text-[#8C6D53] leading-relaxed">
+        本頁直接連線至你原有的 <code class="px-1 py-0.5 rounded bg-[#F5E9D4]">transactions</code> 節點，僅讀取與單筆更新，絕不覆蓋現有資料庫。
+      </p>
     </div>
   </div>
 
@@ -831,10 +831,39 @@
     </div>
   </div>
 
-  <script>
-    // ==================== 狀態與常數定義 ====================
-    const STORAGE_KEY = 'our_ledger_3_cute_rpg_v2';
-    const TODAY_STR = '2026-11-30';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, set, update, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // ==================== Firebase 設定（直接讀取你原有的 /transactions 與 /logs） ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCvfXVdNOysJCKVCTdstPFYg_cFSCWAwxE",
+      authDomain: "our-ledger-2.firebaseapp.com",
+      databaseURL: "https://our-ledger-2-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "our-ledger-2",
+      storageBucket: "our-ledger-2.firebasestorage.app",
+      messagingSenderId: "982797524967",
+      appId: "1:982797524967:web:36a0f070f8ccc1ec7e6742",
+      measurementId: "G-SRTQXF9HP3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // 鎖定原有資料路徑，絕不覆蓋根目錄或灌入假資料
+    const TX_PATH = "transactions";
+    const LOGS_PATH = "logs";
+    const SETTLEMENTS_PATH = "settlements";
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    const TODAY_STR = getTodayISO();
 
     const BASE_MODULES = [
       { level: 1, icon: '☕', name: '暖心咖啡角', desc: '早晨手沖與甜點補給站', reqEnergy: 0 },
@@ -844,111 +873,20 @@
       { level: 5, icon: '🧳', name: '環遊世界行李箱', desc: '雙人遠征與長期夢想里程碑', reqEnergy: 520 }
     ];
 
-    function createInitialState() {
-      return {
-        expenses: [
-          {
-            id: 'exp_101',
-            title: '全聯週末採買',
-            amount: null,
-            paidBy: '佩筠',
-            splitMode: 'split_equal',
-            category: '居家',
-            tags: ['生活補給'],
-            date: '2026-11-30',
-            note: '發票在袋子裡，晚點補金額',
-            status: 'draft',
-            settlementId: null,
-            cheers: 1,
-            logs: ['佩筠 建立待補（平分）· 14:20']
-          },
-          {
-            id: 'exp_102',
-            title: '高鐵車票預訂',
-            amount: null,
-            paidBy: 'Benson',
-            splitMode: 'split_equal',
-            category: '交通',
-            tags: ['台中行'],
-            date: '2026-11-30',
-            note: '確認班次後補金額',
-            status: 'draft',
-            settlementId: null,
-            cheers: 0,
-            logs: ['Benson 建立待補（平分）· 11:05']
-          },
-          {
-            id: 'exp_103',
-            title: '內湖居酒屋晚餐',
-            amount: 1680,
-            paidBy: '佩筠',
-            splitMode: 'split_equal',
-            category: '餐飲',
-            tags: ['約會'],
-            date: '2026-11-29',
-            note: '串燒與生啤',
-            status: 'active',
-            settlementId: null,
-            cheers: 2,
-            logs: ['佩筠 建立（平分）· 21:15']
-          },
-          {
-            id: 'exp_104',
-            title: '遊戲手把充電座',
-            amount: 890,
-            paidBy: '佩筠',
-            splitMode: 'benson_only',
-            category: '娛樂',
-            tags: [],
-            date: '2026-11-28',
-            note: '順路幫買',
-            status: 'active',
-            settlementId: null,
-            cheers: 1,
-            logs: ['佩筠 建立（全算benson的）· 18:40']
-          },
-          {
-            id: 'exp_105',
-            title: '手沖咖啡豆與鮮奶',
-            amount: 980,
-            paidBy: 'Benson',
-            splitMode: 'split_equal',
-            category: '餐飲',
-            tags: [],
-            date: '2026-11-27',
-            note: '',
-            status: 'active',
-            settlementId: null,
-            cheers: 1,
-            logs: ['Benson 建立（平分）· 16:10']
-          },
-          {
-            id: 'exp_106',
-            title: '香氛蠟燭補充瓶',
-            amount: 620,
-            paidBy: 'Benson',
-            splitMode: 'peiyun_only',
-            category: '居家',
-            tags: [],
-            date: '2026-11-25',
-            note: '',
-            status: 'active',
-            settlementId: null,
-            cheers: 1,
-            logs: ['Benson 建立（全算佩筠的）· 19:05']
-          }
-        ],
-        settlements: [],
-        bonusEnergy: 0
-      };
-    }
+    let appState = {
+      expenses: [],
+      settlements: [],
+      rawLogs: [],
+      isCloudConnected: false,
+      hasLoadedCloud: false
+    };
 
-    let appState = loadState();
     let activeTab = 'scale';
     let activeFilter = 'all';
     let searchQuery = '';
-    let calendarViewYear = 2026;
-    let calendarViewMonth = 10; // 10 = 11月
+    const nowDateObj = new Date();
+    let calendarViewYear = nowDateObj.getFullYear();
+    let calendarViewMonth = nowDateObj.getMonth();
     let selectedCalendarDate = TODAY_STR;
 
     // 記帳抽屜表單狀態
@@ -964,25 +902,176 @@
     // 刪除待確認 ID
     let pendingDeleteExpenseId = null;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.expenses) || !Array.isArray(parsed.settlements)) {
-          return createInitialState();
-        }
-        return parsed;
-      } catch (e) {
-        return createInitialState();
-      }
+    // ==================== 舊版 transactions 資料相容轉換 ====================
+    function normalizePayer(rawPayer) {
+      const s = String(rawPayer || '').toLowerCase();
+      if (s.includes('benson') || s.includes('男')) return 'Benson';
+      return '佩筠';
     }
 
-    function saveState() {
+    function normalizeSplitMode(rawSplit) {
+      const s = String(rawSplit || '').toLowerCase();
+      if (s === 'benson_only' || s === 'benson' || s.includes('全算benson') || s.includes('for_benson')) {
+        return 'benson_only';
+      }
+      if (s === 'peiyun_only' || s === 'peiyun' || s.includes('全算佩筠') || s.includes('for_peiyun')) {
+        return 'peiyun_only';
+      }
+      return 'split_equal';
+    }
+
+    function normalizeDate(rawDate, createdAt) {
+      if (typeof rawDate === 'string' && /^\d{4}-\d{2}-\d{2}/.test(rawDate)) {
+        return rawDate.slice(0, 10);
+      }
+      if (typeof rawDate === 'string' && /^\d{4}\/\d{2}\/\d{2}/.test(rawDate)) {
+        return rawDate.slice(0, 10).replace(/\//g, '-');
+      }
+      if (createdAt) {
+        const d = new Date(createdAt);
+        if (!isNaN(d.getTime())) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+      return TODAY_STR;
+    }
+
+    function normalizeTransactionFromCloud(id, raw) {
+      const obj = raw || {};
+      const title = obj.title || obj.item || obj.name || obj.description || '未命名消費';
+      const rawAmt = obj.amount !== undefined ? obj.amount : obj.price;
+      const numericAmt = rawAmt !== null && rawAmt !== undefined && rawAmt !== '' ? Math.round(Number(rawAmt)) : null;
+
+      let status = obj.status || 'active';
+      if (obj.isVoid || obj.voided || status === 'void') {
+        status = 'void';
+      } else if (status === 'draft' || status === 'pending' || numericAmt === null || isNaN(numericAmt) || numericAmt <= 0) {
+        status = 'draft';
+      } else {
+        status = 'active';
+      }
+
+      const paidBy = normalizePayer(obj.paidBy || obj.payer || obj.whoPaid);
+      const splitMode = normalizeSplitMode(obj.splitMode || obj.split || obj.splitType);
+      const date = normalizeDate(obj.date || obj.txDate, obj.createdAt || obj.timestamp);
+      const tags = Array.isArray(obj.tags) ? obj.tags : [];
+      const logs = Array.isArray(obj.logs) ? obj.logs : [];
+
+      return {
+        id,
+        title,
+        amount: status === 'draft' ? null : numericAmt,
+        paidBy,
+        splitMode,
+        category: obj.category || '餐飲',
+        tags,
+        date,
+        note: obj.note || obj.memo || '',
+        status,
+        settlementId: obj.settlementId || (obj.settled ? 'legacy_settled' : null),
+        cheers: Number(obj.cheers) || 0,
+        logs,
+        createdAt: Number(obj.createdAt || obj.timestamp) || 0,
+        _raw: obj
+      };
+    }
+
+    // ==================== 即時監聽 Firebase /transactions 與 /settlements ====================
+    function initFirebaseSync() {
+      const connectedRef = ref(db, ".info/connected");
+      onValue(connectedRef, (snap) => {
+        appState.isCloudConnected = Boolean(snap.val());
+        updateSyncIndicatorUI();
+      });
+
+      const txRef = ref(db, TX_PATH);
+      onValue(
+        txRef,
+        (snapshot) => {
+          const val = snapshot.val();
+          const list = [];
+          if (val && typeof val === 'object') {
+            Object.entries(val).forEach(([key, item]) => {
+              if (item && typeof item === 'object') {
+                list.push(normalizeTransactionFromCloud(key, item));
+              }
+            });
+          }
+          // 依日期與建立時間新到舊排序
+          list.sort((a, b) => {
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+
+          appState.expenses = list;
+          appState.hasLoadedCloud = true;
+          updateSyncIndicatorUI();
+          renderAll();
+        },
+        (error) => {
+          console.error("Firebase 讀取 transactions 失敗:", error);
+          updateSyncIndicatorUI(error.message);
+          showToast("讀取雲端資料庫失敗，請檢查 Firebase 規則權限");
+        }
+      );
+
+      const settlementsRef = ref(db, SETTLEMENTS_PATH);
+      onValue(settlementsRef, (snapshot) => {
+        const val = snapshot.val();
+        const list = [];
+        if (val && typeof val === 'object') {
+          Object.entries(val).forEach(([key, item]) => {
+            if (item && typeof item === 'object') {
+              list.push({ id: key, ...item });
+            }
+          });
+        }
+        list.sort((a, b) => (Number(a.stageNo) || 0) - (Number(b.stageNo) || 0));
+        appState.settlements = list;
+        renderAll();
+      });
+    }
+
+    function updateSyncIndicatorUI(errMsg = '') {
+      const dot = document.getElementById('syncDot');
+      const modalDot = document.getElementById('syncModalDot');
+      const headerLabel = document.getElementById('syncHeaderLabel');
+      const connText = document.getElementById('syncConnText');
+      const countText = document.getElementById('syncCountText');
+
+      if (errMsg) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 border border-white shadow-sm';
+        modalDot.className = 'w-3 h-3 rounded-full bg-rose-500';
+        headerLabel.textContent = '同步異常';
+        connText.textContent = '連線失敗';
+        connText.className = 'text-rose-600 text-right';
+      } else if (appState.isCloudConnected && appState.hasLoadedCloud) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white shadow-sm';
+        modalDot.className = 'w-3 h-3 rounded-full bg-emerald-500';
+        headerLabel.textContent = '同步狀態';
+        connText.textContent = '🟢 雲端即時同步中';
+        connText.className = 'text-[#2B8A3E] text-right';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 border border-white shadow-sm animate-pulse';
+        modalDot.className = 'w-3 h-3 rounded-full bg-amber-400';
+        headerLabel.textContent = '連線中...';
+        connText.textContent = '正在連線 Firebase...';
+        connText.className = 'text-[#B86B14] text-right';
+      }
+      countText.textContent = `${appState.expenses.length} 筆`;
+    }
+
+    function appendCloudLog(message) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const logListRef = ref(db, LOGS_PATH);
+        const newLogRef = push(logListRef);
+        set(newLogRef, {
+          message,
+          timestamp: Date.now(),
+          timeStr: nowFullDateTimeStr()
+        });
       } catch (e) {
-        showToast('本機存檔寫入失敗，請檢查瀏覽器空間');
+        // 忽略日誌寫入錯誤不影響主流程
       }
     }
 
@@ -1002,6 +1091,11 @@
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}/${m}/${day} ${nowTimeStr()}`;
+    }
+
+    function generateTxId() {
+      const rand = Math.random().toString(36).substring(2, 6);
+      return `tx_${Date.now()}_${rand}`;
     }
 
     function evaluateMathExpression(expr) {
@@ -1065,7 +1159,7 @@
     function calculateBaseProgress() {
       const validCount = appState.expenses.filter((e) => e.status === 'active').length;
       const settledWins = appState.settlements.length;
-      const totalEnergy = validCount * 15 + settledWins * 50 + (Number(appState.bonusEnergy) || 0);
+      const totalEnergy = validCount * 15 + settledWins * 50;
 
       let currentModule = BASE_MODULES[0];
       let nextModule = null;
@@ -1112,7 +1206,6 @@
 
       document.getElementById('splitCapsuleLabel').textContent = getSplitModeLabel(formSplitMode, amt);
 
-      // 分類膠囊外觀更新
       document.querySelectorAll('.cat-capsule').forEach((btn) => {
         const isSelected = btn.dataset.cat === formCategory;
         btn.className = isSelected
@@ -1159,7 +1252,11 @@
       const mainTextEl = document.getElementById('scaleMainText');
       const subTextEl = document.getElementById('scaleSubText');
 
-      if (bal.amount > 0) {
+      if (!appState.hasLoadedCloud) {
+        mainTextEl.textContent = '✨ 正在同步雲端資料...';
+        mainTextEl.className = 'text-base sm:text-lg font-extrabold text-[#8C6D53]';
+        subTextEl.textContent = '讀取 /transactions 中';
+      } else if (bal.amount > 0) {
         mainTextEl.textContent = `${bal.from} 需給 ${bal.to} ${formatMoney(bal.amount)} 才能平衡`;
         mainTextEl.className = 'text-base sm:text-lg font-extrabold text-[#B85D00]';
         subTextEl.textContent = `本關未結算 ${bal.count} 筆`;
@@ -1169,7 +1266,6 @@
         subTextEl.textContent = `本關未結算 ${bal.count} 筆`;
       }
 
-      // 待補按鈕
       const drafts = appState.expenses.filter((e) => e.status === 'draft');
       const draftWrap = document.getElementById('pendingDraftActionWrap');
       if (drafts.length > 0) {
@@ -1179,7 +1275,6 @@
         draftWrap.classList.add('hidden');
       }
 
-      // 篩選按鈕
       document.querySelectorAll('.filter-pill').forEach((btn) => {
         const isCurrent = btn.dataset.filter === activeFilter;
         btn.className = isCurrent
@@ -1201,6 +1296,15 @@
       });
 
       const feedEl = document.getElementById('expenseFeed');
+      if (!appState.hasLoadedCloud) {
+        feedEl.innerHTML = `
+          <div class="card-pop rpg-card p-8 text-center text-sm font-bold text-[#8C6D53]">
+            正在從 Firebase 載入你們的歷史帳目...
+          </div>
+        `;
+        return;
+      }
+
       if (filtered.length === 0) {
         feedEl.innerHTML = `
           <div class="card-pop rpg-card p-8 text-center text-sm font-bold text-[#8C6D53]">
@@ -1436,7 +1540,6 @@
 
       document.getElementById('calendarGrid').innerHTML = cellsHTML;
 
-      // 渲染選取日期明細（支援新增、修改、刪除）
       const dayRecords = appState.expenses.filter((e) => e.date === selectedCalendarDate && e.status !== 'void');
       const daySum = dayRecords
         .filter((e) => e.status === 'active')
@@ -1495,7 +1598,7 @@
       }
     }
 
-    // ==================== 待補視窗渲染 ====================
+    // ==================== 待補視窗渲染與雲端單筆更新 ====================
     function openPendingModal() {
       renderPendingModalList();
       document.getElementById('pendingModal').classList.remove('hidden');
@@ -1562,7 +1665,7 @@
         .join('');
     }
 
-    window.completePendingItem = function (id) {
+    window.completePendingItem = async function (id) {
       const inputEl = document.getElementById(`pending_amt_${id}`);
       if (!inputEl) return;
       const evaluated = evaluateMathExpression(inputEl.value);
@@ -1575,29 +1678,34 @@
       const exp = appState.expenses.find((e) => e.id === id);
       if (!exp) return;
 
-      exp.amount = evaluated;
-      exp.status = 'active';
-      exp.logs.push(`補上金額 ${formatMoney(evaluated)} · ${nowTimeStr()}`);
-      appState.bonusEnergy = (appState.bonusEnergy || 0) + 5;
+      const updatedLogs = [...(exp.logs || []), `補上金額 ${formatMoney(evaluated)} · ${nowTimeStr()}`];
 
-      saveState();
-      renderAll();
-      showToast(`✨ 「${exp.title}」已補齊 ${formatMoney(evaluated)}（+20 EXP）`);
+      try {
+        await update(ref(db, `${TX_PATH}/${id}`), {
+          amount: evaluated,
+          status: 'active',
+          logs: updatedLogs
+        });
+        appendCloudLog(`補上金額「${exp.title}」${formatMoney(evaluated)}`);
+        showToast(`✨ 「${exp.title}」已補齊 ${formatMoney(evaluated)}（+20 EXP）`);
 
-      const remaining = appState.expenses.filter((e) => e.status === 'draft').length;
-      if (remaining === 0) {
-        setTimeout(closePendingModal, 550);
+        const remaining = appState.expenses.filter((e) => e.status === 'draft' && e.id !== id).length;
+        if (remaining === 0) {
+          setTimeout(closePendingModal, 500);
+        }
+      } catch (err) {
+        showToast('雲端更新失敗，請稍後再試');
       }
     };
 
     // ==================== 小計算機彈窗控制 ====================
-    function openCalcForTarget(inputElementId) {
+    window.openCalcForTarget = function (inputElementId) {
       calcTargetInput = document.getElementById(inputElementId);
       const existing = calcTargetInput ? String(calcTargetInput.value || '').trim() : '';
       calcExpression = /^[0-9+\-*/().\s×÷]+$/.test(existing) ? existing : '';
       updateCalcDisplay();
       document.getElementById('calcModal').classList.remove('hidden');
-    }
+    };
 
     function closeCalcModal() {
       document.getElementById('calcModal').classList.add('hidden');
@@ -1637,8 +1745,8 @@
       closeCalcModal();
     });
 
-    // ==================== 互動操作 ====================
-    function switchTab(tabName) {
+    // ==================== 互動操作（單筆局部寫入 Firebase，不覆蓋整包資料庫） ====================
+    window.switchTab = function (tabName) {
       activeTab = tabName;
       ['scale', 'base', 'calendar'].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
@@ -1651,7 +1759,7 @@
           : 'nav-tab-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[#A0846B] hover:text-[#6E472B] font-bold transition';
       });
       renderAll();
-    }
+    };
 
     function openEntryDrawer(options = {}) {
       const { expense = null, presetDate = null } = options;
@@ -1696,7 +1804,7 @@
       document.getElementById('deleteConfirmModal').classList.remove('hidden');
     };
 
-    function saveExpenseFromDrawer(asDraft) {
+    async function saveExpenseFromDrawer(asDraft) {
       const title = document.getElementById('fieldTitle').value.trim() || '日常消費';
       const rawAmt = document.getElementById('fieldAmount').value.trim();
       const evaluatedAmt = evaluateMathExpression(rawAmt);
@@ -1716,76 +1824,78 @@
           ? '全算benson的'
           : '全算佩筠的';
 
-      if (editingExpenseId) {
-        const target = appState.expenses.find((e) => e.id === editingExpenseId);
-        if (target) {
-          const wasDraft = target.status === 'draft';
-          target.title = title;
-          target.amount = asDraft ? (evaluatedAmt || null) : evaluatedAmt;
-          target.paidBy = formPaidBy;
-          target.splitMode = formSplitMode;
-          target.category = formCategory;
-          target.date = date;
-          target.tags = tags;
-          target.note = note;
-          target.status = asDraft ? 'draft' : 'active';
-          target.logs.push(
+      try {
+        if (editingExpenseId) {
+          const target = appState.expenses.find((e) => e.id === editingExpenseId);
+          const prevLogs = target && Array.isArray(target.logs) ? target.logs : [];
+          const newLog = asDraft
+            ? `修改待補（${splitLabel}）· ${nowTimeStr()}`
+            : `修改紀錄 ${formatMoney(evaluatedAmt)}（${splitLabel}）· ${nowTimeStr()}`;
+
+          await update(ref(db, `${TX_PATH}/${editingExpenseId}`), {
+            title,
+            amount: asDraft ? (evaluatedAmt || null) : evaluatedAmt,
+            paidBy: formPaidBy,
+            splitMode: formSplitMode,
+            category: formCategory,
+            date,
+            tags,
+            note,
+            status: asDraft ? 'draft' : 'active',
+            logs: [...prevLogs, newLog]
+          });
+          appendCloudLog(`修改紀錄「${title}」`);
+          showToast(asDraft ? `已更新待補「${title}」` : `✅ 已更新「${title}」${formatMoney(evaluatedAmt)}`);
+        } else {
+          const newId = generateTxId();
+          const newRecord = {
+            id: newId,
+            title,
+            amount: asDraft ? (evaluatedAmt || null) : evaluatedAmt,
+            paidBy: formPaidBy,
+            splitMode: formSplitMode,
+            category: formCategory,
+            tags,
+            date,
+            note,
+            status: asDraft ? 'draft' : 'active',
+            settlementId: null,
+            cheers: 0,
+            createdAt: Date.now(),
+            logs: [
+              asDraft
+                ? `${formPaidBy} 建立待補（${splitLabel}）· ${nowTimeStr()}`
+                : `${formPaidBy} 建立（${splitLabel}）· ${nowTimeStr()}`
+            ]
+          };
+          await set(ref(db, `${TX_PATH}/${newId}`), newRecord);
+          appendCloudLog(`${formPaidBy} 新增「${title}」${asDraft ? '(待補)' : formatMoney(evaluatedAmt)}`);
+          showToast(
             asDraft
-              ? `修改待補（${splitLabel}）· ${nowTimeStr()}`
-              : `修改紀錄 ${formatMoney(evaluatedAmt)}（${splitLabel}）· ${nowTimeStr()}`
+              ? `📜 已存為待補「${title}」`
+              : `✨ 已登錄「${title}」${formatMoney(evaluatedAmt)}（+15 EXP）`
           );
-          if (wasDraft && !asDraft) {
-            appState.bonusEnergy = (appState.bonusEnergy || 0) + 5;
+        }
+
+        if (activeTab === 'calendar') {
+          selectedCalendarDate = date;
+          const parts = date.split('-');
+          if (parts.length === 3) {
+            calendarViewYear = Number(parts[0]);
+            calendarViewMonth = Number(parts[1]) - 1;
           }
         }
-        showToast(asDraft ? `已更新待補「${title}」` : `✅ 已更新「${title}」${formatMoney(evaluatedAmt)}`);
-      } else {
-        const newExp = {
-          id: 'exp_' + Date.now(),
-          title,
-          amount: asDraft ? (evaluatedAmt || null) : evaluatedAmt,
-          paidBy: formPaidBy,
-          splitMode: formSplitMode,
-          category: formCategory,
-          tags,
-          date,
-          note,
-          status: asDraft ? 'draft' : 'active',
-          settlementId: null,
-          cheers: 0,
-          logs: [
-            asDraft
-              ? `${formPaidBy} 建立待補（${splitLabel}）· ${nowTimeStr()}`
-              : `${formPaidBy} 建立（${splitLabel}）· ${nowTimeStr()}`
-          ]
-        };
-        appState.expenses.unshift(newExp);
-        showToast(
-          asDraft
-            ? `📜 已存為待補「${title}」`
-            : `✨ 已登錄「${title}」${formatMoney(evaluatedAmt)}（+15 EXP）`
-        );
-      }
 
-      // 若在月曆新增或修改到別的日期，同步把月曆選取日期切過去方便查看
-      if (activeTab === 'calendar') {
-        selectedCalendarDate = date;
-        const parts = date.split('-');
-        if (parts.length === 3) {
-          calendarViewYear = Number(parts[0]);
-          calendarViewMonth = Number(parts[1]) - 1;
-        }
+        closeEntryDrawer();
+      } catch (err) {
+        console.error(err);
+        showToast('儲存到雲端失敗，請檢查網路或資料庫規則');
       }
-
-      saveState();
-      closeEntryDrawer();
-      renderAll();
     }
 
-    window.cheerExpense = function (id, evt) {
+    window.cheerExpense = async function (id, evt) {
       const exp = appState.expenses.find((e) => e.id === id);
       if (!exp) return;
-      exp.cheers = (exp.cheers || 0) + 1;
 
       if (evt && typeof evt.clientX === 'number') {
         const heart = document.createElement('span');
@@ -1797,30 +1907,42 @@
         setTimeout(() => heart.remove(), 780);
       }
 
-      saveState();
-      renderAll();
+      try {
+        await update(ref(db, `${TX_PATH}/${id}`), {
+          cheers: (Number(exp.cheers) || 0) + 1
+        });
+      } catch (e) {
+        // 忽略喝采寫入誤差
+      }
     };
 
-    window.toggleVoidExpense = function (id) {
+    window.toggleVoidExpense = async function (id) {
       const exp = appState.expenses.find((e) => e.id === id);
       if (!exp || exp.settlementId) return;
-      if (exp.status === 'void') {
-        exp.status = exp.amount && exp.amount > 0 ? 'active' : 'draft';
-        exp.logs.push(`復原紀錄 · ${nowTimeStr()}`);
-        showToast(`已復原「${exp.title}」`);
-      } else {
-        exp.status = 'void';
-        exp.logs.push(`作廢 · ${nowTimeStr()}`);
-        showToast(`已作廢「${exp.title}」，隨時可復原`);
+
+      const isCurrentlyVoid = exp.status === 'void';
+      const nextStatus = isCurrentlyVoid
+        ? (exp.amount && exp.amount > 0 ? 'active' : 'draft')
+        : 'void';
+      const logLine = isCurrentlyVoid ? `復原紀錄 · ${nowTimeStr()}` : `作廢 · ${nowTimeStr()}`;
+
+      try {
+        await update(ref(db, `${TX_PATH}/${id}`), {
+          status: nextStatus,
+          logs: [...(exp.logs || []), logLine]
+        });
+        showToast(isCurrentlyVoid ? `已復原「${exp.title}」` : `已作廢「${exp.title}」，隨時可復原`);
+      } catch (e) {
+        showToast('狀態更新失敗，請稍後再試');
       }
-      saveState();
-      renderAll();
     };
 
     window.selectCalendarDay = function (dateStr) {
       selectedCalendarDate = dateStr;
       renderCalendarTab();
     };
+
+    window.openPendingModal = openPendingModal;
 
     function launchVictoryConfetti() {
       const colors = ['#FF7B9C', '#4EA8DE', '#FFB703', '#38B000', '#9B5DE5'];
@@ -1862,17 +1984,14 @@
 
     document.getElementById('headerBasePill').addEventListener('click', () => switchTab('base'));
 
-    // 待補獨立按鈕 -> 直接跳出視窗顯示待補紀錄卡片進行修改
     document.getElementById('pendingDraftBtn').addEventListener('click', openPendingModal);
     document.getElementById('closePendingModalBtn').addEventListener('click', closePendingModal);
     document.getElementById('pendingModalBackdrop').addEventListener('click', closePendingModal);
 
-    // 小計算機開關
     document.getElementById('openCalcBtn').addEventListener('click', () => openCalcForTarget('fieldAmount'));
     document.getElementById('closeCalcModalBtn').addEventListener('click', closeCalcModal);
     document.getElementById('calcModalBackdrop').addEventListener('click', closeCalcModal);
 
-    // 篩選列
     document.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
@@ -1880,7 +1999,6 @@
       });
     });
 
-    // 搜尋框
     const searchInputEl = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     searchInputEl.addEventListener('input', (e) => {
@@ -1895,7 +2013,6 @@
       renderScaleTab();
     });
 
-    // 記帳抽屜開關與膠囊互動
     document.getElementById('openEntryDrawerBtn').addEventListener('click', () => {
       const preset = activeTab === 'calendar' ? selectedCalendarDate : TODAY_STR;
       openEntryDrawer({ presetDate: preset });
@@ -1906,7 +2023,6 @@
     document.getElementById('closeEntryDrawerBtn').addEventListener('click', closeEntryDrawer);
     document.getElementById('entryBackdrop').addEventListener('click', closeEntryDrawer);
 
-    // 常用快速品項膠囊
     document.querySelectorAll('.quick-title-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.getElementById('fieldTitle').value = btn.dataset.quickTitle;
@@ -1916,13 +2032,11 @@
       });
     });
 
-    // 出資方膠囊切換
     document.getElementById('payerCapsuleBtn').addEventListener('click', () => {
       formPaidBy = formPaidBy === '佩筠' ? 'Benson' : '佩筠';
       updateDrawerCapsulesUI();
     });
 
-    // 分帳模式膠囊切換（平分 -> 全算benson的 -> 全算佩筠的）
     document.getElementById('splitCapsuleBtn').addEventListener('click', () => {
       const order = ['split_equal', 'benson_only', 'peiyun_only'];
       const nextIdx = (order.indexOf(formSplitMode) + 1) % order.length;
@@ -1930,7 +2044,6 @@
       updateDrawerCapsulesUI();
     });
 
-    // 分類膠囊切換
     document.querySelectorAll('.cat-capsule').forEach((btn) => {
       btn.addEventListener('click', () => {
         formCategory = btn.dataset.cat;
@@ -1943,7 +2056,7 @@
     document.getElementById('saveDraftBtn').addEventListener('click', () => saveExpenseFromDrawer(true));
     document.getElementById('saveSubmitBtn').addEventListener('click', () => saveExpenseFromDrawer(false));
 
-    // 結算通關流程
+    // 結算通關流程（只對未結算交易標記 settlementId 並寫入 settlements 快照）
     document.getElementById('settleNowBtn').addEventListener('click', () => {
       const bal = calculateUnsettledBalance();
       if (bal.count === 0) {
@@ -1967,7 +2080,7 @@
       document.getElementById('settleConfirmModal').classList.add('hidden');
     });
 
-    document.getElementById('confirmSettleBtn').addEventListener('click', () => {
+    document.getElementById('confirmSettleBtn').addEventListener('click', async () => {
       const bal = calculateUnsettledBalance();
       if (bal.count === 0) {
         document.getElementById('settleConfirmModal').classList.add('hidden');
@@ -1978,38 +2091,46 @@
       const settleId = 'settle_' + Date.now();
       const settledAt = nowFullDateTimeStr();
 
-      appState.expenses.forEach((e) => {
-        if (e.status === 'active' && !e.settlementId && (Number(e.amount) || 0) > 0) {
-          e.settlementId = settleId;
-          e.logs.push(`封存於第 ${stageNo} 關結算 · ${nowTimeStr()}`);
+      const unsettledItems = appState.expenses.filter(
+        (e) => e.status === 'active' && !e.settlementId && (Number(e.amount) || 0) > 0
+      );
+
+      try {
+        const updates = {};
+        unsettledItems.forEach((e) => {
+          updates[`${TX_PATH}/${e.id}/settlementId`] = settleId;
+          updates[`${TX_PATH}/${e.id}/logs`] = [...(e.logs || []), `封存於第 ${stageNo} 關結算 · ${nowTimeStr()}`];
+        });
+
+        const outcome = bal.amount === 0 ? 'balanced' : 'transfer';
+        updates[`${SETTLEMENTS_PATH}/${settleId}`] = {
+          id: settleId,
+          stageNo,
+          from: bal.from || '',
+          to: bal.to || '',
+          amount: bal.amount,
+          count: bal.count,
+          outcome,
+          settledAt
+        };
+
+        await update(ref(db), updates);
+        appendCloudLog(`完成第 ${stageNo} 關結算封存（${bal.count} 筆）`);
+
+        document.getElementById('settleConfirmModal').classList.add('hidden');
+        launchVictoryConfetti();
+
+        if (outcome === 'balanced') {
+          showToast(`🏆 第 ${stageNo} 關平衡通關！差額 $0 順利封存（+50 EXP）`);
+        } else {
+          showToast(`🏆 第 ${stageNo} 關通關勝利！完成補給 ${formatMoney(bal.amount)}（+50 EXP）`);
         }
-      });
-
-      const outcome = bal.amount === 0 ? 'balanced' : 'transfer';
-      appState.settlements.push({
-        id: settleId,
-        stageNo,
-        from: bal.from,
-        to: bal.to,
-        amount: bal.amount,
-        count: bal.count,
-        outcome,
-        settledAt
-      });
-
-      saveState();
-      document.getElementById('settleConfirmModal').classList.add('hidden');
-      renderAll();
-      launchVictoryConfetti();
-
-      if (outcome === 'balanced') {
-        showToast(`🏆 第 ${stageNo} 關平衡通關！差額 $0 順利封存（+50 EXP）`);
-      } else {
-        showToast(`🏆 第 ${stageNo} 關通關勝利！完成補給 ${formatMoney(bal.amount)}（+50 EXP）`);
+      } catch (err) {
+        showToast('結算封存寫入失敗，請檢查 Firebase 規則權限');
       }
     });
 
-    // 刪除確認彈窗控制
+    // 刪除確認彈窗控制（只刪除該筆 transactions/{id}）
     document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
       pendingDeleteExpenseId = null;
       document.getElementById('deleteConfirmModal').classList.add('hidden');
@@ -2018,22 +2139,26 @@
       pendingDeleteExpenseId = null;
       document.getElementById('deleteConfirmModal').classList.add('hidden');
     });
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
       if (pendingDeleteExpenseId) {
-        const idx = appState.expenses.findIndex((e) => e.id === pendingDeleteExpenseId);
-        if (idx !== -1) {
-          const removed = appState.expenses.splice(idx, 1)[0];
-          saveState();
-          renderAll();
-          showToast(`🗑️ 已刪除「${removed.title}」`);
+        const target = appState.expenses.find((e) => e.id === pendingDeleteExpenseId);
+        try {
+          await remove(ref(db, `${TX_PATH}/${pendingDeleteExpenseId}`));
+          if (target) {
+            appendCloudLog(`刪除紀錄「${target.title}」`);
+            showToast(`🗑️ 已刪除「${target.title}」`);
+          }
+        } catch (err) {
+          showToast('刪除失敗，請稍後再試');
         }
       }
       pendingDeleteExpenseId = null;
       document.getElementById('deleteConfirmModal').classList.add('hidden');
     });
 
-    // 同步狀態與重置示範彈窗
+    // 同步狀態彈窗
     document.getElementById('syncStatusBtn').addEventListener('click', () => {
+      updateSyncIndicatorUI();
       document.getElementById('syncModal').classList.remove('hidden');
     });
     document.getElementById('closeSyncModalBtn').addEventListener('click', () => {
@@ -2041,17 +2166,6 @@
     });
     document.getElementById('syncModalBackdrop').addEventListener('click', () => {
       document.getElementById('syncModal').classList.add('hidden');
-    });
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      appState = createInitialState();
-      activeFilter = 'all';
-      searchQuery = '';
-      searchInputEl.value = '';
-      clearSearchBtn.classList.add('hidden');
-      saveState();
-      document.getElementById('syncModal').classList.add('hidden');
-      renderAll();
-      showToast('已重置為初始冒險資料');
     });
 
     // 月曆切換
@@ -2074,6 +2188,7 @@
 
     window.onload = function () {
       renderAll();
+      initFirebaseSync();
     };
   </script>
 </body>
