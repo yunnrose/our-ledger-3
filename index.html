@@ -654,6 +654,369 @@
     let selectedSplit = 'AA';
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth(); // 0-11
+    // =========================================================================
+    // 2.5 Utility Helpers
+    // =========================================================================
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatMoney(n) {
+      const num = Math.round(Number(n) || 0);
+      return '$' + num.toLocaleString('en-US');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // 3. Firebase Sync & Demo Fallback
+    // =========================================================================
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+      if (!dot || !text) return;
+      text.textContent = label;
+      if (state === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else if (state === 'offline') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      }
+    }
+
+    function initFirebaseSync() {
+      if (!db || !txRef) {
+        setSyncStatus('offline', '離線模式');
+        renderAll();
+        return;
+      }
+
+      db.ref('.info/connected').on('value', snap => {
+        if (snap.val() === true) {
+          setSyncStatus('online', '雲端同步中');
+        } else {
+          setSyncStatus('connecting', '重新連線…');
+        }
+      });
+
+      txRef.on('value', snap => {
+        const val = snap.val();
+        if (val && typeof val === 'object') {
+          allTransactions = Object.entries(val).map(([id, item]) => ({
+            id,
+            title: item.title || item.item || '美味小點心',
+            amount: Number(item.amount) || 0,
+            payer: item.payer === 'Benson' ? 'Benson' : '佩筠',
+            split: item.split === 'FULL' ? 'FULL' : 'AA',
+            date: item.date || getTodayStr(),
+            pending: Boolean(item.pending) || (Number(item.amount) || 0) <= 0,
+            settled: Boolean(item.settled),
+            likes: Number(item.likes) || 0,
+            timestamp: Number(item.timestamp) || 0
+          }));
+          allTransactions.sort((a, b) => (b.date.localeCompare(a.date)) || (b.timestamp - a.timestamp));
+        } else {
+          allTransactions = [];
+        }
+        renderAll();
+      }, err => {
+        console.warn('txRef read error:', err);
+        setSyncStatus('offline', '讀取受限');
+      });
+
+      if (logsRef) {
+        logsRef.on('value', snap => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            settlementLogs = Object.entries(val).map(([id, item]) => ({
+              id,
+              ...item
+            })).sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+          } else {
+            settlementLogs = [];
+          }
+          renderAll();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. Balance Scale & RPG Dialogue Renderer
+    // =========================================================================
+    function renderBalanceScale() {
+      const activeTxs = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      let peiyunPaid = 0;
+      let bensonPaid = 0;
+      let peiyunCredit = 0;
+      let bensonCredit = 0;
+
+      activeTxs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        const share = t.split === 'FULL' ? amt : amt / 2;
+        if (t.payer === '佩筠') {
+          peiyunPaid += amt;
+          peiyunCredit += share;
+        } else {
+          bensonPaid += amt;
+          bensonCredit += share;
+        }
+      });
+
+      const totalPaid = peiyunPaid + bensonPaid;
+      document.getElementById('roundLabel').textContent = `第 ${settlementLogs.length + 1} 輪日常`;
+      document.getElementById('peiyunPaidTotal').textContent = formatMoney(peiyunPaid);
+      document.getElementById('bensonPaidTotal').textContent = formatMoney(bensonPaid);
+      document.getElementById('roundTotalSpent').textContent = formatMoney(totalPaid);
+
+      const leftPct = totalPaid > 0 ? Math.round((peiyunPaid / totalPaid) * 100) : 50;
+      const rightPct = 100 - leftPct;
+      document.getElementById('leftRatioText').textContent = `佩筠 ${leftPct}%`;
+      document.getElementById('rightRatioText').textContent = `Benson ${rightPct}%`;
+      document.getElementById('leftRatioBar').style.width = `${leftPct}%`;
+      document.getElementById('rightRatioBar').style.width = `${rightPct}%`;
+
+      const netDiff = Math.round(peiyunCredit - bensonCredit);
+      const absDiff = Math.abs(netDiff);
+      const diffEl = document.getElementById('diffCenterText');
+      const badgeEl = document.getElementById('scaleStatusBadge');
+      const dialogueEl = document.getElementById('rpgDialogueText');
+
+      // Tilt scale beam (-12deg to +12deg)
+      const tiltDeg = totalPaid > 0 ? Math.max(-12, Math.min(12, ((bensonPaid - peiyunPaid) / totalPaid) * 24)) : 0;
+      const beam = document.getElementById('scaleBeamGroup');
+      const leftPan = document.getElementById('leftPanGroup');
+      const rightPan = document.getElementById('rightPanGroup');
+      if (beam) beam.style.transform = `rotate(${tiltDeg}deg)`;
+      if (leftPan) leftPan.style.transform = `rotate(${-tiltDeg}deg)`;
+      if (rightPan) rightPan.style.transform = `rotate(${-tiltDeg}deg)`;
+
+      if (absDiff === 0) {
+        diffEl.textContent = '差額 $0';
+        badgeEl.textContent = '默契滿分 50/50';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-mintSoft text-emerald-700';
+        dialogueEl.textContent = '⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨';
+      } else if (netDiff > 0) {
+        diffEl.textContent = `Benson 應給佩筠 ${formatMoney(absDiff)}`;
+        badgeEl.textContent = '佩筠多墊一點';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-peachSoft text-souffle-peachDark';
+        dialogueEl.textContent = `🎀 佩筠先墊了比較多好料費，Benson 下次請喝半糖珍奶或補差額 ${formatMoney(absDiff)} 就能回正囉！`;
+      } else {
+        diffEl.textContent = `佩筠應給 Benson ${formatMoney(absDiff)}`;
+        badgeEl.textContent = 'Benson 多墊一點';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-seaSoft text-souffle-seaDark';
+        dialogueEl.textContent = `🛡️ Benson 守護了大家的胃！目前 Benson 多墊了 ${formatMoney(absDiff)}，換佩筠出手投餵吧 🍰`;
+      }
+
+      // Pending banner & counts
+      const pendingList = allTransactions.filter(t => t.pending);
+      const pendingCount = pendingList.length;
+      const banner = document.getElementById('pendingBanner');
+      const pillCount = document.getElementById('pendingPillCount');
+      if (pillCount) pillCount.textContent = String(pendingCount);
+      if (banner) {
+        if (pendingCount > 0) {
+          document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingCount} 筆小紙條待補金額！`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. Transaction Feed & Filter Renderer
+    // =========================================================================
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isTarget = btn.getAttribute('data-filter') === f;
+        if (isTarget) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition';
+        } else if (btn.getAttribute('data-filter') === 'pending') {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-amber-800 border-2 border-souffle-honey whitespace-nowrap transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoaSoft border border-souffle-border whitespace-nowrap transition';
+        }
+      });
+      renderTxList();
+    }
+
+    function renderTxList() {
+      const container = document.getElementById('txListContainer');
+      if (!container) return;
+
+      let list = [...allTransactions];
+      if (currentFilter === 'pending') list = list.filter(t => t.pending);
+      else if (currentFilter === 'peiyun') list = list.filter(t => t.payer === '佩筠');
+      else if (currentFilter === 'benson') list = list.filter(t => t.payer === 'Benson');
+      else if (currentFilter === 'unsettled') list = list.filter(t => !t.settled);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-dashed border-souffle-border p-6 text-center">
+            <p class="text-2xl mb-1">🧁</p>
+            <p class="text-xs font-black text-souffle-cocoa">這個分類目前還沒有紀錄喔</p>
+            <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-1">點右下角「＋ 記一筆」寫下今天的美食吧 ✨</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(tx => {
+        const isPeiyun = tx.payer === '佩筠';
+        const badgeBg = isPeiyun ? 'bg-souffle-peachSoft text-souffle-peachDark border-souffle-peach/40' : 'bg-souffle-seaSoft text-souffle-seaDark border-souffle-sea/40';
+        const splitLabel = tx.split === 'FULL' ? '🎁 幫對方全出' : '🍰 一人一半';
+        const settledTag = tx.settled ? '<span class="px-1.5 py-0.5 rounded-md bg-souffle-mintSoft text-emerald-700 text-[10px] font-black">已通關</span>' : '';
+        const amountHtml = tx.pending
+          ? `<button onclick="openPendingModal()" class="px-2.5 py-1 rounded-full bg-souffle-honeySoft border border-souffle-honey text-amber-800 text-xs font-black">✉️ 待補金額</button>`
+          : `<span class="text-base font-black ${isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark'}">${formatMoney(tx.amount)}</span>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-3.5 transition ${tx.settled ? 'opacity-75' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeBg}">${isPeiyun ? '🎀 佩筠' : '🛡️ Benson'}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-souffle-bg text-souffle-cocoaSoft">${splitLabel}</span>
+                  ${settledTag}
+                </div>
+                <h4 class="text-sm font-black text-souffle-cocoa truncate">${escapeHtml(tx.title)}</h4>
+                <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-0.5">📅 ${escapeHtml(tx.date)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                ${amountHtml}
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-souffle-border/60 flex items-center justify-between">
+              <button onclick="cheerTx('${tx.id}', ${tx.likes || 0})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-souffle-peachSoft/70 hover:bg-souffle-peachSoft text-[11px] font-black text-souffle-peachDark active:scale-95 transition">
+                <span>💖</span><span>${tx.likes || 0}</span>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditModal('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-souffle-cocoa">編輯</button>
+                <button onclick="deleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-rose-500">刪除</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. Calendar View Renderer
+    // =========================================================================
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function selectCalendarDay(dateStr) {
+      selectedDateStr = dateStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const titleEl = document.getElementById('calMonthTitle');
+      const sumEl = document.getElementById('calMonthSummary');
+      const gridEl = document.getElementById('calDaysGrid');
+      if (!gridEl) return;
+
+      const ymPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      titleEl.textContent = `${calYear} 年 ${calMonth + 1} 月`;
+
+      const monthTxs = allTransactions.filter(t => (t.date || '').startsWith(ymPrefix));
+      const monthSpent = monthTxs.reduce((acc, t) => acc + (t.pending ? 0 : t.amount), 0);
+      sumEl.textContent = `本月一起寫下 ${monthTxs.length} 筆幸福足跡 · 累積 ${formatMoney(monthSpent)} ✨`;
+
+      const byDate = {};
+      monthTxs.forEach(t => {
+        if (!byDate[t.date]) byDate[t.date] = [];
+        byDate[t.date].push(t);
+      });
+
+      const firstDow = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDow; i++) {
+        cellsHtml += `<div class="h-12 rounded-2xl bg-souffle-bg/40"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${ymPrefix}-${String(d).padStart(2, '0')}`;
+        const items = byDate[dStr] || [];
+        const isSelected = dStr === selectedDateStr;
+        const isToday = dStr === todayStr;
+
+        let dotHtml = '';
+        if (items.length > 0) {
+          const hasPending = items.some(x => x.pending);
+          const hasPeiyun = items.some(x => x.payer === '佩筠');
+          const hasBenson = items.some(x => x.payer === 'Benson');
+          const dotColor = hasPeiyun && hasBenson ? 'bg-souffle-honey' : hasPeiyun ? 'bg-souffle-peach' : 'bg-souffle-sea';
+          dotHtml = `<div class="flex items-center justify-center gap-0.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>${hasPending ? '<span class="text-[8px] leading-none">✉️</span>' : ''}</div>`;
+        }
+
+        cellsHtml += `
+          <button onclick="selectCalendarDay('${dStr}')" class="h-12 rounded-2xl border flex flex-col items-center justify-center transition ${isSelected ? 'bg-souffle-peachSoft border-2 border-souffle-peach text-souffle-peachDark font-black' : isToday ? 'bg-souffle-honeySoft border-souffle-honey text-souffle-cocoa font-black' : 'bg-white border-souffle-border text-souffle-cocoa font-bold'}">
+            <span class="text-xs leading-none">${d}</span>
+            ${dotHtml}
+          </button>
+        `;
+      }
+      gridEl.innerHTML = cellsHtml;
+
+      // Render Selected Day List
+      const dayItems = allTransactions.filter(t => t.date === selectedDateStr);
+      document.getElementById('selectedDayTitle').textContent = `📅 ${selectedDateStr} 的兩人小日常`;
+      document.getElementById('selectedDaySub').textContent = dayItems.length > 0 ? `這天共有 ${dayItems.length} 筆美食與生活足跡` : '這天還沒有記帳紀錄，點右邊新增吧 ✨';
+
+      const dayListEl = document.getElementById('selectedDayList');
+      if (dayItems.length === 0) {
+        dayListEl.innerHTML = `<div class="p-4 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center text-xs font-bold text-souffle-cocoaSoft">這天一片空白，是不是去吃了隱藏版美食沒記到？🍰</div>`;
+      } else {
+        dayListEl.innerHTML = dayItems.map(t => `
+          <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-black text-souffle-cocoa truncate">${escapeHtml(t.title)}</p>
+              <p class="text-[10px] font-bold text-souffle-cocoaSoft">${t.payer}先付 · ${t.split === 'FULL' ? '幫對方全出' : '一人一半'}</p>
+            </div>
+            <span class="text-xs font-black ${t.pending ? 'text-amber-600' : 'text-souffle-peachDark'} shrink-0">${t.pending ? '✉️ 待補' : formatMoney(t.amount)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+
     let selectedDateStr = getTodayStr();
     let activeLandmarkIdx = 0;
 
