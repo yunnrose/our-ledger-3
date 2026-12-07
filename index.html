@@ -302,110 +302,124 @@
       </section>
     </main>
 
-    <!-- VIEW 3: COZY RPG BASE EXPLORATION MAP -->
+    <!-- VIEW 3: CHUBBY CAT & COZY DESSERT HOUSE -->
     <main id="view-base" class="hidden space-y-3.5">
-      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4">
-        <div class="flex items-center justify-between mb-2">
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
+        <!-- Header & Level Badge -->
+        <div class="flex items-center justify-between mb-2.5">
           <div>
-            <span id="baseLevelBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-souffle-honeySoft border border-souffle-honey text-souffle-cocoa">
-              Lv.1 剛開張的小飯桌
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach/60 text-souffle-peachDark">
+              🐾 甜點小屋 · 胖胖貓養成
             </span>
-            <h2 class="text-base font-black text-souffle-cocoa mt-1">🗺️ 雙人吃貨基地探索地圖</h2>
+            <h2 id="catStageTitle" class="text-base font-black text-souffle-cocoa mt-1">Lv.1 奶油小奶貓</h2>
           </div>
           <div class="text-right">
-            <p class="text-[10px] font-bold text-souffle-cocoaSoft">幸福共鳴點數</p>
-            <p id="baseExpText" class="text-sm font-black text-souffle-peachDark">0 EXP</p>
+            <span id="catLevelBadge" class="inline-block px-2.5 py-1 rounded-full text-xs font-black bg-souffle-honeySoft text-souffle-cocoa border border-souffle-honey/60">
+              0 kcal
+            </span>
           </div>
         </div>
 
-        <!-- Interactive SVG Exploration Map -->
-        <div class="relative rounded-2xl border border-souffle-border bg-souffle-bg overflow-hidden p-2">
-          <!-- Speech Bubble Overlay -->
-          <div id="avatarSpeechBubble" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[88%] px-3.5 py-2 rounded-2xl bg-white/95 border-2 border-souffle-peach shadow-cozy text-xs font-extrabold text-souffle-cocoa text-center animate-pop">
-            今天也要一起吃飽飽！🧋
+        <!-- Experience Progress Bar -->
+        <div class="mb-3">
+          <div class="flex justify-between text-[11px] font-extrabold text-souffle-cocoaSoft mb-1">
+            <span id="catNextHint">再累積 100 kcal 就會進化成「🍮 焦糖布丁圓臉貓」</span>
+            <span id="catExpRatio">0 / 100</span>
           </div>
-
-          <svg viewBox="0 0 340 230" class="w-full h-56 select-none">
-            <!-- Soft Watercolor Terrain -->
-            <rect x="0" y="0" width="340" height="230" rx="16" fill="#FCF8F2" />
-            <ellipse cx="75" cy="175" rx="70" ry="42" fill="#F1F8F4" />
-            <ellipse cx="265" cy="65" rx="75" ry="48" fill="#FFF2F5" />
-            <ellipse cx="260" cy="185" rx="68" ry="38" fill="#F0F7FC" />
-            <!-- Winding Adventure Path -->
-            <path d="M55 178 Q110 135 155 155 T255 155 T225 75 T95 62" fill="none" stroke="#EFE4D6" stroke-width="10" stroke-linecap="round" />
-            <path d="M55 178 Q110 135 155 155 T255 155 T225 75 T95 62" fill="none" stroke="#F6C86E" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
-
-            <!-- Landmark 1: Coffee Corner (55, 178) -->
-            <g onclick="selectLandmark(0)" class="cursor-pointer">
-              <circle cx="55" cy="178" r="22" fill="#FFFFFF" stroke="#F497A9" stroke-width="2.5" />
-              <text x="55" y="184" text-anchor="middle" font-size="18">☕</text>
-              <text x="55" y="212" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">晨光咖啡角</text>
-            </g>
-
-            <!-- Landmark 2: Dining Table (155, 155) -->
-            <g onclick="selectLandmark(1)" class="cursor-pointer">
-              <circle id="lmCircle1" cx="155" cy="155" r="22" fill="#FFFFFF" stroke="#F6C86E" stroke-width="2.5" />
-              <text x="155" y="161" text-anchor="middle" font-size="18">🍽️</text>
-              <text x="155" y="189" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">暖胃共享餐桌</text>
-            </g>
-
-            <!-- Landmark 3: Cozy Sofa Campfire (262, 160) -->
-            <g onclick="selectLandmark(2)" class="cursor-pointer">
-              <circle id="lmCircle2" cx="262" cy="160" r="22" fill="#FFFFFF" stroke="#7EB6D9" stroke-width="2.5" />
-              <text x="262" y="166" text-anchor="middle" font-size="18">🛋️</text>
-              <text x="262" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">抱枕營火窩</text>
-            </g>
-
-            <!-- Landmark 4: Breeze Walk (225, 72) -->
-            <g onclick="selectLandmark(3)" class="cursor-pointer">
-              <circle id="lmCircle3" cx="225" cy="72" r="22" fill="#FFFFFF" stroke="#8EC3A7" stroke-width="2.5" />
-              <text x="225" y="78" text-anchor="middle" font-size="18">🏙️</text>
-              <text x="225" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">晚風散步徑</text>
-            </g>
-
-            <!-- Landmark 5: Starry Observatory (92, 58) -->
-            <g onclick="selectLandmark(4)" class="cursor-pointer">
-              <circle id="lmCircle4" cx="92" cy="58" r="24" fill="#FFF9EB" stroke="#F6C86E" stroke-width="3" />
-              <text x="92" y="65" text-anchor="middle" font-size="20">✨</text>
-              <text x="92" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">星月觀景台</text>
-            </g>
-          </svg>
-
-          <!-- Interactive Couple Avatar Stamps on Map -->
-          <div id="mapAvatarPin" class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 rounded-full border border-souffle-border shadow-pill">
-            <button onclick="triggerAvatarQuote('peiyun')" class="relative active:scale-90 transition" title="戳戳佩筠">
-              <img src="./peiyun.jpg" alt="佩筠" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border-2 border-souffle-peach" />
-              <span style="display:none" class="w-8 h-8 rounded-full bg-souffle-peachSoft border-2 border-souffle-peach items-center justify-center text-sm">🎀</span>
-            </button>
-            <button onclick="triggerAvatarQuote('benson')" class="relative active:scale-90 transition" title="戳戳Benson">
-              <img src="./benson.png" alt="Benson" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border-2 border-souffle-sea" />
-              <span style="display:none" class="w-8 h-8 rounded-full bg-souffle-seaSoft border-2 border-souffle-sea items-center justify-center text-sm">🛡️</span>
-            </button>
-            <button onclick="triggerAvatarQuote('random')" class="text-[11px] font-black text-souffle-cocoa pl-0.5 pr-1">
-              戳一下 💬
-            </button>
+          <div class="w-full h-3 rounded-full bg-souffle-bg border border-souffle-border overflow-hidden p-0.5">
+            <div id="catExpBar" style="width: 12%" class="h-full rounded-full bg-gradient-to-r from-souffle-peach to-souffle-honey transition-all duration-500"></div>
           </div>
         </div>
 
-        <!-- Landmark Pills -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1">
-          <button onclick="selectLandmark(0)" id="lmPill0" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark whitespace-nowrap">☕ 晨光咖啡角</button>
-          <button onclick="selectLandmark(1)" id="lmPill1" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🍽️ 暖胃共享餐桌</button>
-          <button onclick="selectLandmark(2)" id="lmPill2" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🛋️ 抱枕營火窩</button>
-          <button onclick="selectLandmark(3)" id="lmPill3" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🏙️ 晚風散步徑</button>
-          <button onclick="selectLandmark(4)" id="lmPill4" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">✨ 星月觀景台</button>
+        <!-- Cozy Dessert House SVG Canvas with Chubby Cat -->
+        <div class="relative rounded-3xl border-2 border-souffle-border bg-gradient-to-b from-[#FFF9F2] to-[#FCF3E6] overflow-hidden p-2 mb-3">
+          <!-- Speech Bubble -->
+          <div id="catSpeechBubble" class="mx-auto mb-1 w-fit max-w-[92%] px-3.5 py-1.5 rounded-2xl bg-white/95 border border-souffle-peach/70 shadow-pill text-center text-xs font-black text-souffle-cocoa animate-pop">
+            喵嗚～記一筆美食就會餵我吃飽飽喔 🐾
+          </div>
+
+          <!-- Interactive Cat Stage -->
+          <div onclick="petChubbyCat()" class="cursor-pointer active:scale-[0.98] transition select-none">
+            <svg id="catRoomSvg" viewBox="0 0 320 195" class="w-full h-48 overflow-visible">
+              <!-- Room Back Wall & Window -->
+              <rect x="12" y="8" width="296" height="122" rx="18" fill="#FFFDF9" stroke="#EFE4D6" stroke-width="2" />
+              <!-- Cute Window -->
+              <rect x="124" y="20" width="72" height="54" rx="12" fill="#F0F7FC" stroke="#EFE4D6" stroke-width="2.5" />
+              <line x1="160" y1="20" x2="160" y2="74" stroke="#EFE4D6" stroke-width="2" />
+              <line x1="124" y1="47" x2="196" y2="47" stroke="#EFE4D6" stroke-width="2" />
+              <circle cx="144" cy="34" r="6" fill="#F6C86E" opacity="0.85" />
+              <path d="M166 56 Q173 50 180 56 Q186 52 190 58 L163 58 Z" fill="#FFFFFF" />
+
+              <!-- Lv.5 Unlock: Golden Plaque above window -->
+              <g id="decoLv5" opacity="0.22">
+                <rect x="112" y="3" width="96" height="16" rx="8" fill="#F6C86E" stroke="#5C4938" stroke-width="1.5" />
+                <text x="160" y="14" text-anchor="middle" font-size="8.5" font-weight="900" fill="#5C4938">👑 佩筠 × Benson</text>
+              </g>
+
+              <!-- Warm Wooden Floor & Soft Rug -->
+              <path d="M12 126 Q160 120 308 126 L308 176 Q308 188 294 188 L26 188 Q12 188 12 176 Z" fill="#F5E6D3" stroke="#EFE4D6" stroke-width="2" />
+              <ellipse cx="160" cy="158" rx="88" ry="22" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" stroke-dasharray="5 4" />
+
+              <!-- Lv.2 Unlock: Bubble Tea Bar (Left) -->
+              <g id="decoLv2" opacity="0.22">
+                <rect x="24" y="92" width="52" height="44" rx="8" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2" />
+                <rect x="20" y="88" width="60" height="8" rx="4" fill="#7EB6D9" />
+                <text x="50" y="83" text-anchor="middle" font-size="16">🧋</text>
+                <text x="50" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#4E8CB5">手搖吧台</text>
+              </g>
+
+              <!-- Lv.3 Unlock: Peach Cloud Sofa (Right) -->
+              <g id="decoLv3" opacity="0.22">
+                <rect x="234" y="96" width="62" height="38" rx="14" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" />
+                <rect x="230" y="112" width="12" height="24" rx="6" fill="#F497A9" />
+                <rect x="288" y="112" width="12" height="24" rx="6" fill="#F497A9" />
+                <text x="265" y="118" text-anchor="middle" font-size="13">☁️</text>
+              </g>
+
+              <!-- Lv.4 Unlock: Dessert Display Stand (Back Left-Center) -->
+              <g id="decoLv4" opacity="0.22">
+                <rect x="86" y="84" width="34" height="44" rx="8" fill="#FFF9EB" stroke="#F6C86E" stroke-width="2" />
+                <text x="103" y="102" text-anchor="middle" font-size="13">🍰</text>
+                <text x="103" y="121" text-anchor="middle" font-size="13">🍮</text>
+              </g>
+
+              <!-- Dynamic Chubby Cat Container (Rendered by JS per evolution stage) -->
+              <g id="chubbyCatSprite" class="animate-float"></g>
+            </svg>
+          </div>
+          <p class="text-center text-[10px] font-bold text-souffle-cocoaSoft mt-0.5">👆 點點胖胖貓摸摸頭，看看牠現在的吃貨心情！</p>
         </div>
 
-        <!-- Landmark Story Card -->
-        <div id="landmarkStoryCard" class="mt-2.5 p-3.5 rounded-2xl bg-souffle-bg border border-souffle-border">
-          <div class="flex items-center justify-between mb-1">
-            <h3 id="lmTitle" class="text-sm font-black text-souffle-cocoa">☕ 晨光咖啡小角落</h3>
-            <span id="lmTag" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-souffle-border text-souffle-peachDark">已點亮 ✨</span>
+        <!-- Dual Contribution Bar (Peiyun & Benson feeding stats) -->
+        <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border mb-3">
+          <div class="flex items-center justify-between text-xs font-black text-souffle-cocoa mb-1.5">
+            <span>🍖 雙人餵食貢獻度</span>
+            <span id="catTotalMealsText" class="text-[11px] font-extrabold text-souffle-cocoaSoft">共餵食 0 餐</span>
           </div>
-          <p id="lmSubtitle" class="text-xs font-extrabold text-souffle-peachDark mb-1">醒來的第一口暖意，有你分一半更甜。</p>
-          <p id="lmDesc" class="text-xs text-souffle-cocoaSoft leading-relaxed">
-            就算各自忙碌，只要想起今天一起買的那杯熱拿鐵，心裡就軟綿綿的。這是我們每天幸福開機的第一站！
-          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded-xl bg-white border border-souffle-peach/50 flex items-center gap-2">
+              <img src="./peiyun.jpg" alt="佩筠" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border border-souffle-peach shrink-0" />
+              <div style="display:none" class="w-8 h-8 rounded-full bg-souffle-peachSoft border border-souffle-peach items-center justify-center text-xs shrink-0">🎀</div>
+              <div>
+                <p class="text-[10px] font-bold text-souffle-cocoaSoft">佩筠投餵</p>
+                <p id="peiyunFeedCount" class="text-xs font-black text-souffle-peachDark">0 筆 · 0 kcal</p>
+              </div>
+            </div>
+            <div class="p-2 rounded-xl bg-white border border-souffle-sea/50 flex items-center gap-2">
+              <img src="./benson.png" alt="Benson" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border border-souffle-sea shrink-0" />
+              <div style="display:none" class="w-8 h-8 rounded-full bg-souffle-seaSoft border border-souffle-sea items-center justify-center text-xs shrink-0">🛡️</div>
+              <div>
+                <p class="text-[10px] font-bold text-souffle-cocoaSoft">Benson 投餵</p>
+                <p id="bensonFeedCount" class="text-xs font-black text-souffle-seaDark">0 筆 · 0 kcal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Furniture Unlock Roadmap -->
+        <div>
+          <p class="text-xs font-black text-souffle-cocoa mb-2">🏡 甜點小屋家具解鎖進度</p>
+          <div id="furnitureGrid" class="grid grid-cols-4 gap-1.5"></div>
         </div>
       </section>
 
@@ -422,6 +436,7 @@
         </div>
       </section>
     </main>
+
   </div>
 
   <!-- Bottom Navigation Bar -->
@@ -438,8 +453,8 @@
       </button>
 
       <button onclick="switchTab('base')" id="nav-base" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
-        <span class="text-base leading-none">🗺️</span>
-        <span class="text-[11px] mt-1">基地地圖</span>
+        <span class="text-base leading-none">🐱</span>
+        <span class="text-[11px] mt-1">甜點小屋</span>
       </button>
 
       <button onclick="openEntryModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-xs shadow-cozy flex items-center gap-1 active:scale-95 transition shrink-0">
@@ -642,465 +657,280 @@
     let selectedDateStr = getTodayStr();
     let activeLandmarkIdx = 0;
 
-    const LANDMARKS = [
+    const CAT_STAGES = [
       {
-        title: '☕ 晨光咖啡小角落',
-        subtitle: '醒來的第一口暖意，有你分一半更甜。',
-        desc: '就算各自忙碌，只要想起今天一起買的那杯熱拿鐵，心裡就軟綿綿的。這是我們每天幸福開機的第一站！',
-        minExp: 0
+        level: 1,
+        minKcal: 0,
+        nextKcal: 100,
+        name: 'Lv.1 奶油小奶貓',
+        nextName: '🍮 焦糖布丁圓臉貓',
+        bodyRx: 26,
+        bodyRy: 22,
+        headR: 22,
+        coat: '#FFFDF8',
+        patch: '#F6C86E',
+        belly: '#FFF2F5',
+        accessory: 'milk',
+        quotes: [
+          '喵嗚～我還在長身體，快用美食紀錄餵飽我 🍼',
+          '今天也要跟佩筠和 Benson 一起吃甜甜！',
+          '呼嚕呼嚕…記帳天秤越平衡，我睡得越香甜 🐾'
+        ]
       },
       {
-        title: '🍽️ 暖胃共享餐桌',
-        subtitle: '最好吃的料理，是對面坐著你。',
-        desc: '從巷口小吃、宵夜鹽酥雞到週末大餐，每道菜都藏著我們邊吃邊笑的聊天聲，把胃跟心都填得滿滿的。',
-        minExp: 300
+        level: 2,
+        minKcal: 100,
+        nextKcal: 250,
+        name: 'Lv.2 焦糖布丁圓臉貓',
+        nextName: '🥞 蓬鬆舒芙蕾胖胖貓',
+        bodyRx: 32,
+        bodyRy: 26,
+        headR: 24,
+        coat: '#FFF9EB',
+        patch: '#F4A261',
+        belly: '#FFFFFF',
+        accessory: 'boba',
+        quotes: [
+          '解鎖手搖吧台啦！今天是不是該喝半糖微冰珍奶？🧋',
+          '臉頰肉肉多了一圈，這就是幸福發胖的證明！',
+          '按愛心讚讚也可以幫我補充幸福卡路里喔 💖'
+        ]
       },
       {
-        title: '🛋️ 軟綿綿抱枕營火',
-        subtitle: '把外面世界的風雨關在門外，這裡只有我們。',
-        desc: '累了一天回到屬於兩個人的小窩，窩在沙發上看劇、放空、互相充電，是世上最治癒的冒險補給站。',
-        minExp: 800
+        level: 3,
+        minKcal: 250,
+        nextKcal: 500,
+        name: 'Lv.3 蓬鬆舒芙蕾胖胖貓',
+        nextName: '🍓 草莓鮮奶油麻糬貓',
+        bodyRx: 38,
+        bodyRy: 30,
+        headR: 26,
+        coat: '#FFF7ED',
+        patch: '#F497A9',
+        belly: '#FFF9EB',
+        accessory: 'ribbon',
+        quotes: [
+          '蜜桃雲朵沙發好軟喔～吃飽剛好躺著翻肚皮 🛋️',
+          '我現在軟綿綿的，跟日系舒芙蕾一樣蓬鬆！',
+          '每記一筆小日常，我們的小屋就更溫暖一點 ✨'
+        ]
       },
       {
-        title: '🏙️ 晚風散步小徑',
-        subtitle: '不用去很遠的地方，並肩走走就是小旅行。',
-        desc: '下班後牽著手散步吹吹晚風、順路逛逛超商挑零食，把最普通的傍晚走成了浪漫電影。',
-        minExp: 1500
+        level: 4,
+        minKcal: 500,
+        nextKcal: 900,
+        name: 'Lv.4 草莓鮮奶油麻糬貓',
+        nextName: '👑 皇家舒芙蕾貓貓王',
+        bodyRx: 44,
+        bodyRy: 34,
+        headR: 28,
+        coat: '#FFF2F5',
+        patch: '#F497A9',
+        belly: '#FFFFFF',
+        accessory: 'strawberry',
+        quotes: [
+          '三層甜點櫃開張！佩筠跟 Benson 都是最棒的飼主 🍰',
+          '圓滾滾才是貓咪的完全體，抱起來超有份量！',
+          '喵哈哈～你們的默契值已經快要滿出來囉 💛'
+        ]
       },
       {
-        title: '✨ 星月心願觀景台',
-        subtitle: '存下每次默契通關，寫進我們的未來清單。',
-        desc: '每一次天秤歸零、每一次結算通關，都像在夜空點亮一顆新星星——未來的每趟遠行，我們也這樣一起慢慢存、慢慢去。',
-        minExp: 2500
+        level: 5,
+        minKcal: 900,
+        nextKcal: null,
+        name: 'Lv.5 皇家舒芙蕾貓貓王',
+        nextName: null,
+        bodyRx: 49,
+        bodyRy: 37,
+        headR: 30,
+        coat: '#FFFDF8',
+        patch: '#F6C86E',
+        belly: '#FFF2F5',
+        accessory: 'crown',
+        quotes: [
+          '👑 傳說級幸福胖胖貓誕生！守護你們的三餐四季！',
+          '黃金紀念匾額閃閃發光，謝謝你們一路一起記帳 ✨',
+          '喵嗚～不管吃多少好料，有彼此陪伴就是零卡路里！'
+        ]
       }
     ];
 
-    const AVATAR_QUOTES = {
-      peiyun: [
-        '🎀 佩筠：今天也要一起吃飽飽，發胖是幸福的證明！',
-        '🧋 佩筠：這杯飲料半糖微冰，另一半甜度分給 Benson～',
-        '🍰 佩筠：天秤歪了沒關係，下一頓換我請你吃甜點！'
-      ],
-      benson: [
-        '🛡️ Benson：買單交給我，佩筠負責開心吃好料就好！',
-        '🍜 Benson：晚上想吃什麼？本騎士隨時準備出發～',
-        '✨ Benson：又一起累積一筆快樂回憶，繼續往下一關前進！'
-      ]
-    };
+    const FURNITURE_ITEMS = [
+      { lv: 2, icon: '🧋', label: '手搖吧台' },
+      { lv: 3, icon: '🛋️', label: '雲朵沙發' },
+      { lv: 4, icon: '🍰', label: '三層甜點櫃' },
+      { lv: 5, icon: '👑', label: '黃金紀念牌' }
+    ];
 
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
+    let catQuoteIdx = 0;
 
-    function formatMoney(num) {
-      const n = Math.round(Number(num) || 0);
-      return '$' + n.toLocaleString('zh-TW');
-    }
+    function computeCatStats() {
+      let peiyunCount = 0;
+      let bensonCount = 0;
+      let peiyunKcal = 0;
+      let bensonKcal = 0;
+      let totalLikes = 0;
 
-    function showToast(msg) {
-      const el = document.getElementById('toastBox');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    // =========================================================================
-    // 3. Firebase Realtime Listeners (Read-Only Sync, Zero Overwrite)
-    // =========================================================================
-    function initFirebaseSync() {
-      if (!txRef) {
-        updateSyncBadge('offline', '離線模式');
-        return;
-      }
-
-      db.ref('.info/connected').on('value', (snap) => {
-        if (snap.val() === true) {
-          updateSyncBadge('online', '☁️ 雲端已連線');
+      allTransactions.forEach(tx => {
+        const isComplete = !tx.pending && Number(tx.amount) > 0;
+        const pts = isComplete ? 20 : 8;
+        if (tx.payer === 'Benson') {
+          bensonCount += 1;
+          bensonKcal += pts;
         } else {
-          updateSyncBadge('connecting', '連線同步中…');
+          peiyunCount += 1;
+          peiyunKcal += pts;
         }
+        totalLikes += Number(tx.likes || 0);
       });
 
-      txRef.on('value', (snapshot) => {
-        const raw = snapshot.val();
-        const list = [];
-        if (raw && typeof raw === 'object') {
-          Object.keys(raw).forEach((key) => {
-            const item = raw[key];
-            if (item && typeof item === 'object') {
-              list.push(normalizeTx(key, item));
-            }
-          });
-        }
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        allTransactions = list;
-        renderAll();
-      }, (err) => {
-        console.error('Read transactions error:', err);
-        updateSyncBadge('offline', '讀取異常');
-      });
+      const settleBonus = settlementLogs.length * 50;
+      const likesBonus = totalLikes * 5;
+      const totalKcal = peiyunKcal + bensonKcal + settleBonus + likesBonus;
 
-      if (logsRef) {
-        logsRef.on('value', (snapshot) => {
-          const raw = snapshot.val();
-          const logs = [];
-          if (raw && typeof raw === 'object') {
-            Object.keys(raw).forEach((key) => {
-              if (raw[key]) logs.push({ id: key, ...raw[key] });
-            });
-          }
-          logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          settlementLogs = logs;
-          renderBaseView();
-          updateRoundLabel();
-        });
-      }
-    }
-
-    function normalizeTx(id, item) {
-      const payerRaw = String(item.payer || item.who || '佩筠');
-      const isBenson = payerRaw.toLowerCase().includes('benson');
-      const payer = isBenson ? 'Benson' : '佩筠';
-      const amount = Number(item.amount ?? item.price ?? 0) || 0;
-      const title = item.title || item.item || item.name || item.note || '未命名小日常';
-      const date = item.date || (item.timestamp ? new Date(item.timestamp).toISOString().slice(0, 10) : getTodayStr());
-      const split = item.split || item.splitType || 'AA';
-      const settled = Boolean(item.settled);
-      const pending = Boolean(item.pending) || amount <= 0;
-      const likes = Number(item.likes || 0);
-      const timestamp = Number(item.timestamp || new Date(date).getTime() || Date.now());
-      return { id, title, amount, payer, date, split, settled, pending, likes, timestamp };
-    }
-
-    function updateSyncBadge(state, text) {
-      const dot = document.getElementById('syncDot');
-      const label = document.getElementById('syncText');
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        state === 'online' ? 'bg-emerald-400' :
-        state === 'connecting' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400'
-      );
-    }
-
-    // =========================================================================
-    // 4. Balance Scale & RPG Dialogue Engine
-    // =========================================================================
-    function renderBalanceScale() {
-      const activeTxs = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
-      let peiyunPaid = 0;
-      let bensonPaid = 0;
-      let peiyunCredit = 0; // how much Peiyun paid on behalf of Benson
-      let bensonCredit = 0; // how much Benson paid on behalf of Peiyun
-
-      activeTxs.forEach(t => {
-        const share = t.split === 'FULL' ? t.amount : t.amount / 2;
-        if (t.payer === '佩筠') {
-          peiyunPaid += t.amount;
-          peiyunCredit += share;
-        } else {
-          bensonPaid += t.amount;
-          bensonCredit += share;
-        }
-      });
-
-      const totalPaid = peiyunPaid + bensonPaid;
-      const netDiff = peiyunCredit - bensonCredit; // >0 means Benson owes Peiyun; <0 means Peiyun owes Benson
-      const absDiff = Math.abs(Math.round(netDiff));
-
-      document.getElementById('peiyunPaidTotal').textContent = formatMoney(peiyunPaid);
-      document.getElementById('bensonPaidTotal').textContent = formatMoney(bensonPaid);
-      document.getElementById('roundTotalSpent').textContent = formatMoney(totalPaid);
-
-      // Ratio Bar
-      const leftPct = totalPaid > 0 ? Math.round((peiyunPaid / totalPaid) * 100) : 50;
-      const rightPct = 100 - leftPct;
-      document.getElementById('leftRatioBar').style.width = `${leftPct}%`;
-      document.getElementById('rightRatioBar').style.width = `${rightPct}%`;
-      document.getElementById('leftRatioText').textContent = `佩筠 ${leftPct}%`;
-      document.getElementById('rightRatioText').textContent = `Benson ${rightPct}%`;
-
-      // Scale Tilt Angle (-14deg to +14deg)
-      const maxTilt = 14;
-      const clampRatio = Math.max(-1, Math.min(1, netDiff / 1500));
-      const angle = -(clampRatio * maxTilt); // heavier side goes down
-      document.getElementById('scaleBeamGroup').style.transform = `rotate(${angle}deg)`;
-      document.getElementById('leftPanGroup').style.transform = `rotate(${-angle}deg)`;
-      document.getElementById('rightPanGroup').style.transform = `rotate(${-angle}deg)`;
-
-      // Dynamic RPG Dialogue & Status Badge
-      const badge = document.getElementById('scaleStatusBadge');
-      const dialogue = document.getElementById('rpgDialogueText');
-      const diffCenter = document.getElementById('diffCenterText');
-
-      if (absDiff === 0) {
-        diffCenter.textContent = '完美平衡 $0';
-        badge.textContent = '✨ 50/50 神同步';
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-honeySoft text-souffle-cocoa';
-        dialogue.textContent = '⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨';
-      } else if (netDiff > 0) {
-        diffCenter.textContent = `Benson 補佩筠 ${formatMoney(absDiff)}`;
-        badge.textContent = `🎀 佩筠領先 ${formatMoney(absDiff)}`;
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-peachSoft text-souffle-peachDark';
-        if (absDiff <= 250) {
-          dialogue.textContent = `🧋 微微歪了一點點！只是幾杯飲料的輕功，佩筠先墊了 ${formatMoney(absDiff)}，先記在帳本小精靈的口袋裡～`;
-        } else if (absDiff <= 1000) {
-          dialogue.textContent = `🎀 佩筠小勇者開了「先幫你扛一下」護盾！Benson 記得準備好下次的甜點或飲料補給（差額 ${formatMoney(absDiff)}）～`;
-        } else {
-          dialogue.textContent = `🎒 兩邊差額累積到 ${formatMoney(absDiff)} 啦！差不多可以召喚「默契結算」大招，順便約頓好料慶祝通關～`;
-        }
-      } else {
-        diffCenter.textContent = `佩筠補 Benson ${formatMoney(absDiff)}`;
-        badge.textContent = `🛡️ Benson領先 ${formatMoney(absDiff)}`;
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-seaSoft text-souffle-seaDark';
-        if (absDiff <= 250) {
-          dialogue.textContent = `🍃 天秤輕輕晃了一下（差額 ${formatMoney(absDiff)}），像是風吹過草地那樣可愛，改天順手平回來就好啦！`;
-        } else if (absDiff <= 1000) {
-          dialogue.textContent = `🛡️ Benson 騎士發動「暖心買單」技能！左邊的佩筠可以安心吃好料，差額 ${formatMoney(absDiff)} 慢慢還～`;
-        } else {
-          dialogue.textContent = `🗺️ Benson 暫時領先 ${formatMoney(absDiff)}！距離「本關結算通關」只差最後一步啦，挑個輕鬆時刻一起結算歸零吧 ✨`;
-        }
-      }
-    }
-
-    function updateRoundLabel() {
-      const roundNum = settlementLogs.length + 1;
-      document.getElementById('roundLabel').textContent = `第 ${roundNum} 輪日常`;
-    }
-
-    // =========================================================================
-    // 5. Render Transaction Feed & Pending Banner
-    // =========================================================================
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        const isPendingPill = btn.dataset.filter === 'pending';
-        const active = btn.dataset.filter === filter;
-        if (active) {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition';
-        } else if (isPendingPill) {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-amber-800 border-2 border-souffle-honey whitespace-nowrap transition';
-        } else {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition';
-        }
-      });
-      renderTxList();
-    }
-
-    function renderTxList() {
-      const container = document.getElementById('txListContainer');
-      const pendingItems = allTransactions.filter(t => t.pending);
-      const banner = document.getElementById('pendingBanner');
-      const pillCount = document.getElementById('pendingPillCount');
-      if (pillCount) pillCount.textContent = pendingItems.length;
-
-      if (pendingItems.length > 0) {
-        banner.classList.remove('hidden');
-        document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingItems.length} 筆小紙條待補金額！`;
-      } else {
-        banner.classList.add('hidden');
+      let stage = CAT_STAGES[0];
+      for (const s of CAT_STAGES) {
+        if (totalKcal >= s.minKcal) stage = s;
       }
 
-      let filtered = allTransactions;
-      if (currentFilter === 'pending') filtered = allTransactions.filter(t => t.pending);
-      else if (currentFilter === 'peiyun') filtered = allTransactions.filter(t => t.payer === '佩筠');
-      else if (currentFilter === 'benson') filtered = allTransactions.filter(t => t.payer === 'Benson');
-      else if (currentFilter === 'unsettled') filtered = allTransactions.filter(t => !t.settled);
+      return {
+        totalKcal,
+        peiyunCount,
+        bensonCount,
+        peiyunKcal,
+        bensonKcal,
+        stage
+      };
+    }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl border border-souffle-border p-6 text-center">
-            <p class="text-2xl mb-1">🧁</p>
-            <p class="text-xs font-extrabold text-souffle-cocoa">這個分類目前還沒有紀錄喔</p>
-            <p class="text-[11px] text-souffle-cocoaSoft mt-0.5">點擊下方「＋ 記一筆」，一起寫下三餐四季 🌸</p>
-          </div>
+    function buildChubbyCatSvg(stage) {
+      const cx = 160;
+      const bodyY = 146;
+      const headY = bodyY - stage.bodyRy - stage.headR * 0.55;
+      const earOffset = stage.headR * 0.68;
+
+      let accessorySvg = '';
+      if (stage.accessory === 'milk') {
+        accessorySvg = `<text x="${cx + stage.bodyRx + 12}" y="${bodyY + 14}" font-size="16">🍼</text>`;
+      } else if (stage.accessory === 'boba') {
+        accessorySvg = `<text x="${cx + stage.bodyRx + 12}" y="${bodyY + 14}" font-size="17">🧋</text>`;
+      } else if (stage.accessory === 'ribbon') {
+        accessorySvg = `
+          <polygon points="${cx - 10},${headY + stage.headR - 1} ${cx},${headY + stage.headR + 3} ${cx - 10},${headY + stage.headR + 7}" fill="#F497A9" stroke="#5C4938" stroke-width="1.3"/>
+          <polygon points="${cx + 10},${headY + stage.headR - 1} ${cx},${headY + stage.headR + 3} ${cx + 10},${headY + stage.headR + 7}" fill="#F497A9" stroke="#5C4938" stroke-width="1.3"/>
+          <circle cx="${cx}" cy="${headY + stage.headR + 3}" r="3" fill="#F6C86E" stroke="#5C4938" stroke-width="1.2"/>
         `;
-        return;
+      } else if (stage.accessory === 'strawberry') {
+        accessorySvg = `<text x="${cx}" y="${headY - stage.headR + 2}" text-anchor="middle" font-size="16">🍓</text>`;
+      } else if (stage.accessory === 'crown') {
+        accessorySvg = `<text x="${cx}" y="${headY - stage.headR + 2}" text-anchor="middle" font-size="18">👑</text>`;
       }
 
-      container.innerHTML = filtered.slice(0, 60).map(tx => {
-        const isPeiyun = tx.payer === '佩筠';
-        const stripeColor = isPeiyun ? 'bg-souffle-peach' : 'bg-souffle-sea';
-        const badgeStyle = isPeiyun
-          ? 'bg-souffle-peachSoft text-souffle-peachDark'
-          : 'bg-souffle-seaSoft text-souffle-seaDark';
-        const splitText = tx.split === 'FULL' ? '幫對方全出' : '一人一半';
+      return `
+        <!-- Chubby Wagging Tail -->
+        <path d="M${cx + stage.bodyRx - 4} ${bodyY + 6} Q${cx + stage.bodyRx + 24} ${bodyY - 12} ${cx + stage.bodyRx + 14} ${bodyY - 24}" fill="none" stroke="${stage.patch}" stroke-width="8" stroke-linecap="round" />
+        <path d="M${cx + stage.bodyRx - 4} ${bodyY + 6} Q${cx + stage.bodyRx + 24} ${bodyY - 12} ${cx + stage.bodyRx + 14} ${bodyY - 24}" fill="none" stroke="#5C4938" stroke-width="2" stroke-linecap="round" />
 
-        const cardSurface = tx.pending
-          ? 'bg-[#FFFDF5] border-2 border-[#F59E0B] shadow-cozy'
-          : 'bg-white border border-souffle-border shadow-pill';
+        <!-- Plump Round Body -->
+        <ellipse cx="${cx}" cy="${bodyY}" rx="${stage.bodyRx}" ry="${stage.bodyRy}" fill="${stage.coat}" stroke="#5C4938" stroke-width="2.4" />
+        <!-- Fluffy Belly Patch -->
+        <ellipse cx="${cx}" cy="${bodyY + 3}" rx="${stage.bodyRx * 0.62}" ry="${stage.bodyRy * 0.65}" fill="${stage.belly}" />
 
-        return `
-          <article class="${cardSurface} rounded-2xl overflow-hidden flex items-stretch ${tx.settled ? 'opacity-70' : ''}">
-            <div class="w-2 ${tx.pending ? 'bg-amber-400' : stripeColor} shrink-0"></div>
-            <div class="flex-1 p-3 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${badgeStyle}">${tx.payer}</span>
-                  <span class="text-[10px] font-bold text-souffle-cocoaSoft">${tx.date} · ${splitText}</span>
-                  ${tx.settled ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-souffle-bg text-souffle-cocoaSoft border border-souffle-border">已通關</span>' : ''}
-                  ${tx.pending ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white shadow-xs">✉️ 待補金額</span>' : ''}
-                </div>
-                <h4 class="text-sm font-black text-souffle-cocoa truncate mt-1">${escapeHtml(tx.title)}</h4>
-              </div>
+        <!-- Cute Paws -->
+        <ellipse cx="${cx - stage.bodyRx * 0.45}" cy="${bodyY + stage.bodyRy - 2}" rx="8" ry="5" fill="#FFFFFF" stroke="#5C4938" stroke-width="2" />
+        <ellipse cx="${cx + stage.bodyRx * 0.45}" cy="${bodyY + stage.bodyRy - 2}" rx="8" ry="5" fill="#FFFFFF" stroke="#5C4938" stroke-width="2" />
 
-              <div class="flex items-center gap-1.5 shrink-0">
-                <div class="text-right mr-1">
-                  ${tx.pending
-                    ? `<button onclick="openEditModal('${tx.id}')" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-black shadow-xs active:scale-95">補上 $</button>`
-                    : `<p class="text-sm font-black ${isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark'}">${formatMoney(tx.amount)}</p>`
-                  }
-                </div>
-                <button onclick="cheerTx('${tx.id}', ${tx.likes})" class="px-2 py-1 rounded-full bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-[11px] font-black text-souffle-peachDark active:scale-90 transition" title="給這筆喝采">
-                  ❤️ ${tx.likes > 0 ? tx.likes : ''}
-                </button>
-                <button onclick="openEditModal('${tx.id}')" class="w-7 h-7 rounded-full bg-souffle-bg text-xs text-souffle-cocoaSoft hover:text-souffle-cocoa" title="修改">✏️</button>
-                <button onclick="deleteTx('${tx.id}')" class="w-7 h-7 rounded-full bg-souffle-bg text-xs text-souffle-cocoaSoft hover:text-rose-500" title="刪除">🗑️</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+        <!-- Cat Ears -->
+        <polygon points="${cx - earOffset - 7},${headY - 6} ${cx - earOffset + 2},${headY - stage.headR - 10} ${cx - 4},${headY - stage.headR + 3}" fill="${stage.patch}" stroke="#5C4938" stroke-width="2.2" stroke-linejoin="round" />
+        <polygon points="${cx + earOffset + 7},${headY - 6} ${cx + earOffset - 2},${headY - stage.headR - 10} ${cx + 4},${headY - stage.headR + 3}" fill="${stage.coat}" stroke="#5C4938" stroke-width="2.2" stroke-linejoin="round" />
+
+        <!-- Round Chubby Head -->
+        <circle cx="${cx}" cy="${headY}" r="${stage.headR}" fill="${stage.coat}" stroke="#5C4938" stroke-width="2.4" />
+        <!-- Calico Spot on Forehead -->
+        <path d="M${cx - stage.headR * 0.65} ${headY - stage.headR * 0.45} Q${cx - 4} ${headY - stage.headR * 0.15} ${cx - 2} ${headY - stage.headR * 0.96} A${stage.headR} ${stage.headR} 0 0 0 ${cx - stage.headR * 0.65} ${headY - stage.headR * 0.45} Z" fill="${stage.patch}" />
+
+        <!-- Happy Eyes, Blush & :3 Mouth -->
+        <circle cx="${cx - 9}" cy="${headY - 1}" r="2.6" fill="#5C4938" />
+        <circle cx="${cx + 9}" cy="${headY - 1}" r="2.6" fill="#5C4938" />
+        <ellipse cx="${cx - 14}" cy="${headY + 4}" rx="4.2" ry="2.5" fill="#F497A9" opacity="0.65" />
+        <ellipse cx="${cx + 14}" cy="${headY + 4}" rx="4.2" ry="2.5" fill="#F497A9" opacity="0.65" />
+        <path d="M${cx - 5} ${headY + 5} Q${cx - 2.5} ${headY + 8.5} ${cx} ${headY + 5} Q${cx + 2.5} ${headY + 8.5} ${cx + 5} ${headY + 5}" fill="none" stroke="#5C4938" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Whiskers -->
+        <line x1="${cx - stage.headR - 4}" y1="${headY + 2}" x2="${cx - stage.headR + 5}" y2="${headY + 3}" stroke="#5C4938" stroke-width="1.6" stroke-linecap="round" />
+        <line x1="${cx - stage.headR - 3}" y1="${headY + 7}" x2="${cx - stage.headR + 5}" y2="${headY + 6}" stroke="#5C4938" stroke-width="1.6" stroke-linecap="round" />
+        <line x1="${cx + stage.headR + 4}" y1="${headY + 2}" x2="${cx + stage.headR - 5}" y2="${headY + 3}" stroke="#5C4938" stroke-width="1.6" stroke-linecap="round" />
+        <line x1="${cx + stage.headR + 3}" y1="${headY + 7}" x2="${cx + stage.headR - 5}" y2="${headY + 6}" stroke="#5C4938" stroke-width="1.6" stroke-linecap="round" />
+
+        ${accessorySvg}
+      `;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    // =========================================================================
-    // 6. Calendar View (Cute Scrapbook Style)
-    // =========================================================================
-    function changeCalMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const monthStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
-      document.getElementById('calMonthTitle').textContent = `${calYear} 年 ${calMonth + 1} 月`;
-
-      const monthTxs = allTransactions.filter(t => (t.date || '').startsWith(monthStr));
-      const monthTotal = monthTxs.reduce((s, t) => s + (t.pending ? 0 : t.amount), 0);
-      document.getElementById('calMonthSummary').textContent =
-        `本月一起寫下 ${monthTxs.length} 筆幸福足跡 · 總計 ${formatMoney(monthTotal)} ✨`;
-
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const todayStr = getTodayStr();
-      const grid = document.getElementById('calDaysGrid');
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-14 rounded-2xl bg-souffle-bg/40"></div>`;
+    function petChubbyCat() {
+      const { stage } = computeCatStats();
+      catQuoteIdx = (catQuoteIdx + 1) % stage.quotes.length;
+      const bubble = document.getElementById('catSpeechBubble');
+      if (bubble) {
+        bubble.textContent = stage.quotes[catQuoteIdx];
       }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${monthStr}-${String(d).padStart(2, '0')}`;
-        const dayTxs = monthTxs.filter(t => t.date === dateStr);
-        const isSelected = dateStr === selectedDateStr;
-        const isToday = dateStr === todayStr;
-        const hasPending = dayTxs.some(t => t.pending);
-        const daySum = dayTxs.reduce((s, t) => s + (t.pending ? 0 : t.amount), 0);
-
-        let peiyunSum = 0, bensonSum = 0;
-        dayTxs.forEach(t => {
-          if (t.payer === '佩筠') peiyunSum += t.amount;
-          else bensonSum += t.amount;
-        });
-
-        let dotHtml = '';
-        if (dayTxs.length > 0) {
-          if (peiyunSum > bensonSum) dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-peach"></span>`;
-          else if (bensonSum > peiyunSum) dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-sea"></span>`;
-          else dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-honey"></span>`;
-        }
-
-        html += `
-          <button onclick="selectCalDay('${dateStr}')" class="relative h-14 rounded-2xl p-1 flex flex-col items-center justify-between border transition ${
-            isSelected
-              ? 'bg-souffle-honeySoft border-souffle-honey shadow-pill scale-[1.03]'
-              : dayTxs.length > 0
-                ? 'bg-souffle-bg border-souffle-border'
-                : 'bg-white border-souffle-border/60'
-          }">
-            <div class="w-full flex items-center justify-between px-0.5">
-              <span class="text-[11px] font-black ${isToday ? 'text-souffle-peachDark underline' : 'text-souffle-cocoa'}">${d}</span>
-              ${hasPending ? '<span class="text-[9px]">✉️</span>' : dotHtml}
-            </div>
-            ${dayTxs.length > 0
-              ? `<span class="text-[9px] font-black px-1 rounded bg-white/90 text-souffle-cocoa truncate max-w-full">${daySum > 0 ? '$' + daySum : '待補'}</span>`
-              : `<span class="text-[9px] text-souffle-cocoaSoft/40">·</span>`
-            }
-          </button>
-        `;
-      }
-
-      grid.innerHTML = html;
-      renderSelectedDayList();
+      showToast('🐾 胖胖貓發出幸福的呼嚕聲～');
     }
 
-    function selectCalDay(dateStr) {
-      selectedDateStr = dateStr;
-      renderCalendar();
-    }
-
-    function renderSelectedDayList() {
-      const parts = selectedDateStr.split('-');
-      document.getElementById('selectedDayTitle').textContent = `✨ ${Number(parts[1])} 月 ${Number(parts[2])} 日 的兩人小日常`;
-      const dayTxs = allTransactions.filter(t => t.date === selectedDateStr);
-      const listEl = document.getElementById('selectedDayList');
-
-      if (dayTxs.length === 0) {
-        listEl.innerHTML = `
-          <div class="p-4 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center">
-            <p class="text-xs font-bold text-souffle-cocoaSoft">今天沒有花錢錢，把時間都留給彼此發呆和抱抱 ☁️</p>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = dayTxs.map(tx => {
-        const isPeiyun = tx.payer === '佩筠';
-        return `
-          <div class="p-2.5 rounded-2xl bg-souffle-bg border border-souffle-border flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isPeiyun ? 'bg-souffle-peachSoft text-souffle-peachDark' : 'bg-souffle-seaSoft text-souffle-seaDark'}">${tx.payer}</span>
-                <span class="text-xs font-black text-souffle-cocoa truncate">${escapeHtml(tx.title)}</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-xs font-black text-souffle-cocoa">${tx.pending ? '✉️ 待補' : formatMoney(tx.amount)}</span>
-              <button onclick="openEditModal('${tx.id}')" class="w-6 h-6 rounded-full bg-white text-[11px]">✏️</button>
-              <button onclick="deleteTx('${tx.id}')" class="w-6 h-6 rounded-full bg-white text-[11px]">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 7. Base Exploration Map View
-    // =========================================================================
     function renderBaseView() {
-      const validCount = allTransactions.filter(t => !t.pending && t.amount > 0).length;
-      const exp = validCount * 50 + settlementLogs.length * 300;
-      document.getElementById('baseExpText').textContent = `${exp.toLocaleString()} EXP`;
+      const { totalKcal, peiyunCount, bensonCount, peiyunKcal, bensonKcal, stage } = computeCatStats();
 
-      let levelTitle = 'Lv.1 剛開張的小飯桌';
-      if (exp >= 2500) levelTitle = 'Lv.5 宇宙吃貨心願觀景台';
-      else if (exp >= 1500) levelTitle = 'Lv.4 滿漢全席星光城堡';
-      else if (exp >= 800) levelTitle = 'Lv.3 甜點吃到飽殿堂';
-      else if (exp >= 300) levelTitle = 'Lv.2 幸福雙人早午餐';
-      document.getElementById('baseLevelBadge').textContent = levelTitle;
+      // Update Header & Progress Bar
+      document.getElementById('catStageTitle').textContent = stage.name;
+      document.getElementById('catLevelBadge').textContent = `${totalKcal} kcal`;
 
-      selectLandmark(activeLandmarkIdx, false);
+      if (stage.nextKcal) {
+        const prevMin = stage.minKcal;
+        const span = stage.nextKcal - prevMin;
+        const progress = Math.min(100, Math.max(8, Math.round(((totalKcal - prevMin) / span) * 100)));
+        const remain = Math.max(0, stage.nextKcal - totalKcal);
+        document.getElementById('catNextHint').textContent = `再累積 ${remain} kcal 進化成「${stage.nextName}」`;
+        document.getElementById('catExpRatio').textContent = `${totalKcal} / ${stage.nextKcal}`;
+        document.getElementById('catExpBar').style.width = `${progress}%`;
+      } else {
+        document.getElementById('catNextHint').textContent = '🎉 已達成最高階皇家胖胖貓形態！';
+        document.getElementById('catExpRatio').textContent = 'MAX';
+        document.getElementById('catExpBar').style.width = '100%';
+      }
+
+      // Render Cat Sprite & Unlock Room Decorations
+      const spriteEl = document.getElementById('chubbyCatSprite');
+      if (spriteEl) spriteEl.innerHTML = buildChubbyCatSvg(stage);
+
+      [2, 3, 4, 5].forEach(lv => {
+        const el = document.getElementById(`decoLv${lv}`);
+        if (el) el.setAttribute('opacity', stage.level >= lv ? '1' : '0.2');
+      });
+
+      // Speech Bubble
+      const bubble = document.getElementById('catSpeechBubble');
+      if (bubble) {
+        bubble.textContent = stage.quotes[catQuoteIdx % stage.quotes.length];
+      }
+
+      // Dual Feeding Stats
+      document.getElementById('catTotalMealsText').textContent = `共餵食 ${peiyunCount + bensonCount} 餐`;
+      document.getElementById('peiyunFeedCount').textContent = `${peiyunCount} 筆 · ${peiyunKcal} kcal`;
+      document.getElementById('bensonFeedCount').textContent = `${bensonCount} 筆 · ${bensonKcal} kcal`;
+
+      // Furniture Grid
+      const furnGrid = document.getElementById('furnitureGrid');
+      if (furnGrid) {
+        furnGrid.innerHTML = FURNITURE_ITEMS.map(item => {
+          const unlocked = stage.level >= item.lv;
+          return `
+            <div class="p-2 rounded-2xl border text-center ${unlocked ? 'bg-souffle-honeySoft border-souffle-honey text-souffle-cocoa' : 'bg-souffle-bg border-souffle-border text-souffle-cocoaSoft opacity-60'}">
+              <div class="text-base">${unlocked ? item.icon : '🔒'}</div>
+              <p class="text-[10px] font-black mt-0.5 truncate">${item.label}</p>
+              <p class="text-[9px] font-bold">Lv.${item.lv}</p>
+            </div>
+          `;
+        }).join('');
+      }
 
       // Render Badges Wall
       const wall = document.getElementById('badgesWallContainer');
@@ -1124,38 +954,6 @@
           </div>
         `).join('');
       }
-    }
-
-    function selectLandmark(idx, showFeedback = true) {
-      activeLandmarkIdx = idx;
-      const lm = LANDMARKS[idx];
-      document.getElementById('lmTitle').textContent = lm.title;
-      document.getElementById('lmSubtitle').textContent = lm.subtitle;
-      document.getElementById('lmDesc').textContent = lm.desc;
-
-      document.querySelectorAll('.lm-pill').forEach((btn, i) => {
-        btn.className = i === idx
-          ? 'lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark whitespace-nowrap'
-          : 'lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap';
-      });
-
-      if (showFeedback) {
-        triggerAvatarQuote('random');
-      }
-    }
-
-    function triggerAvatarQuote(who) {
-      const bubble = document.getElementById('avatarSpeechBubble');
-      const pool = who === 'peiyun'
-        ? AVATAR_QUOTES.peiyun
-        : who === 'benson'
-          ? AVATAR_QUOTES.benson
-          : [...AVATAR_QUOTES.peiyun, ...AVATAR_QUOTES.benson];
-      const msg = pool[Math.floor(Math.random() * pool.length)];
-      bubble.textContent = msg;
-      bubble.classList.remove('hidden');
-      clearTimeout(window._bubbleTimer);
-      window._bubbleTimer = setTimeout(() => bubble.classList.add('hidden'), 3200);
     }
 
     // =========================================================================
