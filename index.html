@@ -4,2370 +4,1420 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>幸福發胖小本本 · 佩筠 × Benson</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    /**
-     * 頭像防破圖備援機制：
-     * 若在離線或隔離預覽環境找不到 ./peiyun.jpg 或 ./benson.png，自動平滑切換為可愛 RPG 徽章。
-     */
-    window.handleAvatarError = function (imgEl, personName) {
-      if (!imgEl || !imgEl.parentElement) return;
-      const emoji = personName === 'Benson' ? '🛡️' : '🎀';
-      imgEl.style.display = 'none';
-      if (!imgEl.parentElement.querySelector('.avatar-fallback')) {
-        const span = document.createElement('span');
-        span.className = 'avatar-fallback text-sm leading-none select-none font-bold';
-        span.textContent = emoji;
-        imgEl.parentElement.appendChild(span);
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            souffle: {
+              bg: '#FCF8F2',
+              card: '#FFFFFF',
+              border: '#EFE4D6',
+              cocoa: '#5C4938',
+              cocoaSoft: '#8C7561',
+              peach: '#F497A9',
+              peachDark: '#D96B82',
+              peachSoft: '#FFF2F5',
+              sea: '#7EB6D9',
+              seaDark: '#4E8CB5',
+              seaSoft: '#F0F7FC',
+              honey: '#F6C86E',
+              honeySoft: '#FFF9EB',
+              mint: '#8EC3A7',
+              mintSoft: '#F1F8F4'
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'Noto Sans TC', 'sans-serif']
+          },
+          boxShadow: {
+            cozy: '0 6px 20px -4px rgba(92, 73, 56, 0.08)',
+            pill: '0 3px 10px -2px rgba(92, 73, 56, 0.07)'
+          }
+        }
       }
     };
   </script>
   <style>
-    :root {
-      /* 日系舒芙蕾 × 蜜桃燕麥奶（低飽和粉蠟筆水彩風） */
-      --bg-souffle: #FCF8F2;
-      --card-cloud: #FFFFFF;
-      --border-cinnamon: #EFE4D6;
-      --peiyun-peach: #F497A9;
-      --peiyun-soft: #FFF2F5;
-      --peiyun-deep: #D96B82;
-      --benson-mist: #7EB6D9;
-      --benson-soft: #F0F7FC;
-      --benson-deep: #4E8CB5;
-      --honey-lemon: #F6C86E;
-      --honey-soft: #FFF9EB;
-      --honey-deep: #C8922A;
-      --ink-cocoa: #5C4938;
-      --ink-latte: #8C7561;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink-cocoa);
-      background-color: var(--bg-souffle);
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #FCF8F2;
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(244, 151, 169, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 86% 12%, rgba(126, 182, 217, 0.14) 0%, transparent 46%),
-        radial-gradient(#EFE0CC 1.3px, transparent 1.3px),
-        radial-gradient(#FBE8EC 1.3px, var(--bg-souffle) 1.3px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      background-position: 0 0, 0 0, 0 0, 16px 16px;
-      overflow-x: hidden;
-    }
-
-    /* 柔霧雲朵卡片與淺肉桂糖霜邊框 */
-    .pudding-card {
-      background: var(--card-cloud);
-      border: 2px solid var(--border-cinnamon);
-      border-radius: 26px;
-      box-shadow: 0 5px 0 #E9DCCB, 0 10px 22px rgba(140, 117, 97, 0.07);
-      position: relative;
-    }
-
-    .pudding-card-gold {
-      background: linear-gradient(180deg, #FFFDF9 0%, #FFF7E4 100%);
-      border: 2px solid #F6C86E;
-      border-radius: 26px;
-      box-shadow: 0 5px 0 #DFB15B, 0 10px 20px rgba(200, 146, 42, 0.12);
-      position: relative;
-    }
-
-    /* RPG 軟綿綿立體按壓按鈕 */
-    .rpg-btn {
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.15s ease;
-    }
-    .rpg-btn:active {
-      transform: translateY(3px);
-    }
-
-    .rpg-btn-gold {
-      background: linear-gradient(180deg, #FBE09C 0%, #F6C86E 100%);
-      border: 2px solid #C8922A;
-      box-shadow: 0 4px 0 #C8922A;
+        radial-gradient(circle at 12% 8%, rgba(244, 151, 169, 0.14), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(126, 182, 217, 0.15), transparent 30%),
+        radial-gradient(circle at 50% 92%, rgba(246, 200, 110, 0.12), transparent 34%);
       color: #5C4938;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      overscroll-behavior-y: none;
     }
-    .rpg-btn-gold:active {
-      box-shadow: 0 1px 0 #C8922A;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
-
-    .rpg-btn-strawberry {
-      background: linear-gradient(180deg, #F9B5C2 0%, #F497A9 100%);
-      border: 2px solid #D96B82;
-      box-shadow: 0 4px 0 #D96B82;
-      color: #FFFFFF;
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
-    .rpg-btn-strawberry:active {
-      box-shadow: 0 1px 0 #D96B82;
-    }
-
-    .rpg-btn-soda {
-      background: linear-gradient(180deg, #A3CDE6 0%, #7EB6D9 100%);
-      border: 2px solid #4E8CB5;
-      box-shadow: 0 4px 0 #4E8CB5;
-      color: #FFFFFF;
-    }
-    .rpg-btn-soda:active {
-      box-shadow: 0 1px 0 #4E8CB5;
-    }
-
-    .rpg-btn-soft {
-      background: #FFFBF5;
-      border: 2px solid #E9DCCB;
-      box-shadow: 0 3px 0 #E9DCCB;
-      color: #6B5542;
-    }
-    .rpg-btn-soft:active {
-      box-shadow: 0 1px 0 #E9DCCB;
-    }
-
-    /* 喝采愛心光暈 */
-    @keyframes cheerPulse {
-      0% { box-shadow: 0 5px 0 #F497A9, 0 0 0 0 rgba(244, 151, 169, 0.45); border-color: #F497A9; }
-      55% { box-shadow: 0 5px 0 #F497A9, 0 0 20px 6px rgba(244, 151, 169, 0.28); border-color: #F497A9; }
-      100% { box-shadow: 0 5px 0 #E9DCCB, 0 10px 22px rgba(140, 117, 97, 0.07); }
-    }
-    .cheer-glow {
-      animation: cheerPulse 1.35s ease-out;
-    }
-
-    /* 漂浮星光與頭像小氣泡 */
-    @keyframes sparkleFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.8; }
-      50% { transform: translateY(-6px) rotate(12deg) scale(1.12); opacity: 1; }
-    }
-    .sparkle-a {
-      animation: sparkleFloat 3.1s ease-in-out infinite;
-    }
-    .sparkle-b {
-      animation: sparkleFloat 3.7s ease-in-out 1.1s infinite;
-    }
-
-    @keyframes bubbleBob {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.06); }
-    }
-    .mood-bubble {
-      animation: bubbleBob 2.3s ease-in-out infinite;
-    }
-
-    /* 天秤擺動 */
-    .scale-beam {
-      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform-origin: 160px 44px;
-    }
-    .scale-pan {
-      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* 糖果經驗條 */
-    @keyframes candySlide {
-      0% { background-position: 0 0; }
-      100% { background-position: 28px 0; }
-    }
-    .candy-exp-bar {
-      background-image: repeating-linear-gradient(
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .scale-beam { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 50%; }
+    .scale-pan { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 12%; }
+    .washi-tape {
+      background: repeating-linear-gradient(
         -45deg,
-        rgba(255, 255, 255, 0.4),
-        rgba(255, 255, 255, 0.4) 7px,
-        transparent 7px,
-        transparent 14px
+        rgba(244, 151, 169, 0.32),
+        rgba(244, 151, 169, 0.32) 8px,
+        rgba(246, 200, 110, 0.28) 8px,
+        rgba(246, 200, 110, 0.28) 16px
       );
-      background-size: 28px 28px;
-      animation: candySlide 1.4s linear infinite;
-    }
-
-    /* 卡片與彈窗動畫 */
-    @keyframes cardPopIn {
-      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .card-pop {
-      opacity: 0;
-      animation: cardPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes drawerSlideUp {
-      0% { opacity: 0; transform: translateY(32px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .drawer-up {
-      animation: drawerSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes modalPopIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-pop {
-      animation: modalPopIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    @keyframes heartRise {
-      0% { opacity: 1; transform: translateY(0) scale(0.9); }
-      100% { opacity: 0; transform: translateY(-40px) scale(1.45); }
-    }
-    .floating-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 95;
-      font-size: 20px;
-      animation: heartRise 0.78s ease-out forwards;
-    }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(520deg); opacity: 0; }
-    }
-    .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 95;
-      animation: confettiFall 2.2s ease-out forwards;
-    }
-
-    @keyframes beaconPulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.18); opacity: 0.35; }
-    }
-    .map-beacon {
-      transform-origin: center;
-      transform-box: fill-box;
-      animation: beaconPulse 2.3s ease-in-out infinite;
-    }
-
-    .avatar-shell {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .avatar-shell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
   </style>
 </head>
-<body class="pb-28">
-  <div id="app" class="max-w-lg mx-auto px-4 pt-4">
-    <!-- ==================== 頂部標題列 ==================== -->
-    <header class="flex items-start justify-between gap-2 mb-4">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- 雙人頭像徽章：佩筠 (#F497A9 蜜桃鮮奶油粉) × Benson (#7EB6D9 迷霧海鹽藍) -->
-        <div class="flex items-center -space-x-2.5 shrink-0">
-          <div class="avatar-shell w-11 h-11 rounded-full border-2 border-[#F497A9] bg-[#FFF2F5] shadow-[0_2px_0_#D96B82] z-10">
-            <img src="./peiyun.jpg" alt="佩筠" onerror="handleAvatarError(this, '佩筠')" />
-          </div>
-          <div class="avatar-shell w-11 h-11 rounded-full border-2 border-[#7EB6D9] bg-[#F0F7FC] shadow-[0_2px_0_#4E8CB5]">
-            <img src="./benson.png" alt="Benson" onerror="handleAvatarError(this, 'Benson')" />
-          </div>
+<body class="min-h-screen pb-28">
+  <div id="app" class="max-w-md mx-auto px-4 pt-4">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between mb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-black tracking-tight text-souffle-cocoa">幸福發胖小本本</h1>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-souffle-honeySoft border border-souffle-honey/60 text-souffle-cocoa">
+            佩筠 × Benson
+          </span>
         </div>
-
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-sm sm:text-base font-black text-[#5C4938] truncate">幸福發胖小本本</h1>
-            <span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-[#FFF2F5] text-[#D96B82] border border-[#F8C8D2] shrink-0">
-              佩筠 × Benson
-            </span>
-            <button
-              id="headerBaseBadgeBtn"
-              type="button"
-              onclick="switchTab('base')"
-              class="rpg-btn px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#FFF9EB] text-[#9A6D1F] border border-[#F6C86E] shrink-0"
-            >
-              🗺️ 基地 Lv.1
-            </button>
-          </div>
-          <p class="text-xs font-extrabold text-[#D96B82] mt-0.5 tracking-wide">
-            一起記下三餐四季 🌸
-          </p>
-        </div>
+        <p class="text-xs font-bold text-souffle-cocoaSoft mt-0.5">一起記下三餐四季 🌸</p>
       </div>
-
-      <!-- 同步狀態按鈕 -->
-      <button
-        id="syncStatusBtn"
-        type="button"
-        class="rpg-btn rpg-btn-soft px-3 py-1.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 shrink-0 mt-0.5"
-      >
-        <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-white animate-pulse"></span>
-        <span id="syncHeaderText">同步狀態</span>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <span id="syncBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-souffle-border shadow-pill text-souffle-cocoaSoft">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncText">連線中…</span>
+        </span>
+      </div>
     </header>
 
-    <!-- 全域提示氣泡 -->
-    <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md px-4 py-3 rounded-2xl bg-[#5C4938] border-2 border-[#F6C86E] text-xs sm:text-sm font-bold text-[#FCF8F2] shadow-xl flex items-center justify-between gap-3">
-      <span id="toastMessage" class="leading-snug"></span>
-      <button type="button" onclick="hideToast()" class="text-xs font-extrabold text-[#FBE09C] hover:text-white px-2 py-1 shrink-0">好喔</button>
-    </div>
+    <!-- Pending Draft Banner (Only shown if pending items exist) -->
+    <button id="pendingBanner" onclick="openPendingModal()" class="hidden w-full mb-3 px-3.5 py-2.5 rounded-2xl bg-souffle-honeySoft border border-souffle-honey/80 shadow-pill flex items-center justify-between text-left active:scale-[0.99] transition">
+      <div class="flex items-center gap-2">
+        <span class="text-base">✉️</span>
+        <div>
+          <p id="pendingBannerTitle" class="text-xs font-extrabold text-souffle-cocoa">還有 0 筆小紙條待補金額</p>
+          <p class="text-[11px] text-souffle-cocoaSoft">點我打開小精靈待補視窗，順手補上數字 ✨</p>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-extrabold text-souffle-cocoa border border-souffle-border">去補帳 →</span>
+    </button>
 
-    <!-- ==================== 分頁一：記帳天秤與首頁帳目 ==================== -->
-    <main id="tab-scale" class="space-y-4">
-      <!-- 雙人 RPG 記帳天秤 -->
-      <section class="pudding-card p-4 sm:p-5 overflow-hidden">
-        <div class="flex items-center justify-between text-xs mb-1">
-          <span id="stageBadge" class="px-3 py-1 rounded-full bg-[#FFF9EB] border border-[#F6C86E] text-[#9A6D1F] font-extrabold">
-            🥞 第 1 關冒險中
+    <!-- VIEW 1: LEDGER HOME -->
+    <main id="view-home" class="space-y-3.5">
+      <!-- RPG Balance Scale Card -->
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoa">
+            ⚖️ 記帳天秤 · <span id="roundLabel">第 1 輪日常</span>
           </span>
-          <button
-            type="button"
-            onclick="switchTab('base')"
-            class="text-[#D96B82] hover:text-[#B95168] font-extrabold flex items-center gap-1 transition"
-          >
-            <span>前往基地地圖</span>
-            <span>➔</span>
-          </button>
+          <span id="scaleStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-peachSoft text-souffle-peachDark">
+            計算默契中…
+          </span>
         </div>
 
-        <!-- 天秤 SVG（左盤蜜桃鮮奶油粉 #F497A9 佩筠 / 右盤迷霧海鹽藍 #7EB6D9 Benson） -->
-        <div class="relative flex flex-col items-center my-1">
-          <svg class="w-full max-w-[340px] h-[166px] overflow-visible" viewBox="0 0 320 166" aria-label="雙人記帳天秤">
-            <defs>
-              <linearGradient id="puddingBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#F9B5C2" />
-                <stop offset="50%" stop-color="#F6C86E" />
-                <stop offset="100%" stop-color="#A3CDE6" />
-              </linearGradient>
-              <linearGradient id="caramelPillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#E7BA8A" />
-                <stop offset="100%" stop-color="#D49E6A" />
-              </linearGradient>
-              <linearGradient id="strawberryPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#F9B5C2" />
-                <stop offset="100%" stop-color="#F497A9" />
-              </linearGradient>
-              <linearGradient id="sodaPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#A3CDE6" />
-                <stop offset="100%" stop-color="#7EB6D9" />
-              </linearGradient>
-              <clipPath id="scalePeiyunClip">
-                <circle cx="56" cy="83" r="18" />
-              </clipPath>
-              <clipPath id="scaleBensonClip">
-                <circle cx="264" cy="83" r="18" />
-              </clipPath>
-            </defs>
+        <!-- Dual Avatars + Interactive SVG Balance Scale -->
+        <div class="relative pt-1 pb-2">
+          <div class="flex items-center justify-between px-2 mb-1">
+            <!-- Peiyun Left -->
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <img src="./peiyun.jpg" alt="佩筠" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-full object-cover border-2 border-souffle-peach shadow-sm bg-souffle-peachSoft" />
+                <div style="display:none" class="w-11 h-11 rounded-full border-2 border-souffle-peach bg-souffle-peachSoft items-center justify-center text-lg">🎀</div>
+                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full text-[10px] font-black bg-souffle-peach text-white">佩筠</span>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold text-souffle-cocoaSoft">本輪先墊</p>
+                <p id="peiyunPaidTotal" class="text-sm font-black text-souffle-peachDark">$0</p>
+              </div>
+            </div>
 
-            <!-- 漂浮星星與舒芙蕾蜜桃小裝飾 -->
-            <text x="82" y="23" font-size="13" class="sparkle-a">✨</text>
-            <text x="226" y="23" font-size="13" class="sparkle-b">🍑</text>
-            <text x="114" y="132" font-size="11" class="sparkle-b">🥞</text>
-            <text x="194" y="132" font-size="11" class="sparkle-a">🫧</text>
+            <!-- Benson Right -->
+            <div class="flex items-center gap-2 text-right">
+              <div>
+                <p class="text-[11px] font-bold text-souffle-cocoaSoft">本輪先墊</p>
+                <p id="bensonPaidTotal" class="text-sm font-black text-souffle-seaDark">$0</p>
+              </div>
+              <div class="relative">
+                <img src="./benson.png" alt="Benson" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-full object-cover border-2 border-souffle-sea shadow-sm bg-souffle-seaSoft" />
+                <div style="display:none" class="w-11 h-11 rounded-full border-2 border-souffle-sea bg-souffle-seaSoft items-center justify-center text-lg">🛡️</div>
+                <span class="absolute -bottom-1 -left-1 px-1.5 py-0.2 rounded-full text-[10px] font-black bg-souffle-sea text-white">Benson</span>
+              </div>
+            </div>
+          </div>
 
-            <!-- 頂部刻度弧與燕麥奶底座立柱 -->
-            <path d="M 138 22 A 24 24 0 0 1 182 22" fill="none" stroke="#E9DCCB" stroke-width="3" stroke-linecap="round" />
-            <rect x="110" y="146" width="100" height="12" rx="6" fill="#C99664" stroke="#5C4938" stroke-width="1.8" />
-            <rect x="126" y="136" width="68" height="11" rx="5.5" fill="#E7BA8A" stroke="#5C4938" stroke-width="1.8" />
-            <rect x="153" y="44" width="14" height="94" rx="6" fill="url(#caramelPillarGrad)" stroke="#5C4938" stroke-width="1.8" />
-            <circle cx="160" cy="96" r="8" fill="#FCF8F2" stroke="#5C4938" stroke-width="1.6" />
-            <text x="160" y="100" text-anchor="middle" font-size="10">💛</text>
-
-            <!-- 可擺動橫梁 -->
+          <!-- SVG Scale -->
+          <svg viewBox="0 0 320 112" class="w-full h-28 overflow-visible select-none">
+            <!-- Base & Pillar -->
+            <ellipse cx="160" cy="104" rx="44" ry="6" fill="#EFE4D6" />
+            <path d="M138 103 L148 92 L172 92 L182 103 Z" fill="#F6C86E" stroke="#5C4938" stroke-width="2" stroke-linejoin="round" />
+            <rect x="156" y="28" width="8" height="65" rx="4" fill="#F6C86E" stroke="#5C4938" stroke-width="2" />
+            <!-- Rotating Beam -->
             <g id="scaleBeamGroup" class="scale-beam">
-              <path d="M 160 18 L 154.5 40 L 165.5 40 Z" fill="#F6C86E" stroke="#5C4938" stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M 52 44 Q 106 33 160 44 Q 214 33 268 44" fill="none" stroke="#5C4938" stroke-width="10.5" stroke-linecap="round" />
-              <path d="M 52 44 Q 106 33 160 44 Q 214 33 268 44" fill="none" stroke="url(#puddingBeamGrad)" stroke-width="7" stroke-linecap="round" />
-              <circle cx="56" cy="44" r="6" fill="#F6C86E" stroke="#5C4938" stroke-width="1.8" />
-              <circle cx="264" cy="44" r="6" fill="#F6C86E" stroke="#5C4938" stroke-width="1.8" />
-
-              <!-- 左盤：佩筠（蜜桃鮮奶油粉 #F497A9） -->
+              <line x1="64" y1="34" x2="256" y2="34" stroke="#5C4938" stroke-width="4" stroke-linecap="round" />
+              <circle cx="64" cy="34" r="5" fill="#F497A9" stroke="#5C4938" stroke-width="2" />
+              <circle cx="256" cy="34" r="5" fill="#7EB6D9" stroke="#5C4938" stroke-width="2" />
+              <!-- Left Pan (Peiyun) -->
               <g id="leftPanGroup" class="scale-pan">
-                <line x1="56" y1="50" x2="22" y2="108" stroke="#F497A9" stroke-width="2" stroke-linecap="round" />
-                <line x1="56" y1="50" x2="56" y2="108" stroke="#F497A9" stroke-width="1.5" stroke-dasharray="3 2" />
-                <line x1="56" y1="50" x2="90" y2="108" stroke="#F497A9" stroke-width="2" stroke-linecap="round" />
-
-                <circle cx="56" cy="83" r="20" fill="#FFF2F5" stroke="#F497A9" stroke-width="2.4" />
-                <text x="56" y="89" text-anchor="middle" font-size="18">🎀</text>
-                <image
-                  href="./peiyun.jpg"
-                  x="38"
-                  y="65"
-                  width="36"
-                  height="36"
-                  preserveAspectRatio="xMidYMid slice"
-                  clip-path="url(#scalePeiyunClip)"
-                  onerror="this.style.display='none'"
-                />
-                <rect x="33" y="98" width="46" height="15" rx="7.5" fill="#FFF2F5" stroke="#F497A9" stroke-width="1.5" />
-                <text x="56" y="108.5" text-anchor="middle" fill="#D96B82" font-size="9.5" font-weight="800">佩筠</text>
-
-                <g class="mood-bubble">
-                  <circle cx="80" cy="67" r="11" fill="#FFFFFF" stroke="#F497A9" stroke-width="1.6" />
-                  <text id="peiyunMoodEmoji" x="80" y="71" text-anchor="middle" font-size="11">✨</text>
-                </g>
-
-                <path d="M 16 112 L 96 112 C 91 131, 21 131, 16 112 Z" fill="url(#strawberryPanGrad)" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="64" y1="34" x2="42" y2="68" stroke="#8C7561" stroke-width="1.8" />
+                <line x1="64" y1="34" x2="86" y2="68" stroke="#8C7561" stroke-width="1.8" />
+                <path d="M34 68 Q64 84 94 68 Z" fill="#FFF2F5" stroke="#F497A9" stroke-width="2.5" stroke-linejoin="round" />
+                <text x="64" y="64" text-anchor="middle" font-size="14">🧁</text>
               </g>
-
-              <!-- 右盤：Benson（迷霧海鹽藍 #7EB6D9） -->
+              <!-- Right Pan (Benson) -->
               <g id="rightPanGroup" class="scale-pan">
-                <line x1="264" y1="50" x2="230" y2="108" stroke="#7EB6D9" stroke-width="2" stroke-linecap="round" />
-                <line x1="264" y1="50" x2="264" y2="108" stroke="#7EB6D9" stroke-width="1.5" stroke-dasharray="3 2" />
-                <line x1="264" y1="50" x2="298" y2="108" stroke="#7EB6D9" stroke-width="2" stroke-linecap="round" />
-
-                <circle cx="264" cy="83" r="20" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2.4" />
-                <text x="264" y="89" text-anchor="middle" font-size="18">🛡️</text>
-                <image
-                  href="./benson.png"
-                  x="246"
-                  y="65"
-                  width="36"
-                  height="36"
-                  preserveAspectRatio="xMidYMid slice"
-                  clip-path="url(#scaleBensonClip)"
-                  onerror="this.style.display='none'"
-                />
-                <rect x="239" y="98" width="50" height="15" rx="7.5" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="1.5" />
-                <text x="264" y="108.5" text-anchor="middle" fill="#4E8CB5" font-size="9.5" font-weight="800">Benson</text>
-
-                <g class="mood-bubble">
-                  <circle cx="288" cy="67" r="11" fill="#FFFFFF" stroke="#7EB6D9" stroke-width="1.6" />
-                  <text id="bensonMoodEmoji" x="288" y="71" text-anchor="middle" font-size="11">✨</text>
-                </g>
-
-                <path d="M 224 112 L 304 112 C 299 131, 229 131, 224 112 Z" fill="url(#sodaPanGrad)" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="256" y1="34" x2="234" y2="68" stroke="#8C7561" stroke-width="1.8" />
+                <line x1="256" y1="34" x2="278" y2="68" stroke="#8C7561" stroke-width="1.8" />
+                <path d="M226 68 Q256 84 286 68 Z" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2.5" stroke-linejoin="round" />
+                <text x="256" y="64" text-anchor="middle" font-size="14">🧋</text>
               </g>
             </g>
-
-            <circle cx="160" cy="44" r="9" fill="#F6C86E" stroke="#5C4938" stroke-width="2" />
-            <circle cx="160" cy="44" r="3.2" fill="#FCF8F2" />
+            <!-- Center Heart Pivot -->
+            <circle cx="160" cy="34" r="11" fill="#FFF9EB" stroke="#5C4938" stroke-width="2.2" />
+            <text x="160" y="38" text-anchor="middle" font-size="11">💛</text>
           </svg>
+
+          <!-- Dual-Color Tilt Ratio Bar -->
+          <div class="mt-1 px-1">
+            <div class="flex justify-between text-[11px] font-extrabold mb-1">
+              <span class="text-souffle-peachDark" id="leftRatioText">佩筠 50%</span>
+              <span class="text-souffle-cocoa" id="diffCenterText">差額 $0</span>
+              <span class="text-souffle-seaDark" id="rightRatioText">Benson 50%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-souffle-bg border border-souffle-border overflow-hidden flex">
+              <div id="leftRatioBar" style="width: 50%" class="h-full bg-souffle-peach transition-all duration-500"></div>
+              <div id="rightRatioBar" style="width: 50%" class="h-full bg-souffle-sea transition-all duration-500"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- 雙人代表色差額傾向進度條（蜜桃粉 vs 迷霧海鹽藍） -->
-        <div class="mb-2.5 px-1">
-          <div class="flex items-center justify-between text-[10.5px] font-extrabold mb-1">
-            <span class="text-[#D96B82]">🎀 佩筠側</span>
-            <span id="scaleRatioLabel" class="text-[#8C7561]">50% · 完美平衡 · 50%</span>
-            <span class="text-[#4E8CB5]">Benson 側 🛡️</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-[#F8F1E7] border border-[#E9DCCB] overflow-hidden flex">
-            <div id="scalePinkBar" class="h-full bg-gradient-to-r from-[#F9B5C2] to-[#F497A9] transition-all duration-500" style="width: 50%"></div>
-            <div id="scaleBlueBar" class="h-full bg-gradient-to-r from-[#7EB6D9] to-[#A3CDE6] transition-all duration-500" style="width: 50%"></div>
-          </div>
-        </div>
-
-        <!-- 天秤核心結論與可愛有趣動態小語 -->
-        <div class="text-center bg-gradient-to-r from-[#FFF2F5] via-[#FFFDF9] to-[#F0F7FC] border-2 border-[#EFE4D6] rounded-2xl py-3 px-3.5 space-y-1.5">
-          <p id="scaleMainText" class="text-base sm:text-lg font-black text-[#4B8B60]">
-            ✨ 目前兩邊完全平衡
+        <!-- RPG Dynamic Dialogue Box -->
+        <div class="mt-2.5 p-3 rounded-2xl bg-souffle-bg border border-souffle-border flex items-start gap-2.5">
+          <span class="text-lg leading-none mt-0.5">💬</span>
+          <p id="rpgDialogueText" class="text-xs font-bold leading-relaxed text-souffle-cocoa">
+            ⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨
           </p>
-          <div class="px-3 py-1.5 rounded-xl bg-white/95 border border-[#EFE4D6]">
-            <p id="scalePlayfulText" class="text-xs font-extrabold text-[#5C4938] leading-relaxed">
-              ⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨
-            </p>
+        </div>
+
+        <!-- Settle Action Row -->
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <div class="text-[11px] font-bold text-souffle-cocoaSoft">
+            本輪累積花費：<span id="roundTotalSpent" class="font-black text-souffle-cocoa">$0</span>
           </div>
-          <div class="flex items-center justify-center gap-2 pt-0.5 flex-wrap">
-            <p id="scaleSubText" class="text-[11px] font-bold text-[#8C7561]">
-              正在同步雲端紀錄...
-            </p>
-            <button
-              id="quickSettleBtn"
-              type="button"
-              class="hidden rpg-btn rpg-btn-gold px-3 py-1 rounded-full text-[11px] font-extrabold"
-            >
-              ✨ 默契結算 · 幸福通關！
+          <button onclick="openSettleModal()" class="px-3.5 py-2 rounded-full bg-souffle-honeySoft hover:bg-souffle-honey/40 border border-souffle-honey text-xs font-black text-souffle-cocoa shadow-pill active:scale-95 transition">
+            ✨ 默契結算 · 通關
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Pills -->
+      <section class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition">
+          全部紀錄
+        </button>
+        <button onclick="setFilter('pending')" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition">
+          ✉️ 只看待補
+        </button>
+        <button onclick="setFilter('peiyun')" data-filter="peiyun" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-peachDark border border-souffle-border whitespace-nowrap transition">
+          🎀 佩筠先付
+        </button>
+        <button onclick="setFilter('benson')" data-filter="benson" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-seaDark border border-souffle-border whitespace-nowrap transition">
+          🛡️ Benson先付
+        </button>
+        <button onclick="setFilter('unsettled')" data-filter="unsettled" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoaSoft border border-souffle-border whitespace-nowrap transition">
+          本輪未結算
+        </button>
+      </section>
+
+      <!-- Transaction Feed -->
+      <section id="txListContainer" class="space-y-2.5 pb-4">
+        <div class="bg-white rounded-3xl border border-souffle-border p-6 text-center">
+          <p class="text-2xl mb-1">🍮</p>
+          <p class="text-xs font-bold text-souffle-cocoaSoft">正在翻開幸福發胖小本本…</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: TIMELINE NOTEBOOK CALENDAR -->
+    <main id="view-calendar" class="hidden space-y-3.5">
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
+        <div class="washi-tape h-3 w-24 mx-auto -mt-4 mb-2 rounded-b-lg opacity-80"></div>
+        <!-- Month Switcher -->
+        <div class="flex items-center justify-between mb-2">
+          <button onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">‹</button>
+          <div class="text-center">
+            <h2 id="calMonthTitle" class="text-base font-black text-souffle-cocoa">2026 年 12 月</h2>
+            <p id="calMonthSummary" class="text-[11px] font-bold text-souffle-cocoaSoft">本月一起寫下 0 筆幸福足跡 ✨</p>
+          </div>
+          <button onclick="changeCalMonth(1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">›</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex items-center justify-center gap-3 text-[10px] font-bold text-souffle-cocoaSoft mb-2.5">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-peach"></span>佩筠主付</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-sea"></span>Benson主付</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-honey"></span>平分/雙人</span>
+          <span class="inline-flex items-center gap-1">✉️ 待補小紙條</span>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-black mb-1.5">
+          <div class="text-souffle-peachDark">日</div>
+          <div class="text-souffle-cocoaSoft">一</div>
+          <div class="text-souffle-cocoaSoft">二</div>
+          <div class="text-souffle-cocoaSoft">三</div>
+          <div class="text-souffle-cocoaSoft">四</div>
+          <div class="text-souffle-cocoaSoft">五</div>
+          <div class="text-souffle-peachDark">六</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+      </section>
+
+      <!-- Selected Day Story Card -->
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 id="selectedDayTitle" class="text-sm font-black text-souffle-cocoa">✨ 今日的兩人小日常</h3>
+            <p id="selectedDaySub" class="text-[11px] font-bold text-souffle-cocoaSoft">點擊日期貼紙查看或補記這天的美食足跡</p>
+          </div>
+          <button onclick="openAddModalForSelectedDate()" class="px-3 py-1.5 rounded-full bg-souffle-peachSoft hover:bg-souffle-peach/25 border border-souffle-peach text-xs font-black text-souffle-peachDark active:scale-95 transition">
+            ＋ 新增這天
+          </button>
+        </div>
+        <div id="selectedDayList" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: COZY RPG BASE EXPLORATION MAP -->
+    <main id="view-base" class="hidden space-y-3.5">
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <span id="baseLevelBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-souffle-honeySoft border border-souffle-honey text-souffle-cocoa">
+              Lv.1 剛開張的小飯桌
+            </span>
+            <h2 class="text-base font-black text-souffle-cocoa mt-1">🗺️ 雙人吃貨基地探索地圖</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-bold text-souffle-cocoaSoft">幸福共鳴點數</p>
+            <p id="baseExpText" class="text-sm font-black text-souffle-peachDark">0 EXP</p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Exploration Map -->
+        <div class="relative rounded-2xl border border-souffle-border bg-souffle-bg overflow-hidden p-2">
+          <!-- Speech Bubble Overlay -->
+          <div id="avatarSpeechBubble" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[88%] px-3.5 py-2 rounded-2xl bg-white/95 border-2 border-souffle-peach shadow-cozy text-xs font-extrabold text-souffle-cocoa text-center animate-pop">
+            今天也要一起吃飽飽！🧋
+          </div>
+
+          <svg viewBox="0 0 340 230" class="w-full h-56 select-none">
+            <!-- Soft Watercolor Terrain -->
+            <rect x="0" y="0" width="340" height="230" rx="16" fill="#FCF8F2" />
+            <ellipse cx="75" cy="175" rx="70" ry="42" fill="#F1F8F4" />
+            <ellipse cx="265" cy="65" rx="75" ry="48" fill="#FFF2F5" />
+            <ellipse cx="260" cy="185" rx="68" ry="38" fill="#F0F7FC" />
+            <!-- Winding Adventure Path -->
+            <path d="M55 178 Q110 135 155 155 T255 155 T225 75 T95 62" fill="none" stroke="#EFE4D6" stroke-width="10" stroke-linecap="round" />
+            <path d="M55 178 Q110 135 155 155 T255 155 T225 75 T95 62" fill="none" stroke="#F6C86E" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+
+            <!-- Landmark 1: Coffee Corner (55, 178) -->
+            <g onclick="selectLandmark(0)" class="cursor-pointer">
+              <circle cx="55" cy="178" r="22" fill="#FFFFFF" stroke="#F497A9" stroke-width="2.5" />
+              <text x="55" y="184" text-anchor="middle" font-size="18">☕</text>
+              <text x="55" y="212" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">晨光咖啡角</text>
+            </g>
+
+            <!-- Landmark 2: Dining Table (155, 155) -->
+            <g onclick="selectLandmark(1)" class="cursor-pointer">
+              <circle id="lmCircle1" cx="155" cy="155" r="22" fill="#FFFFFF" stroke="#F6C86E" stroke-width="2.5" />
+              <text x="155" y="161" text-anchor="middle" font-size="18">🍽️</text>
+              <text x="155" y="189" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">暖胃共享餐桌</text>
+            </g>
+
+            <!-- Landmark 3: Cozy Sofa Campfire (262, 160) -->
+            <g onclick="selectLandmark(2)" class="cursor-pointer">
+              <circle id="lmCircle2" cx="262" cy="160" r="22" fill="#FFFFFF" stroke="#7EB6D9" stroke-width="2.5" />
+              <text x="262" y="166" text-anchor="middle" font-size="18">🛋️</text>
+              <text x="262" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">抱枕營火窩</text>
+            </g>
+
+            <!-- Landmark 4: Breeze Walk (225, 72) -->
+            <g onclick="selectLandmark(3)" class="cursor-pointer">
+              <circle id="lmCircle3" cx="225" cy="72" r="22" fill="#FFFFFF" stroke="#8EC3A7" stroke-width="2.5" />
+              <text x="225" y="78" text-anchor="middle" font-size="18">🏙️</text>
+              <text x="225" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">晚風散步徑</text>
+            </g>
+
+            <!-- Landmark 5: Starry Observatory (92, 58) -->
+            <g onclick="selectLandmark(4)" class="cursor-pointer">
+              <circle id="lmCircle4" cx="92" cy="58" r="24" fill="#FFF9EB" stroke="#F6C86E" stroke-width="3" />
+              <text x="92" y="65" text-anchor="middle" font-size="20">✨</text>
+              <text x="92" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#5C4938">星月觀景台</text>
+            </g>
+          </svg>
+
+          <!-- Interactive Couple Avatar Stamps on Map -->
+          <div id="mapAvatarPin" class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 rounded-full border border-souffle-border shadow-pill">
+            <button onclick="triggerAvatarQuote('peiyun')" class="relative active:scale-90 transition" title="戳戳佩筠">
+              <img src="./peiyun.jpg" alt="佩筠" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border-2 border-souffle-peach" />
+              <span style="display:none" class="w-8 h-8 rounded-full bg-souffle-peachSoft border-2 border-souffle-peach items-center justify-center text-sm">🎀</span>
+            </button>
+            <button onclick="triggerAvatarQuote('benson')" class="relative active:scale-90 transition" title="戳戳Benson">
+              <img src="./benson.png" alt="Benson" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-8 h-8 rounded-full object-cover border-2 border-souffle-sea" />
+              <span style="display:none" class="w-8 h-8 rounded-full bg-souffle-seaSoft border-2 border-souffle-sea items-center justify-center text-sm">🛡️</span>
+            </button>
+            <button onclick="triggerAvatarQuote('random')" class="text-[11px] font-black text-souffle-cocoa pl-0.5 pr-1">
+              戳一下 💬
             </button>
           </div>
         </div>
-      </section>
 
-      <!-- 待補小紙條快捷按鈕 -->
-      <div id="pendingDraftWrap" class="hidden">
-        <button
-          id="openPendingModalBtn"
-          type="button"
-          class="rpg-btn rpg-btn-gold w-full py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-between"
-        >
-          <span class="flex items-center gap-2">
-            <span>✉️</span>
-            <span id="pendingDraftLabel">還有 0 筆小紙條待補金額</span>
-          </span>
-          <span class="text-xs bg-white/90 px-2.5 py-1 rounded-full text-[#5C4938]">點我補金額 ➔</span>
-        </button>
-      </div>
-
-      <!-- 搜尋與極簡篩選膠囊 -->
-      <section class="space-y-2">
-        <div class="relative">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="搜尋品項、備註或 #標籤..."
-            class="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-white border-2 border-[#EFE4D6] focus:border-[#F497A9] focus:outline-none text-sm font-bold text-[#5C4938] placeholder-[#B6A18E]"
-          />
-          <span class="text-sm absolute left-3 top-1/2 -translate-y-1/2">🔍</span>
-          <button
-            id="clearSearchBtn"
-            type="button"
-            class="hidden text-xs font-extrabold text-[#8C7561] hover:text-[#5C4938] absolute right-3 top-1/2 -translate-y-1/2"
-          >
-            ✕
-          </button>
+        <!-- Landmark Pills -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1">
+          <button onclick="selectLandmark(0)" id="lmPill0" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark whitespace-nowrap">☕ 晨光咖啡角</button>
+          <button onclick="selectLandmark(1)" id="lmPill1" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🍽️ 暖胃共享餐桌</button>
+          <button onclick="selectLandmark(2)" id="lmPill2" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🛋️ 抱枕營火窩</button>
+          <button onclick="selectLandmark(3)" id="lmPill3" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">🏙️ 晚風散步徑</button>
+          <button onclick="selectLandmark(4)" id="lmPill4" class="lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap">✨ 星月觀景台</button>
         </div>
 
-        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button type="button" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#5C4938] text-white shrink-0">全部</button>
-          <button type="button" data-filter="draft" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF7] text-[#9A6D1F] border border-[#F6C86E] shrink-0">✉️ 只看待補</button>
-          <button type="button" data-filter="peiyun" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFF2F5] text-[#D96B82] border border-[#F8C8D2] shrink-0">🎀 佩筠先付</button>
-          <button type="button" data-filter="benson" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F0F7FC] text-[#4E8CB5] border border-[#C6E1F2] shrink-0">🛡️ Benson先付</button>
-          <button type="button" data-filter="unsettled" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-[#6B5542] border border-[#E9DCCB] shrink-0">待結算</button>
-        </div>
-      </section>
-
-      <!-- 帳目卡片流 -->
-      <section id="expenseFeed" class="space-y-3"></section>
-    </main>
-
-    <!-- ==================== 分頁二：基地探索地圖 ==================== -->
-    <main id="tab-base" class="hidden space-y-4">
-      <!-- 雙人頭像合照與浪漫引言 -->
-      <section class="pudding-card p-4 sm:p-5 bg-gradient-to-br from-[#FFF2F5] via-[#FFFDF9] to-[#F0F7FC]">
-        <div class="flex items-center gap-3.5">
-          <div class="flex items-center -space-x-3 shrink-0">
-            <div class="avatar-shell w-14 h-14 rounded-full border-[3px] border-[#F497A9] bg-[#FFF2F5] shadow-[0_3px_0_#D96B82] z-10">
-              <img src="./peiyun.jpg" alt="佩筠" onerror="handleAvatarError(this, '佩筠')" />
-            </div>
-            <div class="avatar-shell w-14 h-14 rounded-full border-[3px] border-[#7EB6D9] bg-[#F0F7FC] shadow-[0_3px_0_#4E8CB5]">
-              <img src="./benson.png" alt="Benson" onerror="handleAvatarError(this, 'Benson')" />
-            </div>
+        <!-- Landmark Story Card -->
+        <div id="landmarkStoryCard" class="mt-2.5 p-3.5 rounded-2xl bg-souffle-bg border border-souffle-border">
+          <div class="flex items-center justify-between mb-1">
+            <h3 id="lmTitle" class="text-sm font-black text-souffle-cocoa">☕ 晨光咖啡小角落</h3>
+            <span id="lmTag" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-souffle-border text-souffle-peachDark">已點亮 ✨</span>
           </div>
-
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FFF9EB] text-[#9A6D1F] border border-[#F6C86E]">
-                🥞 舒芙蕾蜜桃基地
-              </span>
-              <span id="baseLevelTag" class="text-[11px] font-extrabold text-[#D96B82]">
-                Lv.1 剛開張的小飯桌
-              </span>
-            </div>
-            <p class="text-xs font-bold text-[#6B5542] mt-1.5 leading-relaxed">
-              把每一頓好吃的與每一次默契結算都存起來，一起把小飯桌蓋成星光城堡 💕
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5 地標互動 SVG 探索地圖 -->
-      <section class="pudding-card p-4 sm:p-5 overflow-hidden">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div>
-            <span class="text-xs font-extrabold text-[#D96B82]">🗺️ 吃貨雙人探索地圖</span>
-            <h2 id="baseLevelHeading" class="text-base font-black text-[#5C4938] mt-0.5">Lv.1 · 剛開張的小飯桌</h2>
-          </div>
-          <span id="baseExpText" class="text-xs font-extrabold text-[#9A6D1F] bg-[#FFF9EB] border border-[#F6C86E] px-2.5 py-1 rounded-xl shrink-0">
-            0 / 50 EXP
-          </span>
-        </div>
-
-        <div class="w-full h-3 rounded-full bg-[#F8F1E7] border-2 border-[#E9DCCB] overflow-hidden mb-3">
-          <div id="baseExpBar" class="candy-exp-bar h-full bg-gradient-to-r from-[#F497A9] via-[#F6C86E] to-[#7EB6D9] rounded-full transition-all duration-500" style="width: 8%"></div>
-        </div>
-
-        <div class="relative rounded-2xl border-2 border-[#E9DCCB] bg-[#FCF8F2] overflow-hidden">
-          <svg class="w-full h-[250px] sm:h-[272px] block select-none" viewBox="0 0 360 260" aria-label="幸福發胖基地探索地圖">
-            <defs>
-              <linearGradient id="caramelMeadow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFF2F5" />
-                <stop offset="50%" stop-color="#FCF8F2" />
-                <stop offset="100%" stop-color="#F0F7FC" />
-              </linearGradient>
-              <clipPath id="mapPeiyunClip">
-                <circle cx="0" cy="0" r="12" />
-              </clipPath>
-              <clipPath id="mapBensonClip">
-                <circle cx="0" cy="0" r="12" />
-              </clipPath>
-            </defs>
-
-            <rect x="0" y="0" width="360" height="260" fill="url(#caramelMeadow)" />
-            <path d="M -10 66 Q 55 24 120 62 Q 190 22 260 60 Q 315 26 370 64 L 370 0 L -10 0 Z" fill="#FBEFD9" opacity="0.68" />
-            <text x="32" y="28" font-size="14">☁️</text>
-            <text x="296" y="30" font-size="14">☁️</text>
-            <text x="176" y="22" font-size="11" class="sparkle-a">✨</text>
-
-            <!-- 連接 5 大浪漫地標的燕麥小徑 -->
-            <path
-              d="M 62 196 Q 108 162 148 186 T 222 128 T 288 84 T 298 194"
-              fill="none"
-              stroke="#DFBA8C"
-              stroke-width="4"
-              stroke-dasharray="6 6"
-              stroke-linecap="round"
-            />
-
-            <g id="mapLandmarksLayer"></g>
-          </svg>
-        </div>
-
-        <!-- 點擊地圖頭像隨機吃貨台詞氣泡列 -->
-        <div class="mt-2.5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#FFF2F5] via-[#FFFDF9] to-[#F0F7FC] border border-[#E9DCCB] flex items-center justify-between gap-2">
-          <span id="mapSpeechText" class="text-xs font-extrabold text-[#5C4938] leading-snug">
-            💡 點一下地圖上的佩筠或 Benson 頭像，會跳出可愛吃貨台詞喔！
-          </span>
-          <button
-            type="button"
-            onclick="triggerFoodieSpeech()"
-            class="rpg-btn px-2.5 py-1 rounded-full bg-white border border-[#F8C8D2] text-[11px] font-extrabold text-[#D96B82] shrink-0"
-          >
-            戳一下 💬
-          </button>
-        </div>
-
-        <!-- 地標快速跳轉膠囊 -->
-        <div id="landmarkQuickPills" class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-0.5"></div>
-      </section>
-
-      <!-- 默契結算通關面板 -->
-      <section class="pudding-card-gold p-5">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-extrabold text-[#9A6D1F]">💌 默契結算儀式</span>
-          <span id="baseStageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#FBE09C]/80 text-[#5C4938] border border-[#C8922A]">
-            第 1 關
-          </span>
-        </div>
-        <h3 id="settleTitle" class="text-lg font-black text-[#5C4938] mt-1">✨ 目前兩邊完全平衡</h3>
-        <p id="settleSub" class="text-xs font-semibold text-[#8C7561] mt-1">
-          把這段小日子的帳目封存成紀念章，點亮下一座浪漫吃貨地標！
-        </p>
-        <button
-          id="settleActionBtn"
-          type="button"
-          class="rpg-btn rpg-btn-gold mt-4 w-full py-3 px-4 rounded-2xl font-extrabold text-sm"
-        >
-          ✨ 默契結算 · 幸福通關！
-        </button>
-      </section>
-
-      <!-- 通關紀念章牆 -->
-      <section class="pudding-card p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-black text-[#5C4938]">🏅 通關紀念章</h3>
-          <span id="settlementCountText" class="text-xs font-bold text-[#8C7561]">已收集 0 枚</span>
-        </div>
-        <div id="settlementList" class="space-y-2.5"></div>
-      </section>
-    </main>
-
-    <!-- ==================== 分頁三：時光月曆 ==================== -->
-    <main id="tab-calendar" class="hidden space-y-4">
-      <section class="pudding-card p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-2.5">
-          <button id="prevMonthBtn" type="button" class="rpg-btn rpg-btn-soft w-9 h-9 rounded-2xl font-extrabold flex items-center justify-center" aria-label="上個月">‹</button>
-          <div class="text-center">
-            <h2 id="calendarMonthTitle" class="text-base sm:text-lg font-black text-[#5C4938]">2026 年 12 月</h2>
-            <p class="text-[11px] font-bold text-[#D96B82]">三餐四季手帳 · 一起存下小美好 📖</p>
-          </div>
-          <button id="nextMonthBtn" type="button" class="rpg-btn rpg-btn-soft w-9 h-9 rounded-2xl font-extrabold flex items-center justify-center" aria-label="下個月">›</button>
-        </div>
-
-        <div class="mb-3 px-3.5 py-2 rounded-2xl bg-[#FFF2F5] border border-[#F8C8D2] text-center">
-          <p id="calendarMonthSummary" class="text-xs font-extrabold text-[#D96B82]">
-            這個月，我們一起收集了 0 筆 閃閃發光的日常足跡 ✨
+          <p id="lmSubtitle" class="text-xs font-extrabold text-souffle-peachDark mb-1">醒來的第一口暖意，有你分一半更甜。</p>
+          <p id="lmDesc" class="text-xs text-souffle-cocoaSoft leading-relaxed">
+            就算各自忙碌，只要想起今天一起買的那杯熱拿鐵，心裡就軟綿綿的。這是我們每天幸福開機的第一站！
           </p>
         </div>
-
-        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold mb-2">
-          <span class="py-1 rounded-xl bg-[#FFF2F5] text-[#D96B82]">日</span>
-          <span class="py-1 rounded-xl bg-[#FFFBF5] text-[#6B5542]">一</span>
-          <span class="py-1 rounded-xl bg-[#FFFBF5] text-[#6B5542]">二</span>
-          <span class="py-1 rounded-xl bg-[#FFFBF5] text-[#6B5542]">三</span>
-          <span class="py-1 rounded-xl bg-[#FFFBF5] text-[#6B5542]">四</span>
-          <span class="py-1 rounded-xl bg-[#FFFBF5] text-[#6B5542]">五</span>
-          <span class="py-1 rounded-xl bg-[#F0F7FC] text-[#4E8CB5]">六</span>
-        </div>
-
-        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
       </section>
 
-      <section class="pudding-card p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 id="selectedDayTitle" class="text-sm sm:text-base font-black text-[#5C4938]">✨ 12月7日 的兩人小日常</h3>
-            <span id="selectedDayTotal" class="text-xs font-extrabold text-[#C8922A]">當日小計 $0</span>
-          </div>
-          <button
-            id="addOnDayBtn"
-            type="button"
-            class="rpg-btn rpg-btn-strawberry px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 shrink-0"
-          >
-            <span>＋</span>
-            <span>新增這天</span>
-          </button>
+      <!-- Settlement Badges Wall -->
+      <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-sm font-black text-souffle-cocoa">🏅 雙人共鳴通關紀念章</h3>
+          <span id="badgeCountText" class="text-xs font-extrabold text-souffle-cocoaSoft">已收集 0 枚</span>
         </div>
-        <div id="selectedDayRecords" class="space-y-2.5"></div>
+        <div id="badgesWallContainer" class="grid grid-cols-2 gap-2">
+          <div class="col-span-2 p-4 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center text-xs font-bold text-souffle-cocoaSoft">
+            完成第一次「✨ 默契結算」後，專屬紀念章就會收藏在這裡喔！
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== 底部導覽列與「＋ 記一筆」按鈕 ==================== -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#FCF8F2]/95 backdrop-blur-md border-t-2 border-[#EFE4D6]">
-    <div class="max-w-lg mx-auto px-3 h-20 flex items-center justify-between gap-1">
-      <button type="button" data-tab="scale" class="nav-tab-btn flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[#5C4938] font-extrabold">
-        <span class="text-xl">⚖️</span>
-        <span class="text-xs">記帳天秤</span>
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-souffle-border px-4 py-2">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-peachDark bg-souffle-peachSoft font-black transition">
+        <span class="text-base leading-none">⚖️</span>
+        <span class="text-[11px] mt-1">帳本天秤</span>
       </button>
-      <button type="button" data-tab="base" class="nav-tab-btn flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[#9F8B77] font-bold">
-        <span class="text-xl">🗺️</span>
-        <span class="text-xs">基地地圖</span>
+
+      <button onclick="openEntryModal()" class="px-5 py-2.5 -mt-5 rounded-full bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-sm shadow-cozy flex items-center gap-1.5 active:scale-95 transition border-2 border-white">
+        <span class="text-base leading-none">＋</span>
+        <span>記一筆</span>
       </button>
-      <button type="button" data-tab="calendar" class="nav-tab-btn flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[#9F8B77] font-bold">
-        <span class="text-xl">📅</span>
-        <span class="text-xs">時光月曆</span>
+
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
+        <span class="text-base leading-none">📅</span>
+        <span class="text-[11px] mt-1">時光月曆</span>
       </button>
-      <div class="pl-1 shrink-0">
-        <button
-          id="openEntryDrawerBtn"
-          type="button"
-          class="rpg-btn rpg-btn-strawberry h-[48px] px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-1"
-        >
-          <span>＋ 記一筆</span>
-        </button>
-      </div>
+
+      <button onclick="switchTab('base')" id="nav-base" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
+        <span class="text-base leading-none">🗺️</span>
+        <span class="text-[11px] mt-1">基地地圖</span>
+      </button>
     </div>
   </nav>
 
-  <!-- ==================== 「＋ 記一筆」抽屜（吃貨膠囊 + 小計算機 + 雙人頭像膠囊） ==================== -->
-  <div id="entryDrawer" class="hidden fixed inset-0 z-40">
-    <div id="entryBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="drawer-up fixed bottom-0 inset-x-0 max-w-lg mx-auto bg-[#FCF8F2] border-t-4 border-[#F497A9] rounded-t-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="w-12 h-1.5 rounded-full bg-[#E9DCCB] mx-auto mb-3"></div>
-
+  <!-- ADD / EDIT TRANSACTION DRAWER MODAL -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 bg-souffle-cocoa/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h2 id="drawerTitle" class="text-base font-black text-[#5C4938]">✨ 記下一筆幸福花費</h2>
-        <button id="closeEntryDrawerBtn" type="button" class="text-xs font-extrabold text-[#8C7561] bg-white border border-[#E9DCCB] px-3 py-1.5 rounded-xl">關閉</button>
+        <h3 id="entryModalTitle" class="text-base font-black text-souffle-cocoa">🍰 記下幸福發胖的一筆</h3>
+        <button onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
       </div>
 
-      <div class="space-y-3.5">
-        <!-- 品項名稱 + 吃貨常用品項膠囊 -->
-        <div>
-          <label for="fieldTitle" class="block text-xs font-extrabold text-[#6B5542] mb-1">品項名稱</label>
-          <input
-            id="fieldTitle"
-            type="text"
-            placeholder="例如：手搖飲、午餐便當、晚餐大餐..."
-            class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-[#E9DCCB] focus:border-[#F497A9] focus:outline-none text-sm font-bold text-[#5C4938] placeholder-[#B6A18E]"
-          />
-          <div class="flex items-center gap-1.5 overflow-x-auto pt-2 pb-0.5">
-            <button type="button" data-quick-title="手搖飲" data-quick-cat="餐飲" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#FFF2F5] border border-[#F8C8D2] text-[#D96B82] shrink-0">🧋 手搖飲</button>
-            <button type="button" data-quick-title="午餐/便當" data-quick-cat="餐飲" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#FFF9EB] border border-[#F6C86E] text-[#9A6D1F] shrink-0">🍱 午餐/便當</button>
-            <button type="button" data-quick-title="晚餐大餐" data-quick-cat="餐飲" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#FFF2F5] border border-[#F8C8D2] text-[#D96B82] shrink-0">🍜 晚餐大餐</button>
-            <button type="button" data-quick-title="甜點宵夜" data-quick-cat="餐飲" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#FFF9EB] border border-[#F6C86E] text-[#9A6D1F] shrink-0">🍰 甜點宵夜</button>
-            <button type="button" data-quick-title="超商日用" data-quick-cat="居家" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] shrink-0">🛒 超商日用</button>
-            <button type="button" data-quick-title="交通加油" data-quick-cat="交通" class="quick-foodie-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] shrink-0">🚗 交通加油</button>
-          </div>
+      <input type="hidden" id="editTxId" value="" />
+
+      <!-- Foodie Quick Capsules -->
+      <div class="mb-3">
+        <p class="text-[11px] font-extrabold text-souffle-cocoaSoft mb-1.5">吃貨常用品項（點一下快速帶入）</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="pickFoodCapsule('🧋 手搖飲')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🧋 手搖飲</button>
+          <button type="button" onclick="pickFoodCapsule('🍱 午餐/便當')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🍱 午餐/便當</button>
+          <button type="button" onclick="pickFoodCapsule('🍜 晚餐大餐')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🍜 晚餐大餐</button>
+          <button type="button" onclick="pickFoodCapsule('🍰 甜點宵夜')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🍰 甜點宵夜</button>
+          <button type="button" onclick="pickFoodCapsule('🛒 超商日用')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🛒 超商日用</button>
+          <button type="button" onclick="pickFoodCapsule('🚗 交通加油')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-souffle-cocoa transition">🚗 交通加油</button>
+        </div>
+      </div>
+
+      <!-- Item Name -->
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">品項名稱</label>
+        <input id="inputItemName" type="text" placeholder="例如：五十嵐波霸紅茶拿鐵、晚餐鹽酥雞…" class="w-full px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-sm font-bold text-souffle-cocoa focus:outline-none focus:border-souffle-peach" />
+      </div>
+
+      <!-- Amount + Mini Calculator Toggle -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs font-extrabold text-souffle-cocoa">金額（留空或 0 會存成「✉️ 待補小紙條」）</label>
+          <span id="amountPreview" class="text-xs font-black text-souffle-peachDark">$0</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="inputAmount" type="text" inputmode="decimal" oninput="updateAmountPreview()" placeholder="輸入數字或算式，如 120+85" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-base font-black text-souffle-cocoa focus:outline-none focus:border-souffle-peach" />
+          <button type="button" onclick="toggleCalcPad()" class="px-3 rounded-2xl bg-souffle-honeySoft border border-souffle-honey text-xs font-black text-souffle-cocoa">🧮 計算機</button>
         </div>
 
-        <!-- 金額 + 千分位即時預覽 + 小計算機按鈕 -->
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="fieldAmount" class="block text-xs font-extrabold text-[#6B5542]">
-              金額（支援 <span class="text-[#D96B82]">120+85</span> 算式，留空可存待補）
-            </label>
-            <span id="amountPreviewTag" class="hidden text-xs font-black text-[#4B8B60] bg-[#EDF8F1] px-2 py-0.5 rounded-full">
-              = $0
-            </span>
-          </div>
-          <div class="flex items-center gap-2">
-            <input
-              id="fieldAmount"
-              type="text"
-              inputmode="decimal"
-              placeholder="例如：480 或 120+85"
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-[#E9DCCB] focus:border-[#7EB6D9] focus:outline-none text-base font-black text-[#5C4938] placeholder-[#B6A18E]"
-            />
-            <button
-              id="openCalcBtn"
-              type="button"
-              class="rpg-btn rpg-btn-soft px-3.5 py-2.5 rounded-2xl text-xs font-extrabold shrink-0 flex items-center gap-1"
-            >
-              <span>🧮</span>
-              <span>計算機</span>
-            </button>
-          </div>
+        <!-- Inline Mini Calculator -->
+        <div id="miniCalcPad" class="hidden mt-2 p-2.5 rounded-2xl bg-souffle-bg border border-souffle-border grid grid-cols-4 gap-1.5">
+          <button type="button" onclick="calcAppend('7')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">7</button>
+          <button type="button" onclick="calcAppend('8')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">8</button>
+          <button type="button" onclick="calcAppend('9')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">9</button>
+          <button type="button" onclick="calcAppend('+')" class="py-2 rounded-xl bg-souffle-peachSoft font-black text-sm text-souffle-peachDark border border-souffle-peach/40">＋</button>
+          <button type="button" onclick="calcAppend('4')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">4</button>
+          <button type="button" onclick="calcAppend('5')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">5</button>
+          <button type="button" onclick="calcAppend('6')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">6</button>
+          <button type="button" onclick="calcAppend('-')" class="py-2 rounded-xl bg-souffle-peachSoft font-black text-sm text-souffle-peachDark border border-souffle-peach/40">－</button>
+          <button type="button" onclick="calcAppend('1')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">1</button>
+          <button type="button" onclick="calcAppend('2')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">2</button>
+          <button type="button" onclick="calcAppend('3')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">3</button>
+          <button type="button" onclick="calcAppend('*')" class="py-2 rounded-xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/40">×</button>
+          <button type="button" onclick="calcClear()" class="py-2 rounded-xl bg-white font-black text-xs text-souffle-cocoaSoft border border-souffle-border">清除</button>
+          <button type="button" onclick="calcAppend('0')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">0</button>
+          <button type="button" onclick="calcBackspace()" class="py-2 rounded-xl bg-white font-black text-xs text-souffle-cocoaSoft border border-souffle-border">⌫</button>
+          <button type="button" onclick="calcEvaluate()" class="py-2 rounded-xl bg-souffle-honey font-black text-sm text-souffle-cocoa">＝</button>
         </div>
+      </div>
 
-        <!-- 誰先付（頭像膠囊） & 分帳方式膠囊 -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <button
-            id="payerCapsuleBtn"
-            type="button"
-            class="rpg-btn py-2 px-3 rounded-2xl bg-[#FFF2F5] border-2 border-[#F497A9] text-xs font-extrabold text-[#D96B82] flex items-center justify-between gap-1.5"
-          >
-            <span class="flex items-center gap-1.5 min-w-0">
-              <span id="payerCapsuleAvatar" class="avatar-shell w-6 h-6 rounded-full border border-[#F497A9] bg-white">
-                <img src="./peiyun.jpg" alt="佩筠" onerror="handleAvatarError(this, '佩筠')" />
-              </span>
-              <span id="payerCapsuleText" class="truncate">佩筠 先付</span>
-            </span>
-            <span class="shrink-0">⇄</span>
+      <!-- Payer Selection -->
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1.5">誰先買單？</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="payerBtnPeiyun" onclick="selectPayer('佩筠')" class="py-2.5 px-3 rounded-2xl border-2 border-souffle-peach bg-souffle-peachSoft text-souffle-peachDark font-black text-xs flex items-center justify-center gap-1.5 transition">
+            <span>🎀</span><span>佩筠先付</span>
           </button>
-
-          <button
-            id="splitCapsuleBtn"
-            type="button"
-            class="rpg-btn py-2.5 px-3 rounded-2xl bg-[#FFF9EB] border-2 border-[#F6C86E] text-xs font-extrabold text-[#9A6D1F] flex items-center justify-between"
-          >
-            <span id="splitCapsuleText" class="truncate">平分</span>
-            <span class="shrink-0 ml-1">⇄</span>
-          </button>
-        </div>
-
-        <!-- 分類膠囊 -->
-        <div id="categoryCapsules" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <button type="button" data-cat="餐飲" class="cat-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#5C4938] text-white shrink-0">🍽️ 餐飲</button>
-          <button type="button" data-cat="交通" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#E9DCCB] text-[#6B5542] shrink-0">🚗 交通</button>
-          <button type="button" data-cat="居家" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#E9DCCB] text-[#6B5542] shrink-0">🏠 居家</button>
-          <button type="button" data-cat="娛樂" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#E9DCCB] text-[#6B5542] shrink-0">🎮 娛樂</button>
-          <button type="button" data-cat="其他" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#E9DCCB] text-[#6B5542] shrink-0">✨ 其他</button>
-        </div>
-
-        <!-- 日期與備註 -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-extrabold text-[#8C7561] mb-1">日期</label>
-            <input id="fieldDate" type="date" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#E9DCCB] text-xs font-bold text-[#5C4938] focus:border-[#F497A9] focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-extrabold text-[#8C7561] mb-1">#標籤</label>
-            <input id="fieldTags" type="text" placeholder="#約會 #宵夜" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#E9DCCB] text-xs font-bold text-[#5C4938] placeholder-[#B6A18E] focus:border-[#F497A9] focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-extrabold text-[#8C7561] mb-1">備註（選填）</label>
-          <input id="fieldNote" type="text" placeholder="寫下今天的小趣事..." class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#E9DCCB] text-xs font-bold text-[#5C4938] placeholder-[#B6A18E] focus:border-[#F497A9] focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <button id="saveDraftBtn" type="button" class="rpg-btn rpg-btn-soft py-3 px-4 rounded-2xl font-extrabold text-sm">
-            存為待補 ✉️
-          </button>
-          <button id="saveSubmitBtn" type="button" class="rpg-btn rpg-btn-strawberry py-3 px-4 rounded-2xl font-extrabold text-sm">
-            儲存送出 💕
+          <button type="button" id="payerBtnBenson" onclick="selectPayer('Benson')" class="py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition">
+            <span>🛡️</span><span>Benson 先付</span>
           </button>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ==================== 小計算機彈窗（支援加減乘除連算） ==================== -->
-  <div id="calcModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="calcBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="modal-pop pudding-card relative z-10 w-full max-w-xs p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <span class="text-sm font-black text-[#5C4938]">🧮 舒芙蕾小計算機</span>
-        <button id="closeCalcBtn" type="button" class="text-xs font-extrabold text-[#8C7561] bg-[#FFFBF5] px-2.5 py-1 rounded-lg border border-[#E9DCCB]">關閉</button>
+      <!-- Split Mode -->
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1.5">分攤方式</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="splitBtnHalf" onclick="selectSplit('AA')" class="py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition">
+            🍰 一人一半 (50/50)
+          </button>
+          <button type="button" id="splitBtnFull" onclick="selectSplit('FULL')" class="py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition">
+            🎁 幫對方全出 (100%)
+          </button>
+        </div>
       </div>
-      <div class="p-3 rounded-2xl bg-[#FFF2F5] border-2 border-[#F8C8D2] text-right">
-        <div id="calcExprText" class="text-xs font-bold text-[#8C7561] h-4 truncate">0</div>
-        <div id="calcResultText" class="text-2xl font-black text-[#5C4938] mt-0.5 truncate">0</div>
+
+      <!-- Date -->
+      <div class="mb-4">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">消費日期</label>
+        <input id="inputDate" type="date" class="w-full px-3.5 py-2 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-extrabold text-souffle-cocoa focus:outline-none" />
       </div>
-      <div class="grid grid-cols-4 gap-2 text-sm font-extrabold">
-        <button type="button" data-calc="C" class="calc-key rpg-btn py-2.5 rounded-xl bg-[#FFF2F5] border border-[#F8C8D2] text-[#D96B82]">C</button>
-        <button type="button" data-calc="BACK" class="calc-key rpg-btn rpg-btn-soft py-2.5 rounded-xl">⌫</button>
-        <button type="button" data-calc="/" class="calc-key rpg-btn bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] py-2.5 rounded-xl">÷</button>
-        <button type="button" data-calc="*" class="calc-key rpg-btn bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] py-2.5 rounded-xl">×</button>
 
-        <button type="button" data-calc="7" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">7</button>
-        <button type="button" data-calc="8" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">8</button>
-        <button type="button" data-calc="9" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">9</button>
-        <button type="button" data-calc="-" class="calc-key rpg-btn bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] py-2.5 rounded-xl">−</button>
-
-        <button type="button" data-calc="4" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">4</button>
-        <button type="button" data-calc="5" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">5</button>
-        <button type="button" data-calc="6" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">6</button>
-        <button type="button" data-calc="+" class="calc-key rpg-btn bg-[#F0F7FC] border border-[#C6E1F2] text-[#4E8CB5] py-2.5 rounded-xl">＋</button>
-
-        <button type="button" data-calc="1" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">1</button>
-        <button type="button" data-calc="2" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">2</button>
-        <button type="button" data-calc="3" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">3</button>
-        <button type="button" data-calc="=" class="calc-key rpg-btn rpg-btn-gold py-2.5 rounded-xl row-span-2 flex items-center justify-center text-base">=</button>
-
-        <button type="button" data-calc="0" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl col-span-2">0</button>
-        <button type="button" data-calc="00" class="calc-key rpg-btn bg-white border-2 border-[#EFE4D6] py-2.5 rounded-xl">00</button>
-      </div>
-      <button id="applyCalcBtn" type="button" class="rpg-btn rpg-btn-soda w-full py-2.5 rounded-2xl text-xs font-extrabold">
-        ✓ 帶入金額
+      <button type="button" onclick="saveTransaction()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-sm shadow-cozy active:scale-[0.99] transition">
+        ✨ 寫進幸福發胖小本本
       </button>
     </div>
   </div>
 
-  <!-- ==================== 待補紀錄彈窗 ==================== -->
-  <div id="pendingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="pendingBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="modal-pop pudding-card-gold relative z-10 w-full max-w-md p-5 max-h-[84vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-[#E9DCCB]">
+  <!-- PENDING DRAFTS MODAL -->
+  <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-souffle-cocoa/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
         <div>
-          <h3 class="text-base font-black text-[#5C4938]">✉️ 小精靈的待補小紙條</h3>
-          <p class="text-[11px] font-bold text-[#8C7561]">順手補上數字，幫我們的基地加滿暖心能量 ✨</p>
+          <h3 class="text-base font-black text-souffle-cocoa">✉️ 小精靈的待補小紙條</h3>
+          <p class="text-[11px] font-bold text-souffle-cocoaSoft">順手補上數字，幫我們的基地加滿暖心能量 ✨</p>
         </div>
-        <button id="closePendingBtn" type="button" class="text-xs font-extrabold text-[#6B5542] bg-white px-2.5 py-1.5 rounded-xl border border-[#E9DCCB]">關閉</button>
+        <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
       </div>
-      <div id="pendingList" class="space-y-3 overflow-y-auto py-3"></div>
+      <div id="pendingListContainer" class="space-y-2.5 mt-3"></div>
     </div>
   </div>
 
-  <!-- ==================== 基地地標詳情彈窗 ==================== -->
-  <div id="landmarkModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="landmarkBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="modal-pop pudding-card-gold relative z-10 w-full max-w-sm p-5 text-center space-y-3">
-      <div id="landmarkModalIcon" class="w-16 h-16 rounded-2xl bg-white border-2 border-[#F6C86E] flex items-center justify-center text-3xl mx-auto">
-        ☕
-      </div>
-      <div>
-        <span id="landmarkModalStatus" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EDF8F1] text-[#4B8B60]">
-          ✨ 已解鎖地標
-        </span>
-        <h3 id="landmarkModalTitle" class="text-base font-black text-[#5C4938] mt-1.5">Lv.1 · 剛開張的小飯桌</h3>
-      </div>
-      <p id="landmarkModalQuote" class="text-xs font-extrabold text-[#D96B82]">「醒來的第一口暖意，有你分一半更甜。」</p>
-      <p id="landmarkModalDesc" class="text-xs font-semibold text-[#6B5542] leading-relaxed bg-white/95 p-3.5 rounded-2xl border border-[#EFE4D6]"></p>
-      <button id="closeLandmarkBtn" type="button" class="rpg-btn rpg-btn-gold w-full py-2.5 rounded-2xl text-xs font-extrabold">
-        知道了 💕
-      </button>
-    </div>
-  </div>
-
-  <!-- ==================== 結算與刪除確認彈窗 ==================== -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="confirmBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="modal-pop pudding-card relative z-10 w-full max-w-sm p-5 space-y-4">
-      <h3 id="confirmTitle" class="text-base font-black text-[#5C4938]">確認操作</h3>
-      <p id="confirmDesc" class="text-xs font-bold text-[#8C7561] leading-relaxed"></p>
-      <div class="grid grid-cols-2 gap-3">
-        <button id="confirmCancelBtn" type="button" class="rpg-btn rpg-btn-soft py-2.5 rounded-2xl text-xs font-extrabold">先不要</button>
-        <button id="confirmOkBtn" type="button" class="rpg-btn rpg-btn-gold py-2.5 rounded-2xl text-xs font-extrabold">確定</button>
+  <!-- SETTLE CONFIRMATION MODAL -->
+  <div id="settleModal" class="hidden fixed inset-0 z-50 bg-souffle-cocoa/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop text-center">
+      <div class="text-3xl mb-2">🎉</div>
+      <h3 class="text-base font-black text-souffle-cocoa mb-1">默契結算 · 幸福通關！</h3>
+      <p id="settleSummaryText" class="text-xs font-bold text-souffle-cocoaSoft leading-relaxed mb-4">
+        確認將目前未結算的帳目封存為通關紀念章，並開啟新一輪記帳天秤嗎？
+      </p>
+      <div class="flex gap-2">
+        <button onclick="closeSettleModal()" class="flex-1 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-black text-souffle-cocoaSoft">先等等</button>
+        <button onclick="confirmSettlement()" class="flex-1 py-2.5 rounded-2xl bg-souffle-honey text-xs font-black text-souffle-cocoa shadow-pill">✨ 確認通關</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 同步狀態彈窗 ==================== -->
-  <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="syncBackdrop" class="fixed inset-0 bg-[#5C4938]/40"></div>
-    <div class="modal-pop pudding-card relative z-10 w-full max-w-sm p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-[#5C4938] flex items-center gap-2">
-          <span id="syncModalDot" class="w-3 h-3 rounded-full bg-amber-300"></span>
-          <span>同步狀態</span>
-        </h3>
-        <button id="closeSyncBtn" type="button" class="text-xs font-extrabold text-[#8C7561] bg-[#FFFBF5] px-2.5 py-1 rounded-lg border border-[#E9DCCB]">關閉</button>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-[#FFFBF5] border border-[#E9DCCB] space-y-2 text-xs font-bold text-[#6B5542]">
-        <div class="flex justify-between gap-2">
-          <span class="text-[#8C7561]">資料庫連線</span>
-          <span id="syncConnLabel" class="text-[#9A6D1F]">連線中...</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-[#8C7561]">帳目筆數</span>
-          <span id="syncTxCount" class="text-[#5C4938]">0 筆</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-[#8C7561]">資料保護</span>
-          <span class="text-[#4B8B60]">唯讀啟動 · 絕不覆蓋舊資料</span>
-        </div>
-      </div>
-      <div id="sandboxResetWrap" class="hidden">
-        <button id="resetSandboxBtn" type="button" class="rpg-btn rpg-btn-soft w-full py-2.5 rounded-2xl text-xs font-extrabold">
-          重設預覽示範資料
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-souffle-cocoa text-white text-xs font-extrabold shadow-lg animate-pop"></div>
 
-  <!-- ==================== Firebase Realtime Database 模組（唯讀啟動、絕不覆蓋） ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, onValue, set, update, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  <!-- Firebase SDK (Compat for direct GitHub Pages usage without bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
+  <script>
+    // =========================================================================
+    // 1. Firebase Configuration (Strictly Read-Only on Startup, Non-Destructive)
+    // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyA2u0w2w1d-8oA8m7b9c4e6f1g2h3j4k5l",
-      authDomain: "our-ledger-2.firebaseapp.com",
-      databaseURL: "https://our-ledger-2-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "our-ledger-2",
-      storageBucket: "our-ledger-2.appspot.com",
-      messagingSenderId: "102938475610",
-      appId: "1:102938475610:web:a1b2c3d4e5f6g7h8i9j0"
+      databaseURL: "https://our-ledger-2-default-rtdb.firebaseio.com/"
     };
 
-    const TX_PATH = "transactions";
-    const LOGS_PATH = "logs";
-    const SETTLEMENTS_PATH = "settlements";
-
-    function getTodayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    const TODAY_STR = getTodayISO();
-
-    // 5 大浪漫吃貨地標與 RPG 等級稱號
-    const BASE_LANDMARKS = [
-      {
-        level: 1,
-        icon: '☕',
-        name: '晨光咖啡小角落',
-        titleRank: '剛開張的小飯桌',
-        quote: '醒來的第一口暖意，有你分一半更甜。',
-        desc: '就算各自忙碌，只要想起今天一起買的那杯熱拿鐵，心裡就軟綿綿的。這是我們每天幸福開機的第一站！',
-        reqExp: 0,
-        x: 62,
-        y: 196
-      },
-      {
-        level: 2,
-        icon: '🍽️',
-        name: '暖胃共享餐桌',
-        titleRank: '幸福雙人早午餐',
-        quote: '最好吃的料理，是對面坐著你。',
-        desc: '從巷口小吃、宵夜鹽酥雞到週末大餐，每道菜都藏著我們邊吃邊笑的聊天聲，把胃跟心都填得滿滿的。',
-        reqExp: 50,
-        x: 148,
-        y: 186
-      },
-      {
-        level: 3,
-        icon: '🛋️',
-        name: '軟綿綿抱枕營火',
-        titleRank: '甜點吃到飽殿堂',
-        quote: '把外面世界的風雨關在門外，這裡只有我們。',
-        desc: '累了一天回到屬於兩個人的小窩，窩在沙發上看劇、吃甜點、互相充電，是世上最治癒的冒險補給站。',
-        reqExp: 120,
-        x: 222,
-        y: 128
-      },
-      {
-        level: 4,
-        icon: '🏙️',
-        name: '晚風散步小徑',
-        titleRank: '滿漢全席星光城堡',
-        quote: '不用去很遠的地方，並肩走走就是小旅行。',
-        desc: '下班後牽著手散步吹吹晚風、順路逛逛超商挑零食，把最普通的傍晚走成了浪漫電影。',
-        reqExp: 220,
-        x: 288,
-        y: 84
-      },
-      {
-        level: 5,
-        icon: '✨',
-        name: '星月心願觀景台',
-        titleRank: '宇宙吃貨心願觀景台',
-        quote: '存下每次默契通關，寫進我們的未來清單。',
-        desc: '每一次天秤歸零、每一次結算通關，都像在夜空點亮一顆新星星——未來的每趟遠行，我們也這樣一起慢慢存、慢慢去。',
-        reqExp: 350,
-        x: 298,
-        y: 194
-      }
-    ];
-
-    const FOODIE_SPEECH_LINES = [
-      '🎀 佩筠：「今天也要一起吃飽飽！日系舒芙蕾配蜜桃燕麥奶最療癒了～🥞」',
-      '🛡️ Benson：「Benson 說下次請喝飲料～微糖微冰隨便點！」',
-      '🎀 佩筠：「剛買完甜點，這個算幸福補給還是吃貨加餐？🍑」',
-      '🛡️ Benson：「只要佩筠想吃的，騎士馬上出動負責買單護航！」',
-      '💕 雙人默契：「一起記下三餐四季，連散步買小點心都超浪漫 ✨」'
-    ];
-
-    function createSandboxSampleData() {
-      return [
-        {
-          id: 'sample_1',
-          title: '蜜桃鮮奶油舒芙蕾 × 燕麥奶',
-          amount: 180,
-          paidBy: '佩筠',
-          splitMode: 'split_equal',
-          category: '餐飲',
-          tags: ['甜點宵夜'],
-          date: TODAY_STR,
-          note: '下午茶一人一半剛剛好',
-          status: 'active',
-          settlementId: null,
-          cheers: 2,
-          createdAt: Date.now() - 3600000
-        },
-        {
-          id: 'sample_2',
-          title: '暖胃雙人拉麵晚餐',
-          amount: 540,
-          paidBy: 'Benson',
-          splitMode: 'split_equal',
-          category: '餐飲',
-          tags: ['晚餐大餐'],
-          date: TODAY_STR,
-          note: '加點唐揚雞超滿足',
-          status: 'active',
-          settlementId: null,
-          cheers: 1,
-          createdAt: Date.now() - 7200000
-        },
-        {
-          id: 'sample_3',
-          title: '街角手搖飲小紙條',
-          amount: null,
-          paidBy: '佩筠',
-          splitMode: 'split_equal',
-          category: '餐飲',
-          tags: ['手搖飲'],
-          date: TODAY_STR,
-          note: '等補上金額',
-          status: 'draft',
-          settlementId: null,
-          cheers: 0,
-          createdAt: Date.now() - 9000000
-        }
-      ];
-    }
-
-    const state = {
-      expenses: [],
-      settlements: [],
-      isCloudConnected: false,
-      hasLoadedCloud: false,
-      isSandboxFallback: false,
-      recentCheerId: null,
-      activeTab: 'scale',
-      activeFilter: 'all',
-      searchQuery: '',
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(),
-      selectedDate: TODAY_STR,
-      editingId: null,
-      formPaidBy: '佩筠',
-      formSplitMode: 'split_equal', // split_equal | benson_only | peiyun_only
-      formCategory: '餐飲',
-      calcExpr: '',
-      calcTargetId: null,
-      pendingConfirmAction: null
-    };
-
-    // ==================== 格式化與算式評估 ====================
-    function formatMoney(n) {
-      return '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function evaluateAmountExpr(raw) {
-      const cleaned = String(raw || '')
-        .replace(/,/g, '')
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/\s+/g, '')
-        .replace(/[+\-*/]+$/, '');
-      if (!cleaned || !/^[0-9+\-*/().]+$/.test(cleaned)) return null;
-      try {
-        const result = Function(`"use strict"; return (${cleaned})`)();
-        if (typeof result === 'number' && isFinite(result) && result > 0) {
-          return Math.round(result);
-        }
-        return null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function parseTags(raw) {
-      return String(raw || '')
-        .split(/[\s,，#]+/)
-        .map((t) => t.trim())
-        .filter(Boolean);
-    }
-
-    function renderAvatarBadge(person, sizeClass = 'w-5 h-5') {
-      const isBenson = person === 'Benson';
-      const src = isBenson ? './benson.png' : './peiyun.jpg';
-      const frame = isBenson ? 'border-[#7EB6D9] bg-[#F0F7FC]' : 'border-[#F497A9] bg-[#FFF2F5]';
-      return `
-        <span class="avatar-shell ${sizeClass} rounded-full border ${frame}">
-          <img src="${src}" alt="${escapeHtml(person)}" onerror="handleAvatarError(this, '${isBenson ? 'Benson' : '佩筠'}')" />
-        </span>
-      `;
-    }
-
-    function getSplitLabel(mode, amount) {
-      const amt = Math.round(Number(amount) || 0);
-      if (mode === 'split_equal') return amt > 0 ? `平分（各 ${formatMoney(Math.round(amt / 2))}）` : '平分';
-      if (mode === 'benson_only') return amt > 0 ? `全算benson的（${formatMoney(amt)}）` : '全算benson的';
-      return amt > 0 ? `全算佩筠的（${formatMoney(amt)}）` : '全算佩筠的';
-    }
-
-    // ==================== 天秤與基地計算 ====================
-    function getExpenseNetForPeiyun(exp) {
-      const amt = Math.round(Number(exp.amount) || 0);
-      if (amt <= 0) return 0;
-      if (exp.splitMode === 'split_equal') {
-        const half = Math.round(amt / 2);
-        return exp.paidBy === '佩筠' ? half : -half;
-      }
-      if (exp.splitMode === 'benson_only') {
-        return exp.paidBy === '佩筠' ? amt : 0;
-      }
-      if (exp.splitMode === 'peiyun_only') {
-        return exp.paidBy === 'Benson' ? -amt : 0;
-      }
-      return 0;
-    }
-
-    function computeBalance() {
-      const unsettled = state.expenses.filter(
-        (e) => e.status === 'active' && !e.settlementId && (Number(e.amount) || 0) > 0
-      );
-      let netToPeiyun = 0;
-      unsettled.forEach((e) => {
-        netToPeiyun += getExpenseNetForPeiyun(e);
-      });
-      if (netToPeiyun > 0) {
-        return { count: unsettled.length, from: 'Benson', to: '佩筠', amount: netToPeiyun, signedNet: netToPeiyun };
-      }
-      if (netToPeiyun < 0) {
-        return { count: unsettled.length, from: '佩筠', to: 'Benson', amount: Math.abs(netToPeiyun), signedNet: netToPeiyun };
-      }
-      return { count: unsettled.length, from: null, to: null, amount: 0, signedNet: 0 };
-    }
-
-    function getPlayfulScaleMessage(bal) {
-      if (state.recentCheerId) {
-        return '💖 收到你的愛心攻擊！這筆花費瞬間變成限定閃亮版～';
-      }
-      if (bal.amount === 0) {
-        return '⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨';
-      }
-      if (bal.amount <= 300) {
-        return '🧋 微微歪了一點點！只是幾杯飲料的輕功，先記在帳本小精靈的口袋裡～';
-      }
-      if (bal.amount > 1500) {
-        return '🎒 兩邊差額累積到一定份量啦！差不多可以召喚「默契結算」大招，順便約頓好料慶祝通關～';
-      }
-      if (bal.from === 'Benson') {
-        return '🎀 佩筠小勇者開了「先幫你扛一下」護盾！Benson 記得準備好下次的甜點或飲料補給～';
-      }
-      return '🛡️ Benson 騎士發動「暖心買單」技能！左邊的佩筠可以安心吃好料，差額慢慢還～';
-    }
-
-    function computeBaseProgress() {
-      const activeCount = state.expenses.filter((e) => e.status === 'active').length;
-      const settledCount = state.settlements.length;
-      const exp = activeCount * 15 + settledCount * 50;
-
-      let current = BASE_LANDMARKS[0];
-      let next = null;
-      for (let i = 0; i < BASE_LANDMARKS.length; i++) {
-        if (exp >= BASE_LANDMARKS[i].reqExp) {
-          current = BASE_LANDMARKS[i];
-          next = BASE_LANDMARKS[i + 1] || null;
-        }
-      }
-
-      const prevReq = current.reqExp;
-      const nextReq = next ? next.reqExp : prevReq + 100;
-      const pct = next
-        ? Math.min(96, Math.max(8, Math.round(((exp - prevReq) / (nextReq - prevReq)) * 100)))
-        : 100;
-
-      return { exp, current, next, nextReq, pct };
-    }
-
-    // ==================== Firebase Realtime Database 同步（唯讀啟動、絕不覆蓋） ====================
     let db = null;
+    let txRef = null;
+    let logsRef = null;
 
-    function normalizeTx(id, raw) {
-      const obj = raw || {};
-      const title = obj.title || obj.item || obj.name || '日常消費';
-      const rawAmt = obj.amount !== undefined ? obj.amount : obj.price;
-      const numAmt = rawAmt !== null && rawAmt !== undefined && rawAmt !== '' ? Math.round(Number(rawAmt)) : null;
-
-      let status = obj.status || 'active';
-      if (obj.isVoid || status === 'void') {
-        status = 'void';
-      } else if (status === 'draft' || numAmt === null || isNaN(numAmt) || numAmt <= 0) {
-        status = 'draft';
-      } else {
-        status = 'active';
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
       }
-
-      const paidBy = String(obj.paidBy || '').toLowerCase().includes('benson') ? 'Benson' : '佩筠';
-      const rawSplit = String(obj.splitMode || '').toLowerCase();
-      const splitMode = rawSplit.includes('benson')
-        ? 'benson_only'
-        : rawSplit.includes('peiyun')
-        ? 'peiyun_only'
-        : 'split_equal';
-
-      const date = typeof obj.date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(obj.date)
-        ? obj.date.slice(0, 10)
-        : TODAY_STR;
-
-      return {
-        id,
-        title,
-        amount: status === 'draft' ? null : numAmt,
-        paidBy,
-        splitMode,
-        category: obj.category || '餐飲',
-        tags: Array.isArray(obj.tags) ? obj.tags : [],
-        date,
-        note: obj.note || '',
-        status,
-        settlementId: obj.settlementId || null,
-        cheers: Number(obj.cheers) || 0,
-        logs: Array.isArray(obj.logs) ? obj.logs : [],
-        createdAt: Number(obj.createdAt) || 0
-      };
+      db = firebase.database();
+      txRef = db.ref('transactions');
+      logsRef = db.ref('logs');
+    } catch (err) {
+      console.warn('Firebase init fallback:', err);
     }
 
-    function enterSandboxFallback() {
-      state.isSandboxFallback = true;
-      state.hasLoadedCloud = true;
-      if (state.expenses.length === 0) {
-        state.expenses = createSandboxSampleData();
+    // =========================================================================
+    // 2. App State
+    // =========================================================================
+    let allTransactions = [];
+    let settlementLogs = [];
+    let currentFilter = 'all';
+    let selectedPayer = '佩筠';
+    let selectedSplit = 'AA';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth(); // 0-11
+    let selectedDateStr = getTodayStr();
+    let activeLandmarkIdx = 0;
+
+    const LANDMARKS = [
+      {
+        title: '☕ 晨光咖啡小角落',
+        subtitle: '醒來的第一口暖意，有你分一半更甜。',
+        desc: '就算各自忙碌，只要想起今天一起買的那杯熱拿鐵，心裡就軟綿綿的。這是我們每天幸福開機的第一站！',
+        minExp: 0
+      },
+      {
+        title: '🍽️ 暖胃共享餐桌',
+        subtitle: '最好吃的料理，是對面坐著你。',
+        desc: '從巷口小吃、宵夜鹽酥雞到週末大餐，每道菜都藏著我們邊吃邊笑的聊天聲，把胃跟心都填得滿滿的。',
+        minExp: 300
+      },
+      {
+        title: '🛋️ 軟綿綿抱枕營火',
+        subtitle: '把外面世界的風雨關在門外，這裡只有我們。',
+        desc: '累了一天回到屬於兩個人的小窩，窩在沙發上看劇、放空、互相充電，是世上最治癒的冒險補給站。',
+        minExp: 800
+      },
+      {
+        title: '🏙️ 晚風散步小徑',
+        subtitle: '不用去很遠的地方，並肩走走就是小旅行。',
+        desc: '下班後牽著手散步吹吹晚風、順路逛逛超商挑零食，把最普通的傍晚走成了浪漫電影。',
+        minExp: 1500
+      },
+      {
+        title: '✨ 星月心願觀景台',
+        subtitle: '存下每次默契通關，寫進我們的未來清單。',
+        desc: '每一次天秤歸零、每一次結算通關，都像在夜空點亮一顆新星星——未來的每趟遠行，我們也這樣一起慢慢存、慢慢去。',
+        minExp: 2500
       }
-      updateSyncUI();
-      renderAll();
-    }
+    ];
 
-    async function initFirebase() {
-      const guardTimer = setTimeout(() => {
-        if (!state.hasLoadedCloud && !state.isSandboxFallback) {
-          enterSandboxFallback();
-        }
-      }, 3200);
-
-      try {
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getDatabase(app);
-        await signInAnonymously(auth).catch(() => null);
-
-        onValue(ref(db, '.info/connected'), (snap) => {
-          state.isCloudConnected = Boolean(snap.val());
-          if (state.isCloudConnected && state.hasLoadedCloud) {
-            state.isSandboxFallback = false;
-          }
-          updateSyncUI();
-        });
-
-        // 啟動僅監聽讀取根目錄 /transactions，絕不覆蓋或寫入假資料
-        onValue(
-          ref(db, TX_PATH),
-          (snap) => {
-            clearTimeout(guardTimer);
-            const val = snap.val();
-            const list = [];
-            if (val && typeof val === 'object') {
-              Object.entries(val).forEach(([k, item]) => {
-                if (item && typeof item === 'object') list.push(normalizeTx(k, item));
-              });
-            }
-            list.sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : (b.createdAt || 0) - (a.createdAt || 0)));
-            state.expenses = list;
-            state.hasLoadedCloud = true;
-            state.isSandboxFallback = false;
-            updateSyncUI();
-            renderAll();
-          },
-          () => {
-            clearTimeout(guardTimer);
-            enterSandboxFallback();
-          }
-        );
-
-        onValue(
-          ref(db, SETTLEMENTS_PATH),
-          (snap) => {
-            const val = snap.val();
-            const list = [];
-            if (val && typeof val === 'object') {
-              Object.entries(val).forEach(([k, item]) => {
-                if (item && typeof item === 'object') list.push({ id: k, ...item });
-              });
-            }
-            list.sort((a, b) => (Number(a.stageNo) || 0) - (Number(b.stageNo) || 0));
-            state.settlements = list;
-            renderAll();
-          },
-          () => {}
-        );
-      } catch (_) {
-        clearTimeout(guardTimer);
-        enterSandboxFallback();
-      }
-    }
-
-    function updateSyncUI() {
-      const dot = document.getElementById('syncDot');
-      const modalDot = document.getElementById('syncModalDot');
-      const headerText = document.getElementById('syncHeaderText');
-      const connLabel = document.getElementById('syncConnLabel');
-      const txCount = document.getElementById('syncTxCount');
-      const sandboxReset = document.getElementById('sandboxResetWrap');
-
-      if (state.isSandboxFallback) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#7EB6D9] border border-white';
-        modalDot.className = 'w-3 h-3 rounded-full bg-[#7EB6D9]';
-        headerText.textContent = '預覽模式';
-        connLabel.textContent = '離線預覽沙盒（不寫入雲端）';
-        connLabel.className = 'text-[#4E8CB5]';
-        sandboxReset.classList.remove('hidden');
-      } else if (state.isCloudConnected && state.hasLoadedCloud) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#7BC496] border border-white';
-        modalDot.className = 'w-3 h-3 rounded-full bg-[#7BC496]';
-        headerText.textContent = '同步狀態';
-        connLabel.textContent = '🟢 已連線 Firebase';
-        connLabel.className = 'text-[#4B8B60]';
-        sandboxReset.classList.add('hidden');
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 border border-white animate-pulse';
-        modalDot.className = 'w-3 h-3 rounded-full bg-amber-300';
-        headerText.textContent = '連線中';
-        connLabel.textContent = '正在連線...';
-        connLabel.className = 'text-[#9A6D1F]';
-        sandboxReset.classList.add('hidden');
-      }
-      txCount.textContent = `${state.expenses.length} 筆`;
-    }
-
-    function writeAuditLog(message) {
-      if (state.isSandboxFallback || !db) return;
-      try {
-        const logRef = push(ref(db, LOGS_PATH));
-        set(logRef, { message, timestamp: Date.now() });
-      } catch (_) {}
-    }
-
-    // ==================== 渲染函式 ====================
-    function renderAll() {
-      const base = computeBaseProgress();
-      document.getElementById('headerBaseBadgeBtn').textContent = `🗺️ 基地 Lv.${base.current.level}`;
-      renderScaleAndFeed();
-      renderBaseMap();
-      renderCalendar();
-      if (!document.getElementById('pendingModal').classList.contains('hidden')) {
-        renderPendingModal();
-      }
-    }
-
-    function renderScaleAndFeed() {
-      const stageNo = state.settlements.length + 1;
-      document.getElementById('stageBadge').textContent = `🥞 第 ${stageNo} 關冒險中`;
-
-      const bal = computeBalance();
-      const angle = Math.max(-14, Math.min(14, (-bal.signedNet / 1800) * 14));
-      document.getElementById('scaleBeamGroup').style.transform = `rotate(${angle.toFixed(2)}deg)`;
-      document.getElementById('leftPanGroup').style.transform = `rotate(${(-angle).toFixed(2)}deg)`;
-      document.getElementById('rightPanGroup').style.transform = `rotate(${(-angle).toFixed(2)}deg)`;
-
-      const pMood = document.getElementById('peiyunMoodEmoji');
-      const bMood = document.getElementById('bensonMoodEmoji');
-      if (state.recentCheerId) {
-        pMood.textContent = '💖';
-        bMood.textContent = '💖';
-      } else if (bal.amount === 0) {
-        pMood.textContent = '✨';
-        bMood.textContent = '✨';
-      } else if (bal.from === 'Benson') {
-        pMood.textContent = '👑';
-        bMood.textContent = bal.amount > 1500 ? '💦' : '🧋';
-      } else {
-        pMood.textContent = bal.amount > 1500 ? '💦' : '🍰';
-        bMood.textContent = '🛡️';
-      }
-
-      const shift = Math.max(-38, Math.min(38, (bal.signedNet / 1800) * 38));
-      const pinkPct = Math.round(50 + shift);
-      const bluePct = 100 - pinkPct;
-      document.getElementById('scalePinkBar').style.width = `${pinkPct}%`;
-      document.getElementById('scaleBlueBar').style.width = `${bluePct}%`;
-      document.getElementById('scaleRatioLabel').textContent =
-        bal.amount === 0
-          ? '50% · 完美平衡 · 50%'
-          : bal.from === 'Benson'
-          ? `佩筠多墊 ${formatMoney(bal.amount)}（${pinkPct}% : ${bluePct}%）`
-          : `Benson多墊 ${formatMoney(bal.amount)}（${pinkPct}% : ${bluePct}%）`;
-
-      document.getElementById('scalePlayfulText').textContent = getPlayfulScaleMessage(bal);
-
-      const mainText = document.getElementById('scaleMainText');
-      const subText = document.getElementById('scaleSubText');
-      const quickSettleBtn = document.getElementById('quickSettleBtn');
-
-      if (bal.amount > 0) {
-        mainText.textContent = `${bal.from} 需給 ${bal.to} ${formatMoney(bal.amount)} 才能平衡`;
-        mainText.className = 'text-base sm:text-lg font-black text-[#C48246]';
-        subText.textContent = `本關共 ${bal.count} 筆待結算紀錄`;
-        quickSettleBtn.classList.remove('hidden');
-      } else {
-        mainText.textContent = '✨ 目前兩邊完全平衡';
-        mainText.className = 'text-base sm:text-lg font-black text-[#4B8B60]';
-        subText.textContent = bal.count > 0 ? `本關 ${bal.count} 筆已平衡，可隨時結算通關` : '等你們記下第一筆幸福花費';
-        quickSettleBtn.classList.add('hidden');
-      }
-
-      // 待補提醒橫幅
-      const drafts = state.expenses.filter((e) => e.status === 'draft');
-      const pendingWrap = document.getElementById('pendingDraftWrap');
-      if (drafts.length > 0) {
-        pendingWrap.classList.remove('hidden');
-        document.getElementById('pendingDraftLabel').textContent = `還有 ${drafts.length} 筆小紙條待補金額`;
-      } else {
-        pendingWrap.classList.add('hidden');
-      }
-
-      // 篩選膠囊狀態
-      document.querySelectorAll('.filter-pill').forEach((btn) => {
-        const f = btn.dataset.filter;
-        const active = f === state.activeFilter;
-        if (f === 'peiyun') {
-          btn.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#F497A9] text-white shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFF2F5] text-[#D96B82] border border-[#F8C8D2] shrink-0';
-        } else if (f === 'benson') {
-          btn.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#7EB6D9] text-white shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F0F7FC] text-[#4E8CB5] border border-[#C6E1F2] shrink-0';
-        } else if (f === 'draft') {
-          btn.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#F6C86E] text-[#5C4938] shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF7] text-[#9A6D1F] border border-[#F6C86E] shrink-0';
-        } else {
-          btn.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#5C4938] text-white shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-[#6B5542] border border-[#E9DCCB] shrink-0';
-        }
-      });
-
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = state.expenses.filter((exp) => {
-        if (state.activeFilter === 'draft' && exp.status !== 'draft') return false;
-        if (state.activeFilter === 'peiyun' && exp.paidBy !== '佩筠') return false;
-        if (state.activeFilter === 'benson' && exp.paidBy !== 'Benson') return false;
-        if (state.activeFilter === 'unsettled' && (exp.status !== 'active' || exp.settlementId)) return false;
-        if (!q) return true;
-        const tagStr = (exp.tags || []).map((t) => '#' + t).join(' ').toLowerCase();
-        return (
-          exp.title.toLowerCase().includes(q) ||
-          (exp.note || '').toLowerCase().includes(q) ||
-          exp.category.toLowerCase().includes(q) ||
-          exp.paidBy.toLowerCase().includes(q) ||
-          tagStr.includes(q)
-        );
-      });
-
-      const feed = document.getElementById('expenseFeed');
-      if (filtered.length === 0) {
-        feed.innerHTML = `
-          <div class="pudding-card p-7 text-center text-sm font-bold text-[#8C7561]">
-            ${state.expenses.length === 0 ? '目前沒有紀錄，點右下角「＋ 記一筆」開始吧 🌸' : '找不到符合條件的紀錄喔！'}
-          </div>
-        `;
-        return;
-      }
-
-      feed.innerHTML = filtered
-        .map((exp, idx) => {
-          const isBenson = exp.paidBy === 'Benson';
-          const isDraft = exp.status === 'draft';
-          const isVoid = exp.status === 'void';
-          const isCheer = state.recentCheerId === exp.id;
-          const borderColor = isBenson ? 'border-l-[#7EB6D9]' : 'border-l-[#F497A9]';
-          const payerBadge = isBenson
-            ? 'bg-[#F0F7FC] text-[#4E8CB5] border-[#C6E1F2]'
-            : 'bg-[#FFF2F5] text-[#D96B82] border-[#F8C8D2]';
-
-          return `
-            <article class="pudding-card border-l-[6px] ${borderColor} ${isVoid ? 'opacity-60' : ''} ${isCheer ? 'cheer-glow' : ''} card-pop p-4 space-y-2.5" style="animation-delay:${Math.min(idx * 35, 240)}ms">
-              <div class="flex items-start justify-between gap-2">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <h3 class="text-sm sm:text-base font-black text-[#5C4938] ${isVoid ? 'line-through' : ''}">${escapeHtml(exp.title)}</h3>
-                    ${isDraft ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF9EB] text-[#9A6D1F] border border-[#F6C86E]">待補金額</span>' : ''}
-                    ${exp.settlementId ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDF8F1] text-[#4B8B60]">已通關</span>' : ''}
-                  </div>
-                  <div class="flex items-center gap-1.5 flex-wrap text-xs">
-                    <span class="px-2 py-0.5 rounded-full border font-extrabold inline-flex items-center gap-1 ${payerBadge}">
-                      ${renderAvatarBadge(exp.paidBy, 'w-5 h-5')}
-                      <span>${exp.paidBy} 先付</span>
-                    </span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#FFFBF5] border border-[#E9DCCB] text-[#6B5542] font-bold">${getSplitLabel(exp.splitMode, exp.amount)}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#EFE4D6] text-[#8C7561] font-bold">${escapeHtml(exp.category)}</span>
-                  </div>
-                </div>
-
-                <div class="text-right shrink-0">
-                  <div class="text-base sm:text-lg font-black ${isDraft ? 'text-[#C48246]' : 'text-[#4B8B60]'}">
-                    ${isDraft ? '待補金額' : formatMoney(exp.amount)}
-                  </div>
-                  <div class="text-[11px] font-bold text-[#8C7561]">${exp.date}</div>
-                </div>
-              </div>
-
-              ${exp.note ? `<p class="text-xs font-semibold text-[#6B5542] bg-[#FFFBF5] px-3 py-1.5 rounded-xl border border-[#EFE4D6]">${escapeHtml(exp.note)}</p>` : ''}
-
-              <div class="pt-2 border-t border-[#EFE4D6] flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" onclick="cheerItem('${exp.id}', event)" class="rpg-btn px-2.5 py-1 rounded-xl bg-[#FFF2F5] border border-[#F8C8D2] text-xs font-extrabold text-[#D96B82] flex items-center gap-1">
-                    <span>❤️</span>
-                    <span>${exp.cheers || 0}</span>
-                  </button>
-                  ${isDraft ? `<button type="button" onclick="openPendingModal()" class="rpg-btn rpg-btn-gold px-2.5 py-1 rounded-xl text-xs font-extrabold">補金額</button>` : ''}
-                  <button type="button" onclick="editItem('${exp.id}')" class="rpg-btn rpg-btn-soft px-2.5 py-1 rounded-xl text-xs font-extrabold">✏️ 修改</button>
-                  <button type="button" onclick="askDeleteItem('${exp.id}')" class="rpg-btn px-2.5 py-1 rounded-xl bg-[#FFF2F5] border border-[#F8C8D2] text-xs font-extrabold text-[#D96B82]">🗑️ 刪除</button>
-                </div>
-                ${!exp.settlementId ? `<button type="button" onclick="toggleVoidItem('${exp.id}')" class="text-xs font-extrabold text-[#8C7561] hover:text-[#5C4938] px-2 py-1">${isVoid ? '復原' : '作廢'}</button>` : ''}
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
-    function renderBaseMap() {
-      const base = computeBaseProgress();
-      const stageNo = state.settlements.length + 1;
-
-      document.getElementById('baseLevelTag').textContent = `Lv.${base.current.level} ${base.current.titleRank}`;
-      document.getElementById('baseLevelHeading').textContent = `Lv.${base.current.level} · ${base.current.titleRank}`;
-      document.getElementById('baseExpText').textContent = base.next ? `${base.exp} / ${base.nextReq} EXP` : `${base.exp} EXP (MAX)`;
-      document.getElementById('baseExpBar').style.width = `${base.pct}%`;
-      document.getElementById('baseStageBadge').textContent = `第 ${stageNo} 關`;
-
-      const layer = document.getElementById('mapLandmarksLayer');
-      const nodes = BASE_LANDMARKS.map((lm) => {
-        const unlocked = base.exp >= lm.reqExp;
-        const isCurrent = lm.level === base.current.level;
-        const stroke = isCurrent ? '#F497A9' : unlocked ? '#7EB6D9' : '#D9CBB8';
-        const pillBg = isCurrent ? '#FFF2F5' : unlocked ? '#F0F7FC' : '#FFFBF5';
-        const pillBorder = isCurrent ? '#F497A9' : unlocked ? '#A3CDE6' : '#E9DCCB';
-        const textCol = unlocked ? '#5C4938' : '#9F8B77';
-
-        return `
-          <g class="cursor-pointer" onclick="openLandmarkModal(${lm.level})">
-            ${isCurrent ? `<circle cx="${lm.x}" cy="${lm.y}" r="25" fill="none" stroke="#F497A9" stroke-width="2.4" class="map-beacon" />` : ''}
-            <circle cx="${lm.x}" cy="${lm.y}" r="19" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.6" />
-            <text x="${lm.x}" y="${lm.y + 6}" text-anchor="middle" font-size="16">${unlocked ? lm.icon : '🔒'}</text>
-            <rect x="${lm.x - 46}" y="${lm.y + 22}" width="92" height="17" rx="8.5" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1.4" />
-            <text x="${lm.x}" y="${lm.y + 33.5}" text-anchor="middle" fill="${textCol}" font-size="8.8" font-weight="800">${escapeHtml(lm.name)}</text>
-          </g>
-        `;
-      }).join('');
-
-      const pinX = base.current.x;
-      const pinY = Math.max(34, base.current.y - 34);
-      const avatarGroup = `
-        <g class="mood-bubble">
-          <rect x="${pinX - 28}" y="${pinY - 16}" width="56" height="30" rx="15" fill="#FFFFFF" stroke="#F6C86E" stroke-width="2" />
-          <g transform="translate(${pinX - 11}, ${pinY - 1})" class="cursor-pointer" onclick="triggerFoodieSpeech('佩筠')">
-            <circle cx="0" cy="0" r="12" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" />
-            <text x="0" y="4" text-anchor="middle" font-size="11">🎀</text>
-            <image href="./peiyun.jpg" x="-12" y="-12" width="24" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#mapPeiyunClip)" onerror="this.style.display='none'" />
-          </g>
-          <g transform="translate(${pinX + 11}, ${pinY - 1})" class="cursor-pointer" onclick="triggerFoodieSpeech('Benson')">
-            <circle cx="0" cy="0" r="12" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2" />
-            <text x="0" y="4" text-anchor="middle" font-size="11">🛡️</text>
-            <image href="./benson.png" x="-12" y="-12" width="24" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#mapBensonClip)" onerror="this.style.display='none'" />
-          </g>
-          <text x="${pinX}" y="${pinY - 19}" text-anchor="middle" font-size="11">💕</text>
-        </g>
-      `;
-
-      layer.innerHTML = nodes + avatarGroup;
-
-      document.getElementById('landmarkQuickPills').innerHTML = BASE_LANDMARKS.map((lm) => {
-        const unlocked = base.exp >= lm.reqExp;
-        return `
-          <button type="button" onclick="openLandmarkModal(${lm.level})" class="rpg-btn px-3 py-1.5 rounded-full text-xs font-extrabold border shrink-0 ${
-            unlocked ? 'bg-[#FFF2F5] border-[#F8C8D2] text-[#D96B82]' : 'bg-[#FFFBF5] border-[#E9DCCB] text-[#9F8B77]'
-          }">
-            ${unlocked ? lm.icon : '🔒'} ${escapeHtml(lm.name)}
-          </button>
-        `;
-      }).join('');
-
-      const bal = computeBalance();
-      document.getElementById('settleTitle').textContent =
-        bal.amount > 0 ? `${bal.from} 需給 ${bal.to} ${formatMoney(bal.amount)} 才能平衡` : '✨ 目前兩邊完全平衡';
-      document.getElementById('settleSub').textContent =
-        `本關共 ${bal.count} 筆未結算紀錄 · 封存後累積 +50 EXP`;
-
-      document.getElementById('settlementCountText').textContent = `已收集 ${state.settlements.length} 枚`;
-      const sList = document.getElementById('settlementList');
-      if (state.settlements.length === 0) {
-        sList.innerHTML = `<div class="p-4 rounded-2xl bg-[#FFFBF5] border border-[#E9DCCB] text-xs font-bold text-[#8C7561] text-center">完成一次「✨ 默契結算 · 幸福通關！」，就能收集第一枚紀念章！</div>`;
-      } else {
-        sList.innerHTML = [...state.settlements]
-          .reverse()
-          .map((s) => `
-            <div class="p-3.5 rounded-2xl bg-white border-2 border-[#F6C86E] flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs sm:text-sm font-black text-[#5C4938]">第 ${s.stageNo} 關 · ${s.amount === 0 ? '完美平衡通關' : `${s.from} 給 ${s.to} ${formatMoney(s.amount)}`}</p>
-                <p class="text-[11px] font-bold text-[#8C7561] mt-0.5">${s.count} 筆紀錄 · ${s.settledAt || ''}</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-xl bg-[#FFF9EB] text-[#9A6D1F] text-xs font-extrabold shrink-0">🏅 紀念章</span>
-            </div>
-          `)
-          .join('');
-      }
-    }
-
-    function renderCalendar() {
-      document.getElementById('calendarMonthTitle').textContent = `${state.calYear} 年 ${state.calMonth + 1} 月`;
-      const prefix = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}-`;
-      const monthActive = state.expenses.filter((e) => e.status === 'active' && e.date.startsWith(prefix));
-      const monthSum = monthActive.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
-      document.getElementById('calendarMonthSummary').textContent =
-        `這個月，我們一起收集了 ${monthActive.length} 筆 閃閃發光的日常足跡 ✨（總計 ${formatMoney(monthSum)}）`;
-
-      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
-      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-
-      const dayTotals = {};
-      const dayPink = {};
-      const dayBlue = {};
-      const dayDraft = {};
-
-      state.expenses.forEach((e) => {
-        if (e.status === 'void') return;
-        if (e.status === 'active' && (Number(e.amount) || 0) > 0) {
-          const amt = Number(e.amount);
-          dayTotals[e.date] = (dayTotals[e.date] || 0) + amt;
-          if (e.paidBy === 'Benson') dayBlue[e.date] = (dayBlue[e.date] || 0) + amt;
-          else dayPink[e.date] = (dayPink[e.date] || 0) + amt;
-        } else if (e.status === 'draft') {
-          dayDraft[e.date] = true;
-        }
-      });
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-16 rounded-2xl bg-[#FFFBF5]/70 border border-dashed border-[#E9DCCB]"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const total = dayTotals[dateStr] || 0;
-        const hasDraft = Boolean(dayDraft[dateStr]);
-        const isSelected = dateStr === state.selectedDate;
-        const isToday = dateStr === TODAY_STR;
-        const pAmt = dayPink[dateStr] || 0;
-        const bAmt = dayBlue[dateStr] || 0;
-
-        let dotHtml = '';
-        if (total > 0) {
-          if (pAmt > bAmt) {
-            dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-[#F497A9] inline-block"></span>';
-          } else if (bAmt > pAmt) {
-            dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-[#7EB6D9] inline-block"></span>';
-          } else {
-            dotHtml = '<span class="inline-flex gap-0.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F497A9]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#7EB6D9]"></span></span>';
-          }
-        }
-
-        const cls = isSelected
-          ? 'bg-[#F6C86E] border-[#C8922A] text-[#5C4938] shadow-[0_3px_0_#C8922A]'
-          : total > 0
-          ? pAmt >= bAmt
-            ? 'bg-[#FFF2F5] border-[#F8C8D2] text-[#5C4938]'
-            : 'bg-[#F0F7FC] border-[#C6E1F2] text-[#5C4938]'
-          : 'bg-white border-[#EFE4D6] text-[#8C7561]';
-
-        html += `
-          <button type="button" onclick="pickCalendarDate('${dateStr}')" class="rpg-btn relative h-16 rounded-2xl p-1 flex flex-col items-center justify-between border-2 ${cls}">
-            ${hasDraft ? '<span class="absolute -top-1.5 -right-1 text-[11px] animate-pulse">✉️</span>' : ''}
-            ${isToday && !hasDraft ? '<span class="absolute -top-1.5 left-1/2 -translate-x-1/2 px-1 rounded bg-[#5C4938] text-[#FBE09C] text-[7.5px] font-black leading-tight">TODAY ✨</span>' : ''}
-            <div class="flex items-center gap-1 pt-0.5">
-              <span class="text-xs font-black">${d}</span>
-              ${dotHtml}
-            </div>
-            ${total > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-white/95 text-[9.5px] font-extrabold text-[#5C4938] truncate max-w-full">$${total.toLocaleString('en-US')}</span>` : hasDraft ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FBE09C] text-[9px] font-extrabold text-[#5C4938]">待補</span>` : `<span class="text-[9px] text-transparent">-</span>`}
-          </button>
-        `;
-      }
-
-      document.getElementById('calendarGrid').innerHTML = html;
-
-      const parts = state.selectedDate.split('-');
-      document.getElementById('selectedDayTitle').textContent = `✨ ${Number(parts[1])}月${Number(parts[2])}日 的兩人小日常`;
-      const dayItems = state.expenses.filter((e) => e.date === state.selectedDate && e.status !== 'void');
-      const daySum = dayItems.filter((e) => e.status === 'active').reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
-      document.getElementById('selectedDayTotal').textContent = `當日小計 ${formatMoney(daySum)}`;
-
-      const dayList = document.getElementById('selectedDayRecords');
-      if (dayItems.length === 0) {
-        dayList.innerHTML = `<div class="p-5 rounded-2xl bg-[#FFFBF5] border border-dashed border-[#E9DCCB] text-center text-xs font-bold text-[#8C7561]">今天沒有花錢錢，把時間都留給彼此發呆和抱抱 ☁️</div>`;
-      } else {
-        dayList.innerHTML = dayItems
-          .map((e) => `
-            <div class="p-3.5 rounded-2xl bg-white border-2 border-[#EFE4D6] flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  ${renderAvatarBadge(e.paidBy, 'w-5 h-5')}
-                  <span class="text-xs sm:text-sm font-black text-[#5C4938] truncate">${escapeHtml(e.title)}</span>
-                </div>
-                <p class="text-[11px] font-bold text-[#8C7561] mt-0.5">${e.paidBy} 先付 · ${getSplitLabel(e.splitMode, e.amount)}</p>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs sm:text-sm font-black ${e.status === 'draft' ? 'text-[#C48246]' : 'text-[#4B8B60]'} mr-1">
-                  ${e.status === 'draft' ? '待補' : formatMoney(e.amount)}
-                </span>
-                <button type="button" onclick="editItem('${e.id}')" class="rpg-btn rpg-btn-soft px-2.5 py-1 rounded-xl text-xs font-extrabold">✏️</button>
-                <button type="button" onclick="askDeleteItem('${e.id}')" class="rpg-btn px-2.5 py-1 rounded-xl bg-[#FFF2F5] border border-[#F8C8D2] text-xs font-extrabold text-[#D96B82]">🗑️</button>
-              </div>
-            </div>
-          `)
-          .join('');
-      }
-    }
-
-    function renderPendingModal() {
-      const drafts = state.expenses.filter((e) => e.status === 'draft');
-      const box = document.getElementById('pendingList');
-      if (drafts.length === 0) {
-        box.innerHTML = `<div class="p-5 text-center text-sm font-extrabold text-[#4B8B60]">🎉 所有待補小紙條都補齊囉！</div>`;
-        return;
-      }
-      box.innerHTML = drafts
-        .map((e) => `
-          <div class="p-3.5 rounded-2xl bg-white border-2 border-[#EFE4D6] space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                ${renderAvatarBadge(e.paidBy, 'w-5 h-5')}
-                <span class="text-sm font-black text-[#5C4938] truncate">${escapeHtml(e.title)}</span>
-              </div>
-              <span class="text-[11px] font-bold text-[#8C7561] shrink-0">${e.date}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="pending_input_${e.id}" type="text" inputmode="decimal" placeholder="輸入金額或算式..." class="w-full px-3 py-2 rounded-xl bg-[#FFFBF5] border-2 border-[#E9DCCB] text-sm font-bold text-[#5C4938]" />
-              <button type="button" onclick="openCalcFor('pending_input_${e.id}')" class="rpg-btn rpg-btn-soft px-2.5 py-2 rounded-xl text-xs font-extrabold">🧮</button>
-              <button type="button" onclick="savePendingAmount('${e.id}')" class="rpg-btn rpg-btn-strawberry px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">補齊</button>
-            </div>
-          </div>
-        `)
-        .join('');
-    }
-
-    // ==================== 互動動作 ====================
-    window.switchTab = function (tab) {
-      state.activeTab = tab;
-      ['scale', 'base', 'calendar'].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-tab-btn flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[#5C4938] font-extrabold'
-          : 'nav-tab-btn flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[#9F8B77] font-bold';
-      });
-      renderAll();
+    const AVATAR_QUOTES = {
+      peiyun: [
+        '🎀 佩筠：今天也要一起吃飽飽，發胖是幸福的證明！',
+        '🧋 佩筠：這杯飲料半糖微冰，另一半甜度分給 Benson～',
+        '🍰 佩筠：天秤歪了沒關係，下一頓換我請你吃甜點！'
+      ],
+      benson: [
+        '🛡️ Benson：買單交給我，佩筠負責開心吃好料就好！',
+        '🍜 Benson：晚上想吃什麼？本騎士隨時準備出發～',
+        '✨ Benson：又一起累積一筆快樂回憶，繼續往下一關前進！'
+      ]
     };
 
-    window.triggerFoodieSpeech = function (who = '') {
-      const pool = who === '佩筠'
-        ? FOODIE_SPEECH_LINES.filter((s) => s.includes('佩筠') || s.includes('默契'))
-        : who === 'Benson'
-        ? FOODIE_SPEECH_LINES.filter((s) => s.includes('Benson') || s.includes('默契'))
-        : FOODIE_SPEECH_LINES;
-      const line = pool[Math.floor(Math.random() * pool.length)] || FOODIE_SPEECH_LINES[0];
-      document.getElementById('mapSpeechText').textContent = line;
-      showToast(line);
-    };
-
-    window.openLandmarkModal = function (level) {
-      const lm = BASE_LANDMARKS.find((item) => item.level === level);
-      if (!lm) return;
-      const base = computeBaseProgress();
-      const unlocked = base.exp >= lm.reqExp;
-
-      document.getElementById('landmarkModalIcon').textContent = unlocked ? lm.icon : '🔒';
-      document.getElementById('landmarkModalTitle').textContent = `Lv.${lm.level} · ${lm.name}（${lm.titleRank}）`;
-      document.getElementById('landmarkModalQuote').textContent = `「${lm.quote}」`;
-      const badge = document.getElementById('landmarkModalStatus');
-      if (unlocked) {
-        badge.textContent = '✨ 已解鎖浪漫地標';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EDF8F1] text-[#4B8B60]';
-        document.getElementById('landmarkModalDesc').textContent = lm.desc;
-      } else {
-        badge.textContent = `🔒 需 ${lm.reqExp} EXP 解鎖`;
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FFF9EB] text-[#9A6D1F]';
-        document.getElementById('landmarkModalDesc').textContent = `目前累積 ${base.exp} EXP，還差 ${Math.max(0, lm.reqExp - base.exp)} EXP 就能點亮這個吃貨地標囉！`;
-      }
-      document.getElementById('landmarkModal').classList.remove('hidden');
-    };
-
-    function openDrawer(exp = null, presetDate = null) {
-      state.editingId = exp ? exp.id : null;
-      document.getElementById('drawerTitle').textContent = exp ? '✏️ 修改花費紀錄' : '✨ 記下一筆幸福花費';
-      document.getElementById('fieldTitle').value = exp ? exp.title : '';
-      document.getElementById('fieldAmount').value = exp && exp.amount ? exp.amount : '';
-      document.getElementById('fieldDate').value = exp ? exp.date : (presetDate || TODAY_STR);
-      document.getElementById('fieldTags').value = exp && exp.tags ? exp.tags.map((t) => '#' + t).join(' ') : '';
-      document.getElementById('fieldNote').value = exp ? (exp.note || '') : '';
-      state.formPaidBy = exp ? exp.paidBy : '佩筠';
-      state.formSplitMode = exp ? exp.splitMode : 'split_equal';
-      state.formCategory = exp ? exp.category : '餐飲';
-      syncDrawerUI();
-      document.getElementById('entryDrawer').classList.remove('hidden');
-      setTimeout(() => document.getElementById('fieldTitle').focus(), 60);
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
-    function closeDrawer() {
-      document.getElementById('entryDrawer').classList.add('hidden');
-      state.editingId = null;
-    }
-
-    function syncDrawerUI() {
-      const val = evaluateAmountExpr(document.getElementById('fieldAmount').value);
-      const previewTag = document.getElementById('amountPreviewTag');
-      if (val) {
-        previewTag.textContent = `= ${formatMoney(val)}`;
-        previewTag.classList.remove('hidden');
-      } else {
-        previewTag.classList.add('hidden');
-      }
-
-      const payerBtn = document.getElementById('payerCapsuleBtn');
-      const payerAvatar = document.getElementById('payerCapsuleAvatar');
-      if (state.formPaidBy === '佩筠') {
-        payerBtn.className = 'rpg-btn py-2 px-3 rounded-2xl bg-[#FFF2F5] border-2 border-[#F497A9] text-xs font-extrabold text-[#D96B82] flex items-center justify-between gap-1.5';
-        payerAvatar.className = 'avatar-shell w-6 h-6 rounded-full border border-[#F497A9] bg-white';
-        payerAvatar.innerHTML = `<img src="./peiyun.jpg" alt="佩筠" onerror="handleAvatarError(this, '佩筠')" />`;
-        document.getElementById('payerCapsuleText').textContent = '佩筠 先付';
-      } else {
-        payerBtn.className = 'rpg-btn py-2 px-3 rounded-2xl bg-[#F0F7FC] border-2 border-[#7EB6D9] text-xs font-extrabold text-[#4E8CB5] flex items-center justify-between gap-1.5';
-        payerAvatar.className = 'avatar-shell w-6 h-6 rounded-full border border-[#7EB6D9] bg-white';
-        payerAvatar.innerHTML = `<img src="./benson.png" alt="Benson" onerror="handleAvatarError(this, 'Benson')" />`;
-        document.getElementById('payerCapsuleText').textContent = 'Benson 先付';
-      }
-
-      document.getElementById('splitCapsuleText').textContent = getSplitLabel(state.formSplitMode, val || 0);
-
-      document.querySelectorAll('.cat-pill').forEach((btn) => {
-        const active = btn.dataset.cat === state.formCategory;
-        btn.className = active
-          ? 'cat-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#5C4938] text-white shrink-0'
-          : 'cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#E9DCCB] text-[#6B5542] shrink-0';
-      });
-    }
-
-    async function saveRecord(asDraft) {
-      const title = document.getElementById('fieldTitle').value.trim() || '日常花費';
-      const amt = evaluateAmountExpr(document.getElementById('fieldAmount').value);
-      const date = document.getElementById('fieldDate').value || TODAY_STR;
-      const tags = parseTags(document.getElementById('fieldTags').value);
-      const note = document.getElementById('fieldNote').value.trim();
-
-      if (!asDraft && (!amt || amt <= 0)) {
-        showToast('請輸入金額或算式，或按「存為待補 ✉️」');
-        return;
-      }
-
-      const payload = {
-        title,
-        amount: asDraft ? (amt || null) : amt,
-        paidBy: state.formPaidBy,
-        splitMode: state.formSplitMode,
-        category: state.formCategory,
-        tags,
-        date,
-        note,
-        status: asDraft ? 'draft' : 'active'
-      };
-
-      if (state.isSandboxFallback || !db) {
-        if (state.editingId) {
-          const item = state.expenses.find((e) => e.id === state.editingId);
-          if (item) Object.assign(item, payload);
-        } else {
-          state.expenses.unshift({
-            id: `tx_${Date.now()}`,
-            ...payload,
-            settlementId: null,
-            cheers: 0,
-            createdAt: Date.now()
-          });
-        }
-        closeDrawer();
-        renderAll();
-        showToast(asDraft ? `✉️ 已存待補「${title}」` : `💕 已記下「${title}」${formatMoney(amt)}`);
-        return;
-      }
-
-      try {
-        if (state.editingId) {
-          await update(ref(db, `${TX_PATH}/${state.editingId}`), payload);
-          writeAuditLog(`修改「${title}」`);
-          showToast(`✅ 已更新「${title}」`);
-        } else {
-          const newId = `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-          await set(ref(db, `${TX_PATH}/${newId}`), {
-            id: newId,
-            ...payload,
-            settlementId: null,
-            cheers: 0,
-            createdAt: Date.now()
-          });
-          writeAuditLog(`新增「${title}」${asDraft ? '(待補)' : formatMoney(amt)}`);
-          showToast(asDraft ? `✉️ 已存待補「${title}」` : `💕 已記下「${title}」${formatMoney(amt)}（+15 EXP）`);
-        }
-        closeDrawer();
-      } catch (_) {
-        showToast('雲端儲存失敗，請稍後再試');
-      }
-    }
-
-    window.editItem = function (id) {
-      const exp = state.expenses.find((e) => e.id === id);
-      if (exp) openDrawer(exp);
-    };
-
-    window.toggleVoidItem = async function (id) {
-      const exp = state.expenses.find((e) => e.id === id);
-      if (!exp || exp.settlementId) return;
-      const nextStatus = exp.status === 'void' ? (exp.amount ? 'active' : 'draft') : 'void';
-      if (state.isSandboxFallback || !db) {
-        exp.status = nextStatus;
-        renderAll();
-        return;
-      }
-      await update(ref(db, `${TX_PATH}/${id}`), { status: nextStatus }).catch(() => showToast('更新失敗'));
-    };
-
-    window.cheerItem = async function (id, evt) {
-      const exp = state.expenses.find((e) => e.id === id);
-      if (!exp) return;
-      if (evt && typeof evt.clientX === 'number') {
-        const heart = document.createElement('span');
-        heart.className = 'floating-heart';
-        heart.textContent = '❤️';
-        heart.style.left = `${evt.clientX - 8}px`;
-        heart.style.top = `${evt.clientY - 12}px`;
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 800);
-      }
-      state.recentCheerId = id;
-      clearTimeout(window._cheerTimer);
-      window._cheerTimer = setTimeout(() => {
-        state.recentCheerId = null;
-        renderScaleAndFeed();
-      }, 1500);
-
-      if (state.isSandboxFallback || !db) {
-        exp.cheers = (Number(exp.cheers) || 0) + 1;
-        renderScaleAndFeed();
-        return;
-      }
-      await update(ref(db, `${TX_PATH}/${id}`), { cheers: (Number(exp.cheers) || 0) + 1 }).catch(() => {});
-    };
-
-    window.askDeleteItem = function (id) {
-      const exp = state.expenses.find((e) => e.id === id);
-      if (!exp) return;
-      state.pendingConfirmAction = async () => {
-        if (state.isSandboxFallback || !db) {
-          state.expenses = state.expenses.filter((e) => e.id !== id);
-          renderAll();
-          showToast(`🗑️ 已刪除「${exp.title}」`);
-          return;
-        }
-        await remove(ref(db, `${TX_PATH}/${id}`)).catch(() => showToast('刪除失敗'));
-        writeAuditLog(`刪除「${exp.title}」`);
-        showToast(`🗑️ 已刪除「${exp.title}」`);
-      };
-      document.getElementById('confirmTitle').textContent = '刪除這筆紀錄？';
-      document.getElementById('confirmDesc').textContent = `確定要刪除「${exp.title}」嗎？此動作無法復原。`;
-      document.getElementById('confirmModal').classList.remove('hidden');
-    };
-
-    window.savePendingAmount = async function (id) {
-      const input = document.getElementById(`pending_input_${id}`);
-      const amt = evaluateAmountExpr(input ? input.value : '');
-      if (!amt) {
-        showToast('請輸入有效金額或算式');
-        return;
-      }
-      const exp = state.expenses.find((e) => e.id === id);
-      if (!exp) return;
-
-      if (state.isSandboxFallback || !db) {
-        exp.amount = amt;
-        exp.status = 'active';
-        renderAll();
-        showToast(`✨ 「${exp.title}」已補齊 ${formatMoney(amt)}`);
-        return;
-      }
-      await update(ref(db, `${TX_PATH}/${id}`), { amount: amt, status: 'active' }).catch(() => showToast('補齊失敗'));
-      writeAuditLog(`補齊「${exp.title}」${formatMoney(amt)}`);
-      showToast(`✨ 「${exp.title}」已補齊 ${formatMoney(amt)}`);
-    };
-
-    window.pickCalendarDate = function (dateStr) {
-      state.selectedDate = dateStr;
-      renderCalendar();
-    };
-
-    window.openPendingModal = function () {
-      renderPendingModal();
-      document.getElementById('pendingModal').classList.remove('hidden');
-    };
-
-    window.openCalcFor = function (inputId) {
-      state.calcTargetId = inputId;
-      const el = document.getElementById(inputId);
-      const cur = el ? String(el.value || '').trim() : '';
-      state.calcExpr = /^[0-9+\-*/().\s×÷]+$/.test(cur) ? cur : '';
-      syncCalcDisplay();
-      document.getElementById('calcModal').classList.remove('hidden');
-    };
-
-    function syncCalcDisplay() {
-      document.getElementById('calcExprText').textContent = state.calcExpr || '0';
-      const val = evaluateAmountExpr(state.calcExpr);
-      document.getElementById('calcResultText').textContent = val !== null ? val.toLocaleString('en-US') : (state.calcExpr || '0');
-    }
-
-    function launchConfetti() {
-      const palette = ['#F497A9', '#7EB6D9', '#F6C86E', '#E7BA8A', '#9ED4B1'];
-      for (let i = 0; i < 32; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.backgroundColor = palette[i % palette.length];
-        piece.style.animationDelay = `${Math.random() * 0.4}s`;
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 2500);
-      }
+    function formatMoney(num) {
+      const n = Math.round(Number(num) || 0);
+      return '$' + n.toLocaleString('zh-TW');
     }
 
     function showToast(msg) {
-      document.getElementById('toastMessage').textContent = msg;
-      document.getElementById('toastBanner').classList.remove('hidden');
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(hideToast, 3200);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    window.hideToast = function () {
-      document.getElementById('toastBanner').classList.add('hidden');
-    };
-
-    // ==================== 事件監聽 ====================
-    document.querySelectorAll('.nav-tab-btn').forEach((b) => {
-      b.addEventListener('click', () => switchTab(b.dataset.tab));
-    });
-
-    document.getElementById('openEntryDrawerBtn').addEventListener('click', () => {
-      openDrawer(null, state.activeTab === 'calendar' ? state.selectedDate : TODAY_STR);
-    });
-    document.getElementById('addOnDayBtn').addEventListener('click', () => openDrawer(null, state.selectedDate));
-    document.getElementById('closeEntryDrawerBtn').addEventListener('click', closeDrawer);
-    document.getElementById('entryBackdrop').addEventListener('click', closeDrawer);
-
-    document.querySelectorAll('.quick-foodie-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.getElementById('fieldTitle').value = b.dataset.quickTitle;
-        state.formCategory = b.dataset.quickCat || '餐飲';
-        syncDrawerUI();
-        document.getElementById('fieldAmount').focus();
-      });
-    });
-
-    document.getElementById('fieldAmount').addEventListener('input', syncDrawerUI);
-    document.getElementById('payerCapsuleBtn').addEventListener('click', () => {
-      state.formPaidBy = state.formPaidBy === '佩筠' ? 'Benson' : '佩筠';
-      syncDrawerUI();
-    });
-    document.getElementById('splitCapsuleBtn').addEventListener('click', () => {
-      const order = ['split_equal', 'benson_only', 'peiyun_only'];
-      state.formSplitMode = order[(order.indexOf(state.formSplitMode) + 1) % order.length];
-      syncDrawerUI();
-    });
-    document.querySelectorAll('.cat-pill').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.formCategory = b.dataset.cat;
-        syncDrawerUI();
-      });
-    });
-    document.getElementById('saveDraftBtn').addEventListener('click', () => saveRecord(true));
-    document.getElementById('saveSubmitBtn').addEventListener('click', () => saveRecord(false));
-
-    // 小計算機按鍵
-    document.getElementById('openCalcBtn').addEventListener('click', () => openCalcFor('fieldAmount'));
-    document.getElementById('closeCalcBtn').addEventListener('click', () => document.getElementById('calcModal').classList.add('hidden'));
-    document.getElementById('calcBackdrop').addEventListener('click', () => document.getElementById('calcModal').classList.add('hidden'));
-    document.querySelectorAll('.calc-key').forEach((k) => {
-      k.addEventListener('click', () => {
-        const code = k.dataset.calc;
-        if (code === 'C') state.calcExpr = '';
-        else if (code === 'BACK') state.calcExpr = state.calcExpr.slice(0, -1);
-        else if (code === '=') {
-          const v = evaluateAmountExpr(state.calcExpr);
-          if (v !== null) state.calcExpr = String(v);
-        } else state.calcExpr += code;
-        syncCalcDisplay();
-      });
-    });
-    document.getElementById('applyCalcBtn').addEventListener('click', () => {
-      const v = evaluateAmountExpr(state.calcExpr);
-      if (v !== null && state.calcTargetId) {
-        document.getElementById(state.calcTargetId).value = v;
-        if (state.calcTargetId === 'fieldAmount') syncDrawerUI();
-      }
-      document.getElementById('calcModal').classList.add('hidden');
-    });
-
-    // 篩選與搜尋
-    document.querySelectorAll('.filter-pill').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.activeFilter = b.dataset.filter;
-        renderScaleAndFeed();
-      });
-    });
-    const searchEl = document.getElementById('searchInput');
-    const clearSearchEl = document.getElementById('clearSearchBtn');
-    searchEl.addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      clearSearchEl.classList.toggle('hidden', !state.searchQuery);
-      renderScaleAndFeed();
-    });
-    clearSearchEl.addEventListener('click', () => {
-      state.searchQuery = '';
-      searchEl.value = '';
-      clearSearchEl.classList.add('hidden');
-      renderScaleAndFeed();
-    });
-
-    // 待補與地標彈窗
-    document.getElementById('openPendingModalBtn').addEventListener('click', openPendingModal);
-    document.getElementById('closePendingBtn').addEventListener('click', () => document.getElementById('pendingModal').classList.add('hidden'));
-    document.getElementById('pendingBackdrop').addEventListener('click', () => document.getElementById('pendingModal').classList.add('hidden'));
-    document.getElementById('closeLandmarkBtn').addEventListener('click', () => document.getElementById('landmarkModal').classList.add('hidden'));
-    document.getElementById('landmarkBackdrop').addEventListener('click', () => document.getElementById('landmarkModal').classList.add('hidden'));
-
-    // 結算通關
-    function triggerSettleDialog() {
-      const bal = computeBalance();
-      if (bal.count === 0) {
-        showToast('目前沒有待結算的紀錄喔！');
+    // =========================================================================
+    // 3. Firebase Realtime Listeners (Read-Only Sync, Zero Overwrite)
+    // =========================================================================
+    function initFirebaseSync() {
+      if (!txRef) {
+        updateSyncBadge('offline', '離線模式');
         return;
       }
-      const stageNo = state.settlements.length + 1;
-      state.pendingConfirmAction = async () => {
-        const settleId = `settle_${Date.now()}`;
-        const settledAt = new Date().toLocaleString('zh-TW', { hour12: false });
-        const unsettled = state.expenses.filter((e) => e.status === 'active' && !e.settlementId && (Number(e.amount) || 0) > 0);
-        const record = {
-          id: settleId,
-          stageNo,
-          from: bal.from || '',
-          to: bal.to || '',
-          amount: bal.amount,
-          count: bal.count,
-          settledAt
-        };
 
-        if (state.isSandboxFallback || !db) {
-          unsettled.forEach((e) => { e.settlementId = settleId; });
-          state.settlements.push(record);
-          launchConfetti();
-          renderAll();
-          showToast(`🎉 第 ${stageNo} 關 · 心有靈犀通關成功！（+50 EXP）`);
-          return;
+      db.ref('.info/connected').on('value', (snap) => {
+        if (snap.val() === true) {
+          updateSyncBadge('online', '☁️ 雲端已連線');
+        } else {
+          updateSyncBadge('connecting', '連線同步中…');
         }
+      });
 
-        const updates = {};
-        unsettled.forEach((e) => { updates[`${TX_PATH}/${e.id}/settlementId`] = settleId; });
-        updates[`${SETTLEMENTS_PATH}/${settleId}`] = record;
-        await update(ref(db), updates).catch(() => showToast('結算封存失敗'));
-        writeAuditLog(`完成第 ${stageNo} 關結算通關`);
-        launchConfetti();
-        showToast(`🎉 第 ${stageNo} 關 · 心有靈犀通關成功！（+50 EXP）`);
-      };
+      txRef.on('value', (snapshot) => {
+        const raw = snapshot.val();
+        const list = [];
+        if (raw && typeof raw === 'object') {
+          Object.keys(raw).forEach((key) => {
+            const item = raw[key];
+            if (item && typeof item === 'object') {
+              list.push(normalizeTx(key, item));
+            }
+          });
+        }
+        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        allTransactions = list;
+        renderAll();
+      }, (err) => {
+        console.error('Read transactions error:', err);
+        updateSyncBadge('offline', '讀取異常');
+      });
 
-      document.getElementById('confirmTitle').textContent = `✨ 第 ${stageNo} 關默契結算`;
-      document.getElementById('confirmDesc').textContent =
-        bal.amount > 0
-          ? `${bal.from} 需給 ${bal.to} ${formatMoney(bal.amount)}（共 ${bal.count} 筆），確定封存並開啟第 ${stageNo + 1} 關嗎？`
-          : `目前兩邊完美平衡（共 ${bal.count} 筆），確定封存並開啟第 ${stageNo + 1} 關嗎？`;
-      document.getElementById('confirmModal').classList.remove('hidden');
+      if (logsRef) {
+        logsRef.on('value', (snapshot) => {
+          const raw = snapshot.val();
+          const logs = [];
+          if (raw && typeof raw === 'object') {
+            Object.keys(raw).forEach((key) => {
+              if (raw[key]) logs.push({ id: key, ...raw[key] });
+            });
+          }
+          logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          settlementLogs = logs;
+          renderBaseView();
+          updateRoundLabel();
+        });
+      }
     }
 
-    document.getElementById('settleActionBtn').addEventListener('click', triggerSettleDialog);
-    document.getElementById('quickSettleBtn').addEventListener('click', triggerSettleDialog);
+    function normalizeTx(id, item) {
+      const payerRaw = String(item.payer || item.who || '佩筠');
+      const isBenson = payerRaw.toLowerCase().includes('benson');
+      const payer = isBenson ? 'Benson' : '佩筠';
+      const amount = Number(item.amount ?? item.price ?? 0) || 0;
+      const title = item.title || item.item || item.name || item.note || '未命名小日常';
+      const date = item.date || (item.timestamp ? new Date(item.timestamp).toISOString().slice(0, 10) : getTodayStr());
+      const split = item.split || item.splitType || 'AA';
+      const settled = Boolean(item.settled);
+      const pending = Boolean(item.pending) || amount <= 0;
+      const likes = Number(item.likes || 0);
+      const timestamp = Number(item.timestamp || new Date(date).getTime() || Date.now());
+      return { id, title, amount, payer, date, split, settled, pending, likes, timestamp };
+    }
 
-    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
-      state.pendingConfirmAction = null;
-      document.getElementById('confirmModal').classList.add('hidden');
-    });
-    document.getElementById('confirmBackdrop').addEventListener('click', () => {
-      state.pendingConfirmAction = null;
-      document.getElementById('confirmModal').classList.add('hidden');
-    });
-    document.getElementById('confirmOkBtn').addEventListener('click', async () => {
-      const fn = state.pendingConfirmAction;
-      state.pendingConfirmAction = null;
-      document.getElementById('confirmModal').classList.add('hidden');
-      if (typeof fn === 'function') await fn();
-    });
+    function updateSyncBadge(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      label.textContent = text;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        state === 'online' ? 'bg-emerald-400' :
+        state === 'connecting' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400'
+      );
+    }
 
-    // 同步狀態彈窗
-    document.getElementById('syncStatusBtn').addEventListener('click', () => {
-      updateSyncUI();
-      document.getElementById('syncModal').classList.remove('hidden');
-    });
-    document.getElementById('closeSyncBtn').addEventListener('click', () => document.getElementById('syncModal').classList.add('hidden'));
-    document.getElementById('syncBackdrop').addEventListener('click', () => document.getElementById('syncModal').classList.add('hidden'));
-    document.getElementById('resetSandboxBtn').addEventListener('click', () => {
-      if (!state.isSandboxFallback) return;
-      state.expenses = createSandboxSampleData();
-      state.settlements = [];
-      renderAll();
-      showToast('🥞 已重設預覽示範資料');
-    });
+    // =========================================================================
+    // 4. Balance Scale & RPG Dialogue Engine
+    // =========================================================================
+    function renderBalanceScale() {
+      const activeTxs = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      let peiyunPaid = 0;
+      let bensonPaid = 0;
+      let peiyunCredit = 0; // how much Peiyun paid on behalf of Benson
+      let bensonCredit = 0; // how much Benson paid on behalf of Peiyun
 
-    // 月曆換月
-    document.getElementById('prevMonthBtn').addEventListener('click', () => {
-      state.calMonth -= 1;
-      if (state.calMonth < 0) {
-        state.calMonth = 11;
-        state.calYear -= 1;
+      activeTxs.forEach(t => {
+        const share = t.split === 'FULL' ? t.amount : t.amount / 2;
+        if (t.payer === '佩筠') {
+          peiyunPaid += t.amount;
+          peiyunCredit += share;
+        } else {
+          bensonPaid += t.amount;
+          bensonCredit += share;
+        }
+      });
+
+      const totalPaid = peiyunPaid + bensonPaid;
+      const netDiff = peiyunCredit - bensonCredit; // >0 means Benson owes Peiyun; <0 means Peiyun owes Benson
+      const absDiff = Math.abs(Math.round(netDiff));
+
+      document.getElementById('peiyunPaidTotal').textContent = formatMoney(peiyunPaid);
+      document.getElementById('bensonPaidTotal').textContent = formatMoney(bensonPaid);
+      document.getElementById('roundTotalSpent').textContent = formatMoney(totalPaid);
+
+      // Ratio Bar
+      const leftPct = totalPaid > 0 ? Math.round((peiyunPaid / totalPaid) * 100) : 50;
+      const rightPct = 100 - leftPct;
+      document.getElementById('leftRatioBar').style.width = `${leftPct}%`;
+      document.getElementById('rightRatioBar').style.width = `${rightPct}%`;
+      document.getElementById('leftRatioText').textContent = `佩筠 ${leftPct}%`;
+      document.getElementById('rightRatioText').textContent = `Benson ${rightPct}%`;
+
+      // Scale Tilt Angle (-14deg to +14deg)
+      const maxTilt = 14;
+      const clampRatio = Math.max(-1, Math.min(1, netDiff / 1500));
+      const angle = -(clampRatio * maxTilt); // heavier side goes down
+      document.getElementById('scaleBeamGroup').style.transform = `rotate(${angle}deg)`;
+      document.getElementById('leftPanGroup').style.transform = `rotate(${-angle}deg)`;
+      document.getElementById('rightPanGroup').style.transform = `rotate(${-angle}deg)`;
+
+      // Dynamic RPG Dialogue & Status Badge
+      const badge = document.getElementById('scaleStatusBadge');
+      const dialogue = document.getElementById('rpgDialogueText');
+      const diffCenter = document.getElementById('diffCenterText');
+
+      if (absDiff === 0) {
+        diffCenter.textContent = '完美平衡 $0';
+        badge.textContent = '✨ 50/50 神同步';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-honeySoft text-souffle-cocoa';
+        dialogue.textContent = '⚖️ 完美 50/50 結界啟動！連天秤都在偷偷比讚，默契滿分不加價 ✨';
+      } else if (netDiff > 0) {
+        diffCenter.textContent = `Benson 補佩筠 ${formatMoney(absDiff)}`;
+        badge.textContent = `🎀 佩筠領先 ${formatMoney(absDiff)}`;
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-peachSoft text-souffle-peachDark';
+        if (absDiff <= 250) {
+          dialogue.textContent = `🧋 微微歪了一點點！只是幾杯飲料的輕功，佩筠先墊了 ${formatMoney(absDiff)}，先記在帳本小精靈的口袋裡～`;
+        } else if (absDiff <= 1000) {
+          dialogue.textContent = `🎀 佩筠小勇者開了「先幫你扛一下」護盾！Benson 記得準備好下次的甜點或飲料補給（差額 ${formatMoney(absDiff)}）～`;
+        } else {
+          dialogue.textContent = `🎒 兩邊差額累積到 ${formatMoney(absDiff)} 啦！差不多可以召喚「默契結算」大招，順便約頓好料慶祝通關～`;
+        }
+      } else {
+        diffCenter.textContent = `佩筠補 Benson ${formatMoney(absDiff)}`;
+        badge.textContent = `🛡️ Benson領先 ${formatMoney(absDiff)}`;
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-souffle-seaSoft text-souffle-seaDark';
+        if (absDiff <= 250) {
+          dialogue.textContent = `🍃 天秤輕輕晃了一下（差額 ${formatMoney(absDiff)}），像是風吹過草地那樣可愛，改天順手平回來就好啦！`;
+        } else if (absDiff <= 1000) {
+          dialogue.textContent = `🛡️ Benson 騎士發動「暖心買單」技能！左邊的佩筠可以安心吃好料，差額 ${formatMoney(absDiff)} 慢慢還～`;
+        } else {
+          dialogue.textContent = `🗺️ Benson 暫時領先 ${formatMoney(absDiff)}！距離「本關結算通關」只差最後一步啦，挑個輕鬆時刻一起結算歸零吧 ✨`;
+        }
       }
-      renderCalendar();
-    });
-    document.getElementById('nextMonthBtn').addEventListener('click', () => {
-      state.calMonth += 1;
-      if (state.calMonth > 11) {
-        state.calMonth = 0;
-        state.calYear += 1;
-      }
-      renderCalendar();
-    });
+    }
 
-    window.onload = function () {
-      renderAll();
-      initFirebase();
-    };
+    function updateRoundLabel() {
+      const roundNum = settlementLogs.length + 1;
+      document.getElementById('roundLabel').textContent = `第 ${roundNum} 輪日常`;
+    }
+
+    // =========================================================================
+    // 5. Render Transaction Feed & Pending Banner
+    // =========================================================================
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition'
+          : 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition';
+      });
+      renderTxList();
+    }
+
+    function renderTxList() {
+      const container = document.getElementById('txListContainer');
+      const pendingItems = allTransactions.filter(t => t.pending);
+      const banner = document.getElementById('pendingBanner');
+
+      if (pendingItems.length > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingItems.length} 筆小紙條待補金額`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      let filtered = allTransactions;
+      if (currentFilter === 'pending') filtered = allTransactions.filter(t => t.pending);
+      else if (currentFilter === 'peiyun') filtered = allTransactions.filter(t => t.payer === '佩筠');
+      else if (currentFilter === 'benson') filtered = allTransactions.filter(t => t.payer === 'Benson');
+      else if (currentFilter === 'unsettled') filtered = allTransactions.filter(t => !t.settled);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-souffle-border p-6 text-center">
+            <p class="text-2xl mb-1">🧁</p>
+            <p class="text-xs font-extrabold text-souffle-cocoa">這個分類目前還沒有紀錄喔</p>
+            <p class="text-[11px] text-souffle-cocoaSoft mt-0.5">點擊下方「＋ 記一筆」，一起寫下三餐四季 🌸</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.slice(0, 60).map(tx => {
+        const isPeiyun = tx.payer === '佩筠';
+        const stripeColor = isPeiyun ? 'bg-souffle-peach' : 'bg-souffle-sea';
+        const badgeStyle = isPeiyun
+          ? 'bg-souffle-peachSoft text-souffle-peachDark'
+          : 'bg-souffle-seaSoft text-souffle-seaDark';
+        const splitText = tx.split === 'FULL' ? '幫對方全出' : '一人一半';
+
+        return `
+          <article class="bg-white rounded-2xl border border-souffle-border shadow-pill overflow-hidden flex items-stretch ${tx.settled ? 'opacity-70' : ''}">
+            <div class="w-1.5 ${stripeColor} shrink-0"></div>
+            <div class="flex-1 p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${badgeStyle}">${tx.payer}</span>
+                  <span class="text-[10px] font-bold text-souffle-cocoaSoft">${tx.date} · ${splitText}</span>
+                  ${tx.settled ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-souffle-bg text-souffle-cocoaSoft border border-souffle-border">已通關</span>' : ''}
+                  ${tx.pending ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-souffle-honeySoft text-souffle-cocoa border border-souffle-honey">✉️ 待補</span>' : ''}
+                </div>
+                <h4 class="text-sm font-black text-souffle-cocoa truncate mt-1">${escapeHtml(tx.title)}</h4>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="text-right mr-1">
+                  <p class="text-sm font-black ${tx.pending ? 'text-amber-600' : (isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark')}">
+                    ${tx.pending ? '待補$' : formatMoney(tx.amount)}
+                  </p>
+                </div>
+                <button onclick="cheerTx('${tx.id}', ${tx.likes})" class="px-2 py-1 rounded-full bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-[11px] font-black text-souffle-peachDark active:scale-90 transition" title="給這筆喝采">
+                  ❤️ ${tx.likes > 0 ? tx.likes : ''}
+                </button>
+                <button onclick="openEditModal('${tx.id}')" class="w-7 h-7 rounded-full bg-souffle-bg text-xs text-souffle-cocoaSoft hover:text-souffle-cocoa" title="修改">✏️</button>
+                <button onclick="deleteTx('${tx.id}')" class="w-7 h-7 rounded-full bg-souffle-bg text-xs text-souffle-cocoaSoft hover:text-rose-500" title="刪除">🗑️</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 6. Calendar View (Cute Scrapbook Style)
+    // =========================================================================
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      document.getElementById('calMonthTitle').textContent = `${calYear} 年 ${calMonth + 1} 月`;
+
+      const monthTxs = allTransactions.filter(t => (t.date || '').startsWith(monthStr));
+      const monthTotal = monthTxs.reduce((s, t) => s + (t.pending ? 0 : t.amount), 0);
+      document.getElementById('calMonthSummary').textContent =
+        `本月一起寫下 ${monthTxs.length} 筆幸福足跡 · 總計 ${formatMoney(monthTotal)} ✨`;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+      const grid = document.getElementById('calDaysGrid');
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-14 rounded-2xl bg-souffle-bg/40"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${monthStr}-${String(d).padStart(2, '0')}`;
+        const dayTxs = monthTxs.filter(t => t.date === dateStr);
+        const isSelected = dateStr === selectedDateStr;
+        const isToday = dateStr === todayStr;
+        const hasPending = dayTxs.some(t => t.pending);
+        const daySum = dayTxs.reduce((s, t) => s + (t.pending ? 0 : t.amount), 0);
+
+        let peiyunSum = 0, bensonSum = 0;
+        dayTxs.forEach(t => {
+          if (t.payer === '佩筠') peiyunSum += t.amount;
+          else bensonSum += t.amount;
+        });
+
+        let dotHtml = '';
+        if (dayTxs.length > 0) {
+          if (peiyunSum > bensonSum) dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-peach"></span>`;
+          else if (bensonSum > peiyunSum) dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-sea"></span>`;
+          else dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-souffle-honey"></span>`;
+        }
+
+        html += `
+          <button onclick="selectCalDay('${dateStr}')" class="relative h-14 rounded-2xl p-1 flex flex-col items-center justify-between border transition ${
+            isSelected
+              ? 'bg-souffle-honeySoft border-souffle-honey shadow-pill scale-[1.03]'
+              : dayTxs.length > 0
+                ? 'bg-souffle-bg border-souffle-border'
+                : 'bg-white border-souffle-border/60'
+          }">
+            <div class="w-full flex items-center justify-between px-0.5">
+              <span class="text-[11px] font-black ${isToday ? 'text-souffle-peachDark underline' : 'text-souffle-cocoa'}">${d}</span>
+              ${hasPending ? '<span class="text-[9px]">✉️</span>' : dotHtml}
+            </div>
+            ${dayTxs.length > 0
+              ? `<span class="text-[9px] font-black px-1 rounded bg-white/90 text-souffle-cocoa truncate max-w-full">${daySum > 0 ? '$' + daySum : '待補'}</span>`
+              : `<span class="text-[9px] text-souffle-cocoaSoft/40">·</span>`
+            }
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+      renderSelectedDayList();
+    }
+
+    function selectCalDay(dateStr) {
+      selectedDateStr = dateStr;
+      renderCalendar();
+    }
+
+    function renderSelectedDayList() {
+      const parts = selectedDateStr.split('-');
+      document.getElementById('selectedDayTitle').textContent = `✨ ${Number(parts[1])} 月 ${Number(parts[2])} 日 的兩人小日常`;
+      const dayTxs = allTransactions.filter(t => t.date === selectedDateStr);
+      const listEl = document.getElementById('selectedDayList');
+
+      if (dayTxs.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center">
+            <p class="text-xs font-bold text-souffle-cocoaSoft">今天沒有花錢錢，把時間都留給彼此發呆和抱抱 ☁️</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = dayTxs.map(tx => {
+        const isPeiyun = tx.payer === '佩筠';
+        return `
+          <div class="p-2.5 rounded-2xl bg-souffle-bg border border-souffle-border flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isPeiyun ? 'bg-souffle-peachSoft text-souffle-peachDark' : 'bg-souffle-seaSoft text-souffle-seaDark'}">${tx.payer}</span>
+                <span class="text-xs font-black text-souffle-cocoa truncate">${escapeHtml(tx.title)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-xs font-black text-souffle-cocoa">${tx.pending ? '✉️ 待補' : formatMoney(tx.amount)}</span>
+              <button onclick="openEditModal('${tx.id}')" class="w-6 h-6 rounded-full bg-white text-[11px]">✏️</button>
+              <button onclick="deleteTx('${tx.id}')" class="w-6 h-6 rounded-full bg-white text-[11px]">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. Base Exploration Map View
+    // =========================================================================
+    function renderBaseView() {
+      const validCount = allTransactions.filter(t => !t.pending && t.amount > 0).length;
+      const exp = validCount * 50 + settlementLogs.length * 300;
+      document.getElementById('baseExpText').textContent = `${exp.toLocaleString()} EXP`;
+
+      let levelTitle = 'Lv.1 剛開張的小飯桌';
+      if (exp >= 2500) levelTitle = 'Lv.5 宇宙吃貨心願觀景台';
+      else if (exp >= 1500) levelTitle = 'Lv.4 滿漢全席星光城堡';
+      else if (exp >= 800) levelTitle = 'Lv.3 甜點吃到飽殿堂';
+      else if (exp >= 300) levelTitle = 'Lv.2 幸福雙人早午餐';
+      document.getElementById('baseLevelBadge').textContent = levelTitle;
+
+      selectLandmark(activeLandmarkIdx, false);
+
+      // Render Badges Wall
+      const wall = document.getElementById('badgesWallContainer');
+      document.getElementById('badgeCountText').textContent = `已收集 ${settlementLogs.length} 枚`;
+
+      if (settlementLogs.length === 0) {
+        wall.innerHTML = `
+          <div class="col-span-2 p-4 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center text-xs font-bold text-souffle-cocoaSoft">
+            完成第一次「✨ 默契結算」後，專屬紀念章就會收藏在這裡喔！
+          </div>
+        `;
+      } else {
+        wall.innerHTML = settlementLogs.map((log, idx) => `
+          <div class="p-3 rounded-2xl bg-souffle-honeySoft border border-souffle-honey/70">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-base">🏅</span>
+              <span class="text-[10px] font-black text-souffle-cocoaSoft">#${settlementLogs.length - idx}</span>
+            </div>
+            <p class="text-xs font-black text-souffle-cocoa truncate">${escapeHtml(log.title || '心有靈犀通關章')}</p>
+            <p class="text-[10px] font-bold text-souffle-cocoaSoft mt-0.5">${escapeHtml(log.date || '')}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectLandmark(idx, showFeedback = true) {
+      activeLandmarkIdx = idx;
+      const lm = LANDMARKS[idx];
+      document.getElementById('lmTitle').textContent = lm.title;
+      document.getElementById('lmSubtitle').textContent = lm.subtitle;
+      document.getElementById('lmDesc').textContent = lm.desc;
+
+      document.querySelectorAll('.lm-pill').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark whitespace-nowrap'
+          : 'lm-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-souffle-border text-souffle-cocoaSoft whitespace-nowrap';
+      });
+
+      if (showFeedback) {
+        triggerAvatarQuote('random');
+      }
+    }
+
+    function triggerAvatarQuote(who) {
+      const bubble = document.getElementById('avatarSpeechBubble');
+      const pool = who === 'peiyun'
+        ? AVATAR_QUOTES.peiyun
+        : who === 'benson'
+          ? AVATAR_QUOTES.benson
+          : [...AVATAR_QUOTES.peiyun, ...AVATAR_QUOTES.benson];
+      const msg = pool[Math.floor(Math.random() * pool.length)];
+      bubble.textContent = msg;
+      bubble.classList.remove('hidden');
+      clearTimeout(window._bubbleTimer);
+      window._bubbleTimer = setTimeout(() => bubble.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 8. Navigation & Modals (Add/Edit, Pending, Settle)
+    // =========================================================================
+    function switchTab(tab) {
+      ['home', 'calendar', 'base'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.className = 'nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-peachDark bg-souffle-peachSoft font-black transition';
+        } else {
+          navBtn.className = 'nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition';
+        }
+      });
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'base') renderBaseView();
+    }
+
+    function openEntryModal() {
+      document.getElementById('editTxId').value = '';
+      document.getElementById('entryModalTitle').textContent = '🍰 記下幸福發胖的一筆';
+      document.getElementById('inputItemName').value = '';
+      document.getElementById('inputAmount').value = '';
+      document.getElementById('inputDate').value = getTodayStr();
+      document.getElementById('miniCalcPad').classList.add('hidden');
+      selectPayer('佩筠');
+      selectSplit('AA');
+      updateAmountPreview();
+      document.getElementById('entryModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputItemName').focus(), 120);
+    }
+
+    function openAddModalForSelectedDate() {
+      openEntryModal();
+      document.getElementById('inputDate').value = selectedDateStr;
+    }
+
+    function openEditModal(id) {
+      const tx = allTransactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editTxId').value = tx.id;
+      document.getElementById('entryModalTitle').textContent = '✏️ 修改這筆小日常';
+      document.getElementById('inputItemName').value = tx.title;
+      document.getElementById('inputAmount').value = tx.pending ? '' : String(tx.amount);
+      document.getElementById('inputDate').value = tx.date || getTodayStr();
+      document.getElementById('miniCalcPad').classList.add('hidden');
+      selectPayer(tx.payer);
+      selectSplit(tx.split || 'AA');
+      updateAmountPreview();
+      document.getElementById('entryModal').classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entryModal').classList.add('hidden');
+    }
+
+    function pickFoodCapsule(label) {
+      document.getElementById('inputItemName').value = label;
+      document.getElementById('inputAmount').focus();
+    }
+
+    function selectPayer(payer) {
+      selectedPayer = payer;
+      const pBtn = document.getElementById('payerBtnPeiyun');
+      const bBtn = document.getElementById('payerBtnBenson');
+      if (payer === '佩筠') {
+        pBtn.className = 'py-2.5 px-3 rounded-2xl border-2 border-souffle-peach bg-souffle-peachSoft text-souffle-peachDark font-black text-xs flex items-center justify-center gap-1.5 transition';
+        bBtn.className = 'py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition';
+      } else {
+        bBtn.className = 'py-2.5 px-3 rounded-2xl border-2 border-souffle-sea bg-souffle-seaSoft text-souffle-seaDark font-black text-xs flex items-center justify-center gap-1.5 transition';
+        pBtn.className = 'py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition';
+      }
+    }
+
+    function selectSplit(mode) {
+      selectedSplit = mode;
+      const hBtn = document.getElementById('splitBtnHalf');
+      const fBtn = document.getElementById('splitBtnFull');
+      if (mode === 'AA') {
+        hBtn.className = 'py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition';
+        fBtn.className = 'py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition';
+      } else {
+        fBtn.className = 'py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition';
+        hBtn.className = 'py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition';
+      }
+    }
+
+    // Mini Calculator Logic
+    function toggleCalcPad() {
+      document.getElementById('miniCalcPad').classList.toggle('hidden');
+    }
+
+    function calcAppend(ch) {
+      const inp = document.getElementById('inputAmount');
+      inp.value += ch;
+      updateAmountPreview();
+    }
+
+    function calcClear() {
+      document.getElementById('inputAmount').value = '';
+      updateAmountPreview();
+    }
+
+    function calcBackspace() {
+      const inp = document.getElementById('inputAmount');
+      inp.value = inp.value.slice(0, -1);
+      updateAmountPreview();
+    }
+
+    function safeEvalMath(expr) {
+      const clean = String(expr || '').replace(/[^0-9+\-*/.()]/g, '');
+      if (!clean) return 0;
+      try {
+        const val = Function('"use strict";return (' + clean + ')')();
+        return Number.isFinite(val) ? Math.max(0, Math.round(val)) : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function calcEvaluate() {
+      const inp = document.getElementById('inputAmount');
+      const res = safeEvalMath(inp.value);
+      inp.value = res > 0 ? String(res) : '';
+      updateAmountPreview();
+    }
+
+    function updateAmountPreview() {
+      const val = safeEvalMath(document.getElementById('inputAmount').value);
+      document.getElementById('amountPreview').textContent = val > 0 ? `= ${formatMoney(val)}` : '✉️ 待補金額';
+    }
+
+    // =========================================================================
+    // 9. Fine-Grained Single-Record Firebase Mutations
+    // =========================================================================
+    function saveTransaction() {
+      const title = document.getElementById('inputItemName').value.trim() || '美味小點心';
+      const amount = safeEvalMath(document.getElementById('inputAmount').value);
+      const date = document.getElementById('inputDate').value || getTodayStr();
+      const editId = document.getElementById('editTxId').value;
+      const isPending = amount <= 0;
+
+      const payload = {
+        title,
+        item: title,
+        amount,
+        payer: selectedPayer,
+        split: selectedSplit,
+        date,
+        pending: isPending,
+        settled: false,
+        timestamp: Date.now()
+      };
+
+      if (!txRef) {
+        showToast('目前為離線狀態，無法寫入雲端');
+        return;
+      }
+
+      if (editId) {
+        txRef.child(editId).update({
+          title: payload.title,
+          item: payload.item,
+          amount: payload.amount,
+          payer: payload.payer,
+          split: payload.split,
+          date: payload.date,
+          pending: payload.pending
+        }).then(() => {
+          closeEntryModal();
+          showToast('✨ 已更新這筆小日常！');
+        });
+      } else {
+        payload.likes = 0;
+        txRef.push(payload).then(() => {
+          closeEntryModal();
+          showToast(isPending ? '✉️ 已存入待補小紙條！' : '🍰 幸福發胖紀錄 +1！');
+        });
+      }
+    }
+
+    function cheerTx(id, currentLikes) {
+      if (!txRef) return;
+      txRef.child(id).update({ likes: (Number(currentLikes) || 0) + 1 });
+      showToast('💖 收到你的愛心攻擊！');
+    }
+
+    function deleteTx(id) {
+      if (!txRef) return;
+      if (!confirm('確定要刪除這筆紀錄嗎？')) return;
+      txRef.child(id).remove().then(() => {
+        showToast('🗑️ 已刪除該筆紀錄');
+      });
+    }
+
+    // Pending Drafts Modal
+    function openPendingModal() {
+      const container = document.getElementById('pendingListContainer');
+      const pendings = allTransactions.filter(t => t.pending);
+      if (pendings.length === 0) {
+        container.innerHTML = `<p class="text-xs font-bold text-center text-souffle-cocoaSoft py-4">太棒了！所有待補小紙條都清空囉 ✨</p>`;
+      } else {
+        container.innerHTML = pendings.map(tx => `
+          <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-black text-souffle-cocoa">${escapeHtml(tx.title)}</span>
+              <span class="text-[10px] font-bold text-souffle-cocoaSoft">${tx.payer} · ${tx.date}</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="quickPendingInput_${tx.id}" type="number" inputmode="numeric" placeholder="輸入金額" class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-souffle-border text-xs font-black text-souffle-cocoa" />
+              <button onclick="quickFillPending('${tx.id}')" class="px-3 py-1.5 rounded-xl bg-souffle-peach text-white text-xs font-black">補上</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('pendingModal').classList.remove('hidden');
+    }
+
+    function closePendingModal() {
+      document.getElementById('pendingModal').classList.add('hidden');
+    }
+
+    function quickFillPending(id) {
+      const inp = document.getElementById(`quickPendingInput_${id}`);
+      const val = Math.round(Number(inp?.value || 0));
+      if (val <= 0) {
+        showToast('請輸入大於 0 的金額喔');
+        return;
+      }
+      if (!txRef) return;
+      txRef.child(id).update({ amount: val, pending: false }).then(() => {
+        showToast('✨ 補帳成功！天秤已重新平衡');
+        setTimeout(() => {
+          if (allTransactions.filter(t => t.pending).length === 0) closePendingModal();
+          else openPendingModal();
+        }, 250);
+      });
+    }
+
+    // Settlement Flow
+    function openSettleModal() {
+      const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      if (unsettled.length === 0) {
+        showToast('目前沒有待結算的帳目喔 🌸');
+        return;
+      }
+      const diffText = document.getElementById('diffCenterText').textContent;
+      document.getElementById('settleSummaryText').textContent =
+        `本輪共有 ${unsettled.length} 筆消費（${diffText}）。確認結算封存為第 ${settlementLogs.length + 1} 枚通關紀念章嗎？`;
+      document.getElementById('settleModal').classList.remove('hidden');
+    }
+
+    function closeSettleModal() {
+      document.getElementById('settleModal').classList.add('hidden');
+    }
+
+    function confirmSettlement() {
+      if (!txRef) return;
+      const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      const updates = {};
+      unsettled.forEach(t => {
+        updates[`${t.id}/settled`] = true;
+      });
+
+      const roundNo = settlementLogs.length + 1;
+      const diffText = document.getElementById('diffCenterText').textContent;
+
+      txRef.update(updates).then(() => {
+        if (logsRef) {
+          logsRef.push({
+            title: `第 ${roundNo} 關 · 心有靈犀通關`,
+            summary: diffText,
+            count: unsettled.length,
+            date: getTodayStr(),
+            timestamp: Date.now()
+          });
+        }
+        closeSettleModal();
+        showToast(`🎉 第 ${roundNo} 關通關成功！紀念章已收入基地`);
+      });
+    }
+
+    // =========================================================================
+    // 10. Master Render & Boot
+    // =========================================================================
+    function renderAll() {
+      renderBalanceScale();
+      renderTxList();
+      if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+        renderCalendar();
+      }
+      if (!document.getElementById('view-base').classList.contains('hidden')) {
+        renderBaseView();
+      }
+    }
+
+    initFirebaseSync();
+    renderAll();
   </script>
 </body>
 </html>
