@@ -56,16 +56,21 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
     @keyframes popIn {
       0% { transform: scale(0.92); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0px); }
+      50% { transform: scaleY(1.018) translateY(-1.5px); }
+    }
     .animate-pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .cat-tail-wag { transform-origin: 24px 158px; animation: tailWag 2.8s ease-in-out infinite; }
+    .cat-breathe { transform-origin: 0px 178px; animation: catBreathe 3.4s ease-in-out infinite; }
     .scale-beam { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 50%; }
     .scale-pan { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 12%; }
     .washi-tape {
@@ -100,7 +105,7 @@
       </div>
     </header>
 
-    <!-- Pending Draft Banner (Eye-catching reminder when pending items exist) -->
+    <!-- Pending Draft Banner -->
     <button id="pendingBanner" onclick="openPendingModal()" class="hidden w-full mb-3.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#FFF3D1] via-[#FFE7A3] to-[#FFD97D] border-2 border-[#E69D24] shadow-cozy flex items-center justify-between text-left active:scale-[0.98] transition relative overflow-hidden">
       <div class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-2xl bg-white border border-[#E69D24]/60 flex items-center justify-center text-lg shadow-xs animate-bounce">✉️</span>
@@ -160,23 +165,19 @@
 
           <!-- SVG Scale -->
           <svg viewBox="0 0 320 112" class="w-full h-28 overflow-visible select-none">
-            <!-- Base & Pillar -->
             <ellipse cx="160" cy="104" rx="44" ry="6" fill="#EFE4D6" />
             <path d="M138 103 L148 92 L172 92 L182 103 Z" fill="#F6C86E" stroke="#5C4938" stroke-width="2" stroke-linejoin="round" />
             <rect x="156" y="28" width="8" height="65" rx="4" fill="#F6C86E" stroke="#5C4938" stroke-width="2" />
-            <!-- Rotating Beam -->
             <g id="scaleBeamGroup" class="scale-beam">
               <line x1="64" y1="34" x2="256" y2="34" stroke="#5C4938" stroke-width="4" stroke-linecap="round" />
               <circle cx="64" cy="34" r="5" fill="#F497A9" stroke="#5C4938" stroke-width="2" />
               <circle cx="256" cy="34" r="5" fill="#7EB6D9" stroke="#5C4938" stroke-width="2" />
-              <!-- Left Pan (Peiyun) -->
               <g id="leftPanGroup" class="scale-pan">
                 <line x1="64" y1="34" x2="42" y2="68" stroke="#8C7561" stroke-width="1.8" />
                 <line x1="64" y1="34" x2="86" y2="68" stroke="#8C7561" stroke-width="1.8" />
                 <path d="M34 68 Q64 84 94 68 Z" fill="#FFF2F5" stroke="#F497A9" stroke-width="2.5" stroke-linejoin="round" />
                 <text x="64" y="64" text-anchor="middle" font-size="14">🧁</text>
               </g>
-              <!-- Right Pan (Benson) -->
               <g id="rightPanGroup" class="scale-pan">
                 <line x1="256" y1="34" x2="234" y2="68" stroke="#8C7561" stroke-width="1.8" />
                 <line x1="256" y1="34" x2="278" y2="68" stroke="#8C7561" stroke-width="1.8" />
@@ -184,7 +185,6 @@
                 <text x="256" y="64" text-anchor="middle" font-size="14">🧋</text>
               </g>
             </g>
-            <!-- Center Heart Pivot -->
             <circle cx="160" cy="34" r="11" fill="#FFF9EB" stroke="#5C4938" stroke-width="2.2" />
             <text x="160" y="38" text-anchor="middle" font-size="11">💛</text>
           </svg>
@@ -254,7 +254,6 @@
     <main id="view-calendar" class="hidden space-y-3.5">
       <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
         <div class="washi-tape h-3 w-24 mx-auto -mt-4 mb-2 rounded-b-lg opacity-80"></div>
-        <!-- Month Switcher -->
         <div class="flex items-center justify-between mb-2">
           <button onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">‹</button>
           <div class="text-center">
@@ -264,7 +263,6 @@
           <button onclick="changeCalMonth(1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">›</button>
         </div>
 
-        <!-- Legend -->
         <div class="flex items-center justify-center gap-3 text-[10px] font-bold text-souffle-cocoaSoft mb-2.5">
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-peach"></span>佩筠主付</span>
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-sea"></span>Benson主付</span>
@@ -272,7 +270,6 @@
           <span class="inline-flex items-center gap-1">✉️ 待補小紙條</span>
         </div>
 
-        <!-- Weekday Headers -->
         <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-black mb-1.5">
           <div class="text-souffle-peachDark">日</div>
           <div class="text-souffle-cocoaSoft">一</div>
@@ -283,11 +280,9 @@
           <div class="text-souffle-peachDark">六</div>
         </div>
 
-        <!-- Calendar Days Grid -->
         <div id="calDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
       </section>
 
-      <!-- Selected Day Story Card -->
       <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -302,16 +297,16 @@
       </section>
     </main>
 
-    <!-- VIEW 3: CHUBBY CAT & COZY DESSERT HOUSE -->
+    <!-- VIEW 3: REALISTIC RED-WHITE MUNCHKIN CAT & DESSERT HOUSE -->
     <main id="view-base" class="hidden space-y-3.5">
       <section class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
         <!-- Header & Level Badge -->
-        <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center justify-between mb-2">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach/60 text-souffle-peachDark">
-              🐾 甜點小屋 · 胖胖貓養成
+              🐾 甜點小屋 · 赤曼肯養成
             </span>
-            <h2 id="catStageTitle" class="text-base font-black text-souffle-cocoa mt-1">Lv.1 奶油小奶貓</h2>
+            <h2 id="catStageTitle" class="text-base font-black text-souffle-cocoa mt-1">Lv.1 好奇探頭赤曼肯奶貓</h2>
           </div>
           <div class="text-right">
             <span id="catLevelBadge" class="inline-block px-2.5 py-1 rounded-full text-xs font-black bg-souffle-honeySoft text-souffle-cocoa border border-souffle-honey/60">
@@ -321,9 +316,9 @@
         </div>
 
         <!-- Experience Progress Bar -->
-        <div class="mb-3">
+        <div class="mb-2.5">
           <div class="flex justify-between text-[11px] font-extrabold text-souffle-cocoaSoft mb-1">
-            <span id="catNextHint">再累積 100 kcal 就會進化成「🍮 焦糖布丁圓臉貓」</span>
+            <span id="catNextHint">再累積 100 kcal 就會進化成「🥫 討吃吃小跟班曼赤肯」</span>
             <span id="catExpRatio">0 / 100</span>
           </div>
           <div class="w-full h-3 rounded-full bg-souffle-bg border border-souffle-border overflow-hidden p-0.5">
@@ -331,7 +326,20 @@
           </div>
         </div>
 
-        <!-- Cozy Dessert House SVG Canvas with Chubby Cat -->
+        <!-- Instant Stage Preview Switcher Pills -->
+        <div class="flex items-center justify-between gap-1 mb-2.5 bg-souffle-bg/90 p-1 rounded-2xl border border-souffle-border">
+          <span class="text-[10px] font-black text-souffle-cocoaSoft pl-2 shrink-0">👀 預覽體態：</span>
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="setPreviewStage(null)" id="prevStageAuto" class="px-2 py-0.5 rounded-xl text-[10px] font-black bg-souffle-cocoa text-white transition shrink-0">實際等級</button>
+            <button type="button" onclick="setPreviewStage(1)" id="prevStage1" class="px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0">Lv.1 奶貓</button>
+            <button type="button" onclick="setPreviewStage(2)" id="prevStage2" class="px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0">Lv.2 討吃</button>
+            <button type="button" onclick="setPreviewStage(3)" id="prevStage3" class="px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0">Lv.3 雙下巴</button>
+            <button type="button" onclick="setPreviewStage(4)" id="prevStage4" class="px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0">Lv.4 大吐司</button>
+            <button type="button" onclick="setPreviewStage(5)" id="prevStage5" class="px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0">Lv.5 胖貓王</button>
+          </div>
+        </div>
+
+        <!-- Cozy Dessert House SVG Canvas with Realistic Red-White Munchkin -->
         <div class="relative rounded-3xl border-2 border-souffle-border bg-gradient-to-b from-[#FFF9F2] to-[#FCF3E6] overflow-hidden p-2 mb-3">
           <!-- Speech Bubble -->
           <div id="catSpeechBubble" class="mx-auto mb-1 w-fit max-w-[92%] px-3.5 py-1.5 rounded-2xl bg-white/95 border border-souffle-peach/70 shadow-pill text-center text-xs font-black text-souffle-cocoa animate-pop">
@@ -340,27 +348,43 @@
 
           <!-- Interactive Cat Stage -->
           <div onclick="petChubbyCat()" class="cursor-pointer active:scale-[0.98] transition select-none">
-            <svg id="catRoomSvg" viewBox="0 0 320 205" class="w-full h-52 overflow-visible">
+            <svg id="catRoomSvg" viewBox="0 0 320 212" class="w-full h-56 overflow-visible">
               <defs>
-                <!-- Soft Realistic Red-Ginger Munchkin Fur Gradients -->
-                <radialGradient id="redFurGrad" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#F6A25E" />
-                  <stop offset="65%" stop-color="#E27D38" />
-                  <stop offset="100%" stop-color="#C86222" />
+                <!-- Soft Painterly Red-Ginger Munchkin Fur Gradients -->
+                <radialGradient id="redFurGrad" cx="38%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#F9B472" />
+                  <stop offset="48%" stop-color="#E7863F" />
+                  <stop offset="85%" stop-color="#CF6A26" />
+                  <stop offset="100%" stop-color="#B85619" />
                 </radialGradient>
-                <radialGradient id="creamWhiteGrad" cx="45%" cy="35%" r="65%">
+                <linearGradient id="redBackShade" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F6A662" />
+                  <stop offset="65%" stop-color="#DF7B34" />
+                  <stop offset="100%" stop-color="#BF5B1C" />
+                </linearGradient>
+                <radialGradient id="creamWhiteGrad" cx="45%" cy="32%" r="68%">
                   <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="75%" stop-color="#FDF6EC" />
-                  <stop offset="100%" stop-color="#F2E4D2" />
+                  <stop offset="68%" stop-color="#FFF9F0" />
+                  <stop offset="100%" stop-color="#EFE0CC" />
                 </radialGradient>
-                <radialGradient id="pinkBeanGrad" cx="40%" cy="40%" r="60%">
-                  <stop offset="0%" stop-color="#FFB8C6" />
-                  <stop offset="100%" stop-color="#E87D93" />
+                <radialGradient id="amberEyeGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#F7C55F" />
+                  <stop offset="45%" stop-color="#C97A24" />
+                  <stop offset="85%" stop-color="#6E3B14" />
+                  <stop offset="100%" stop-color="#3E1E08" />
                 </radialGradient>
+                <radialGradient id="pinkBeanGrad" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFC7D2" />
+                  <stop offset="65%" stop-color="#F28FA4" />
+                  <stop offset="100%" stop-color="#D66980" />
+                </radialGradient>
+                <filter id="softFurShadow" x="-12%" y="-12%" width="124%" height="124%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#7A5638" flood-opacity="0.16" />
+                </filter>
               </defs>
 
               <!-- Room Back Wall & Window -->
-              <rect x="12" y="8" width="296" height="126" rx="18" fill="#FFFDF9" stroke="#EFE4D6" stroke-width="2" />
+              <rect x="12" y="8" width="296" height="128" rx="18" fill="#FFFDF9" stroke="#EFE4D6" stroke-width="2" />
               <!-- Cute Window -->
               <rect x="124" y="20" width="72" height="54" rx="12" fill="#F0F7FC" stroke="#EFE4D6" stroke-width="2.5" />
               <line x1="160" y1="20" x2="160" y2="74" stroke="#EFE4D6" stroke-width="2" />
@@ -375,38 +399,38 @@
               </g>
 
               <!-- Warm Wooden Floor & Soft Rug -->
-              <path d="M12 130 Q160 124 308 130 L308 186 Q308 198 294 198 L26 198 Q12 198 12 186 Z" fill="#F5E6D3" stroke="#EFE4D6" stroke-width="2" />
-              <ellipse cx="160" cy="168" rx="96" ry="24" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" stroke-dasharray="5 4" />
+              <path d="M12 132 Q160 126 308 132 L308 192 Q308 204 294 204 L26 204 Q12 204 12 192 Z" fill="#F5E6D3" stroke="#EFE4D6" stroke-width="2" />
+              <ellipse cx="160" cy="174" rx="102" ry="25" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" stroke-dasharray="5 4" />
 
               <!-- Lv.2 Unlock: Bubble Tea Bar (Left) -->
               <g id="decoLv2" opacity="0.22">
-                <rect x="20" y="96" width="50" height="42" rx="8" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2" />
-                <rect x="16" y="92" width="58" height="8" rx="4" fill="#7EB6D9" />
-                <text x="45" y="87" text-anchor="middle" font-size="15">🧋</text>
-                <text x="45" y="121" text-anchor="middle" font-size="8" font-weight="800" fill="#4E8CB5">手搖吧台</text>
+                <rect x="18" y="98" width="50" height="42" rx="8" fill="#F0F7FC" stroke="#7EB6D9" stroke-width="2" />
+                <rect x="14" y="94" width="58" height="8" rx="4" fill="#7EB6D9" />
+                <text x="43" y="89" text-anchor="middle" font-size="15">🧋</text>
+                <text x="43" y="123" text-anchor="middle" font-size="8" font-weight="800" fill="#4E8CB5">手搖吧台</text>
               </g>
 
               <!-- Lv.3 Unlock: Peach Cloud Sofa (Right) -->
               <g id="decoLv3" opacity="0.22">
-                <rect x="238" y="100" width="60" height="36" rx="14" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" />
-                <rect x="234" y="116" width="11" height="22" rx="5.5" fill="#F497A9" />
-                <rect x="291" y="116" width="11" height="22" rx="5.5" fill="#F497A9" />
-                <text x="268" y="122" text-anchor="middle" font-size="13">☁️</text>
+                <rect x="240" y="102" width="60" height="36" rx="14" fill="#FFF2F5" stroke="#F497A9" stroke-width="2" />
+                <rect x="236" y="118" width="11" height="22" rx="5.5" fill="#F497A9" />
+                <rect x="293" y="118" width="11" height="22" rx="5.5" fill="#F497A9" />
+                <text x="270" y="124" text-anchor="middle" font-size="13">☁️</text>
               </g>
 
               <!-- Lv.4 Unlock: Dessert Display Stand (Back Left-Center) -->
               <g id="decoLv4" opacity="0.22">
-                <rect x="80" y="88" width="34" height="42" rx="8" fill="#FFF9EB" stroke="#F6C86E" stroke-width="2" />
-                <text x="97" y="105" text-anchor="middle" font-size="13">🍰</text>
-                <text x="97" y="123" text-anchor="middle" font-size="13">🍮</text>
+                <rect x="78" y="90" width="34" height="42" rx="8" fill="#FFF9EB" stroke="#F6C86E" stroke-width="2" />
+                <text x="95" y="107" text-anchor="middle" font-size="13">🍰</text>
+                <text x="95" y="125" text-anchor="middle" font-size="13">🍮</text>
               </g>
 
               <!-- Realistic Red & White Munchkin Cat Container -->
-              <g id="munchkinCatSprite"></g>
+              <g id="munchkinCatSprite" filter="url(#softFurShadow)"></g>
             </svg>
           </div>
 
-          <!-- Interactive Action Buttons (Feed Churu / Teaser Wand / Pet) -->
+          <!-- Interactive Action Buttons (Feed Churu / Teaser Wand) -->
           <div class="grid grid-cols-3 gap-1.5 mt-1">
             <button type="button" onclick="feedChuru('佩筠')" id="btnFeedPeiyun" class="py-2 px-2 rounded-2xl bg-souffle-peachSoft hover:bg-souffle-peach/25 border border-souffle-peach/70 text-[11px] font-black text-souffle-peachDark flex items-center justify-center gap-1 active:scale-95 transition">
               <span>🥫</span><span>佩筠餵肉泥</span>
@@ -421,7 +445,7 @@
           <p class="text-center text-[10px] font-bold text-souffle-cocoaSoft mt-1.5">👆 直接點貓咪摸頭或按肉泥/逗貓棒，赤曼肯會變換表情動作喔！</p>
         </div>
 
-        <!-- Dual Contribution Bar (Peiyun & Benson feeding stats) -->
+        <!-- Dual Contribution Bar -->
         <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border mb-3">
           <div class="flex items-center justify-between text-xs font-black text-souffle-cocoa mb-1.5">
             <span>🍖 雙人餵食貢獻度</span>
@@ -453,10 +477,7 @@
           <div id="furnitureGrid" class="grid grid-cols-4 gap-1.5"></div>
         </div>
       </section>
-
-
     </main>
-
   </div>
 
   <!-- Bottom Navigation Bar -->
@@ -523,8 +544,6 @@
           <input id="inputAmount" type="text" inputmode="decimal" oninput="updateAmountPreview()" placeholder="輸入數字或算式，如 120+85" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-base font-black text-souffle-cocoa focus:outline-none focus:border-souffle-peach" />
           <button type="button" onclick="toggleCalcPad()" class="px-3 rounded-2xl bg-souffle-honeySoft border border-souffle-honey text-xs font-black text-souffle-cocoa">🧮 計算機</button>
         </div>
-
-
       </div>
 
       <!-- Payer Selection -->
@@ -571,7 +590,7 @@
       <div class="flex items-center justify-between mb-2">
         <div>
           <h3 class="text-base font-black text-souffle-cocoa">✉️ 小精靈的待補小紙條</h3>
-          <p class="text-[11px] font-bold text-souffle-cocoaSoft">順手補上數字，幫我們的基地加滿暖心能量 ✨</p>
+          <p class="text-[11px] font-bold text-souffle-cocoaSoft">順手補上數字，幫我們的赤曼肯加滿暖心能量 ✨</p>
         </div>
         <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
       </div>
@@ -585,7 +604,7 @@
       <div class="text-3xl mb-2">🎉</div>
       <h3 class="text-base font-black text-souffle-cocoa mb-1">默契結算 · 幸福通關！</h3>
       <p id="settleSummaryText" class="text-xs font-bold text-souffle-cocoaSoft leading-relaxed mb-4">
-        確認將目前未結算的帳目封存為通關紀念章，並開啟新一輪記帳天秤嗎？
+        確認將目前未結算的帳目歸檔，並開啟新一輪記帳天秤嗎？
       </p>
       <div class="flex gap-2">
         <button onclick="closeSettleModal()" class="flex-1 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-black text-souffle-cocoaSoft">先等等</button>
@@ -601,12 +620,10 @@
         <span class="text-xs font-black text-souffle-cocoa flex items-center gap-1">🧮 吃貨小計算機</span>
         <button type="button" onclick="closeCalcModal()" class="w-7 h-7 rounded-full bg-souffle-bg text-xs font-black text-souffle-cocoa">✕</button>
       </div>
-      <!-- Calculator Screen -->
       <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border text-right mb-3">
         <p id="calcExprDisplay" class="text-xs font-bold text-souffle-cocoaSoft min-h-[16px] break-all">0</p>
         <p id="calcResultDisplay" class="text-xl font-black text-souffle-peachDark mt-0.5">$0</p>
       </div>
-      <!-- Keypad -->
       <div class="grid grid-cols-4 gap-2">
         <button type="button" onclick="calcClear()" class="py-2.5 rounded-2xl bg-rose-50 font-black text-xs text-rose-600 border border-rose-200 active:scale-95">AC</button>
         <button type="button" onclick="calcBackspace()" class="py-2.5 rounded-2xl bg-souffle-bg font-black text-xs text-souffle-cocoa border border-souffle-border active:scale-95">⌫</button>
@@ -637,7 +654,7 @@
   <!-- Toast Notification -->
   <div id="toastBox" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-souffle-cocoa text-white text-xs font-extrabold shadow-lg animate-pop"></div>
 
-  <!-- Firebase SDK (Compat for direct GitHub Pages usage without bundler) -->
+  <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -654,28 +671,20 @@
     let logsRef = null;
 
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
+      if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.database();
+        txRef = db.ref('transactions');
+        logsRef = db.ref('logs');
       }
-      db = firebase.database();
-      txRef = db.ref('transactions');
-      logsRef = db.ref('logs');
     } catch (err) {
       console.warn('Firebase init fallback:', err);
     }
 
     // =========================================================================
-    // 2. App State
-    // =========================================================================
-    let allTransactions = [];
-    let settlementLogs = [];
-    let currentFilter = 'all';
-    let selectedPayer = '佩筠';
-    let selectedSplit = 'AA';
-    let calYear = new Date().getFullYear();
-    let calMonth = new Date().getMonth(); // 0-11
-    // =========================================================================
-    // 2.5 Utility Helpers
+    // 2. Utility Helpers
     // =========================================================================
     function getTodayStr() {
       const d = new Date();
@@ -710,7 +719,30 @@
     }
 
     // =========================================================================
-    // 3. Firebase Sync & Demo Fallback
+    // 3. App State & Preview Sample Fallback
+    // =========================================================================
+    let allTransactions = [];
+    let settlementLogs = [];
+    let catFeedLogs = [];
+    let currentFilter = 'all';
+    let selectedPayer = '佩筠';
+    let selectedSplit = 'AA';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedDateStr = getTodayStr();
+    let pendingDeleteId = null;
+
+    function loadPreviewSampleData() {
+      const today = getTodayStr();
+      allTransactions = [
+        { id: 'demo_1', title: '🧋 五十嵐波霸紅茶拿鐵', amount: 120, payer: '佩筠', split: 'AA', date: today, pending: false, settled: false, likes: 3, timestamp: Date.now() - 3600000 },
+        { id: 'demo_2', title: '🍜 巷口拉麵＋唐揚炸雞', amount: 460, payer: 'Benson', split: 'AA', date: today, pending: false, settled: false, likes: 5, timestamp: Date.now() - 7200000 },
+        { id: 'demo_3', title: '🍰 草莓舒芙蕾鬆餅', amount: 0, payer: '佩筠', split: 'AA', date: today, pending: true, settled: false, likes: 2, timestamp: Date.now() - 10800000 }
+      ];
+    }
+
+    // =========================================================================
+    // 4. Firebase Sync
     // =========================================================================
     function setSyncStatus(state, label) {
       const dot = document.getElementById('syncDot');
@@ -728,7 +760,8 @@
 
     function initFirebaseSync() {
       if (!db || !txRef) {
-        setSyncStatus('offline', '離線模式');
+        setSyncStatus('offline', '離線預覽');
+        loadPreviewSampleData();
         renderAll();
         return;
       }
@@ -763,7 +796,9 @@
         renderAll();
       }, err => {
         console.warn('txRef read error:', err);
-        setSyncStatus('offline', '讀取受限');
+        setSyncStatus('offline', '預覽模式');
+        if (allTransactions.length === 0) loadPreviewSampleData();
+        renderAll();
       });
 
       if (logsRef) {
@@ -780,10 +815,22 @@
           renderAll();
         });
       }
+
+      db.ref('cat_feeds').on('value', snap => {
+        const val = snap.val();
+        if (val && typeof val === 'object') {
+          catFeedLogs = Object.entries(val).map(([id, item]) => ({ id, ...item }));
+        } else {
+          catFeedLogs = [];
+        }
+        if (!document.getElementById('view-base').classList.contains('hidden')) {
+          renderBaseView();
+        }
+      });
     }
 
     // =========================================================================
-    // 4. Balance Scale & RPG Dialogue Renderer
+    // 5. Balance Scale & RPG Dialogue Renderer
     // =========================================================================
     function renderBalanceScale() {
       const activeTxs = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
@@ -823,7 +870,6 @@
       const badgeEl = document.getElementById('scaleStatusBadge');
       const dialogueEl = document.getElementById('rpgDialogueText');
 
-      // Tilt scale beam (-12deg to +12deg)
       const tiltDeg = totalPaid > 0 ? Math.max(-12, Math.min(12, ((bensonPaid - peiyunPaid) / totalPaid) * 24)) : 0;
       const beam = document.getElementById('scaleBeamGroup');
       const leftPan = document.getElementById('leftPanGroup');
@@ -849,9 +895,7 @@
         dialogueEl.textContent = `🛡️ Benson 守護了大家的胃！目前 Benson 多墊了 ${formatMoney(absDiff)}，換佩筠出手投餵吧 🍰`;
       }
 
-      // Pending banner & counts
-      const pendingList = allTransactions.filter(t => t.pending);
-      const pendingCount = pendingList.length;
+      const pendingCount = allTransactions.filter(t => t.pending).length;
       const banner = document.getElementById('pendingBanner');
       const pillCount = document.getElementById('pendingPillCount');
       if (pillCount) pillCount.textContent = String(pendingCount);
@@ -866,7 +910,7 @@
     }
 
     // =========================================================================
-    // 5. Transaction Feed & Filter Renderer
+    // 6. Transaction Feed & Filter Renderer
     // =========================================================================
     function setFilter(f) {
       currentFilter = f;
@@ -913,6 +957,11 @@
           ? `<button onclick="openPendingModal()" class="px-2.5 py-1 rounded-full bg-souffle-honeySoft border border-souffle-honey text-amber-800 text-xs font-black">✉️ 待補金額</button>`
           : `<span class="text-base font-black ${isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark'}">${formatMoney(tx.amount)}</span>`;
 
+        const delControl = pendingDeleteId === tx.id
+          ? `<button onclick="confirmDeleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-rose-500 text-white text-[11px] font-black">確認刪除</button>
+             <button onclick="cancelDeleteTx()" class="px-2 py-1 rounded-full bg-souffle-bg text-[11px] font-bold text-souffle-cocoaSoft">取消</button>`
+          : `<button onclick="requestDeleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-rose-500">刪除</button>`;
+
         return `
           <article class="bg-white rounded-3xl border border-souffle-border shadow-cozy p-3.5 transition ${tx.settled ? 'opacity-75' : ''}">
             <div class="flex items-start justify-between gap-2">
@@ -935,7 +984,7 @@
               </button>
               <div class="flex items-center gap-1.5">
                 <button onclick="openEditModal('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-souffle-cocoa">編輯</button>
-                <button onclick="deleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-rose-500">刪除</button>
+                ${delControl}
               </div>
             </div>
           </article>
@@ -944,7 +993,7 @@
     }
 
     // =========================================================================
-    // 6. Calendar View Renderer
+    // 7. Calendar View Renderer
     // =========================================================================
     function changeCalMonth(delta) {
       calMonth += delta;
@@ -1015,7 +1064,6 @@
       }
       gridEl.innerHTML = cellsHtml;
 
-      // Render Selected Day List
       const dayItems = allTransactions.filter(t => t.date === selectedDateStr);
       document.getElementById('selectedDayTitle').textContent = `📅 ${selectedDateStr} 的兩人小日常`;
       document.getElementById('selectedDaySub').textContent = dayItems.length > 0 ? `這天共有 ${dayItems.length} 筆美食與生活足跡` : '這天還沒有記帳紀錄，點右邊新增吧 ✨';
@@ -1036,10 +1084,9 @@
       }
     }
 
-
-    let selectedDateStr = getTodayStr();
-    let activeLandmarkIdx = 0;
-
+    // =========================================================================
+    // 8. Realistic Red-White Bicolor Munchkin Cat & Dessert House
+    // =========================================================================
     const CAT_STAGES = [
       {
         level: 1,
@@ -1101,7 +1148,7 @@
         nextName: null,
         pose: 'king',
         quotes: [
-          '👑 皇家赤曼肯胖貓王駕到！緊緊抱住我的黃金鯛魚燒！',
+          '👑 皇家赤曼肯胖貓王駕到！緊緊抱住我的黃金可頌！',
           '謝謝佩筠和 Benson 一路一起記帳，把本喵養得圓滾滾 💛',
           '喵哈哈～有彼此陪伴的三餐四季，吃再多都是零卡路里！'
         ]
@@ -1115,24 +1162,16 @@
       { lv: 5, icon: '👑', label: '黃金紀念牌' }
     ];
 
-    let catFeedLogs = []; // Synced from Firebase 'cat_feeds'
     let catActionOverride = null; // 'churu' | 'stand' | 'purr' | 'airplane' | null
     let catActionTimer = null;
     let petTapCount = 0;
     let catQuoteIdx = 0;
+    let previewStageOverride = null;
 
-    if (db) {
-      db.ref('cat_feeds').on('value', snap => {
-        const val = snap.val();
-        if (val && typeof val === 'object') {
-          catFeedLogs = Object.entries(val).map(([id, item]) => ({ id, ...item }));
-        } else {
-          catFeedLogs = [];
-        }
-        if (!document.getElementById('view-base').classList.contains('hidden')) {
-          renderBaseView();
-        }
-      });
+    function setPreviewStage(lv) {
+      previewStageOverride = lv;
+      catActionOverride = null;
+      renderBaseView();
     }
 
     function triggerCatAction(actionType, durationMs = 3200) {
@@ -1180,7 +1219,10 @@
 
     function petChubbyCat() {
       petTapCount += 1;
-      const { stage } = computeCatStats();
+      const { stage: realStage } = computeCatStats();
+      const stage = previewStageOverride
+        ? (CAT_STAGES.find(s => s.level === previewStageOverride) || realStage)
+        : realStage;
       catQuoteIdx = (catQuoteIdx + 1) % stage.quotes.length;
 
       if (petTapCount % 5 === 0) {
@@ -1241,275 +1283,272 @@
     }
 
     function buildRealisticMunchkinSvg(stage, actionOverride) {
-      // Realistic Red-and-White Bicolor Munchkin Cat (Short legs, organic ear tufts, tabby M forehead, white muzzle/chest/paws, expressive eyes & mouth)
       const mode = actionOverride || stage.pose;
+      const chub = stage.level; // 1..5
 
-      // Body proportions scale organically with chubbiness level
-      const chubFactor = stage.level; // 1..5
-      const bodyW = 32 + chubFactor * 6.5;   // 38.5 -> 64.5
-      const bodyH = 26 + chubFactor * 4.5;   // 30.5 -> 48.5
-      const headRx = 23 + chubFactor * 2.2;  // 25.2 -> 34
-      const headRy = 20 + chubFactor * 2.0;  // 22 -> 30
+      const bodyW = 30 + chub * 6.8;
+      const bodyH = 26 + chub * 4.4;
+      const headRx = 23 + chub * 2.1;
+      const headRy = 20.5 + chub * 1.9;
 
-      // Special Standing Meerkat Pose when playing teaser wand
+      const renderAmberEyes = (cy, spread = 11.5, rx = 5.2, ry = 5.6, pupilRx = 2.5, pupilRy = 3.6) => `
+        <ellipse cx="${-spread}" cy="${cy + 0.5}" rx="${rx + 1.4}" ry="${ry + 1.1}" fill="#B85318" opacity="0.22" />
+        <ellipse cx="${spread}" cy="${cy + 0.5}" rx="${rx + 1.4}" ry="${ry + 1.1}" fill="#B85318" opacity="0.22" />
+        <ellipse cx="${-spread}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#amberEyeGrad)" stroke="#4A2E1B" stroke-width="1.3" />
+        <ellipse cx="${spread}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#amberEyeGrad)" stroke="#4A2E1B" stroke-width="1.3" />
+        <path d="M${-spread - rx * 0.65} ${cy + ry * 0.35} Q${-spread} ${cy + ry * 0.92} ${-spread + rx * 0.65} ${cy + ry * 0.35}" fill="none" stroke="#FFE299" stroke-width="1.3" opacity="0.85" />
+        <path d="M${spread - rx * 0.65} ${cy + ry * 0.35} Q${spread} ${cy + ry * 0.92} ${spread + rx * 0.65} ${cy + ry * 0.35}" fill="none" stroke="#FFE299" stroke-width="1.3" opacity="0.85" />
+        <ellipse cx="${-spread}" cy="${cy}" rx="${pupilRx}" ry="${pupilRy}" fill="#1F1209" />
+        <ellipse cx="${spread}" cy="${cy}" rx="${pupilRx}" ry="${pupilRy}" fill="#1F1209" />
+        <path d="M${-spread - rx - 1.2} ${cy - 0.5} Q${-spread} ${cy - ry - 2.2} ${-spread + rx + 0.8} ${cy - 0.5}" fill="none" stroke="#4A2E1B" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M${spread + rx + 1.2} ${cy - 0.5} Q${spread} ${cy - ry - 2.2} ${spread - rx - 0.8} ${cy - 0.5}" fill="none" stroke="#4A2E1B" stroke-width="1.9" stroke-linecap="round" />
+        <circle cx="${-spread - 1.8}" cy="${cy - 2.1}" r="2.0" fill="#FFFFFF" />
+        <circle cx="${spread - 1.8}" cy="${cy - 2.1}" r="2.0" fill="#FFFFFF" />
+        <circle cx="${-spread + 1.7}" cy="${cy + 1.9}" r="0.95" fill="#FFFFFF" opacity="0.9" />
+        <circle cx="${spread + 1.7}" cy="${cy + 1.9}" r="0.95" fill="#FFFFFF" opacity="0.9" />
+      `;
+
+      const renderVelvetNoseAndMuzzle = (ny, mouthExtra = '') => `
+        <ellipse cx="-4.8" cy="${ny + 5.2}" rx="5.2" ry="3.6" fill="#FFFFFF" opacity="0.9" />
+        <ellipse cx="4.8" cy="${ny + 5.2}" rx="5.2" ry="3.6" fill="#FFFFFF" opacity="0.9" />
+        <ellipse cx="-16.5" cy="${ny + 2.5}" rx="4.6" ry="2.4" fill="#F497A9" opacity="0.52" />
+        <ellipse cx="16.5" cy="${ny + 2.5}" rx="4.6" ry="2.4" fill="#F497A9" opacity="0.52" />
+        <path d="M-3.2 ${ny} Q0 ${ny - 0.8} 3.2 ${ny} Q2.2 ${ny + 3.2} 0 ${ny + 3.6} Q-2.2 ${ny + 3.2} -3.2 ${ny} Z" fill="url(#pinkBeanGrad)" stroke="#9C4A5C" stroke-width="0.9" />
+        <circle cx="-1.1" cy="${ny + 0.8}" r="0.65" fill="#FFE6EC" opacity="0.85" />
+        <line x1="0" y1="${ny + 3.6}" x2="0" y2="${ny + 5.4}" stroke="#6E4E3A" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M-5.5 ${ny + 4.8} Q-2.8 ${ny + 8.4} 0 ${ny + 5.4} Q2.8 ${ny + 8.4} 5.5 ${ny + 4.8}" fill="none" stroke="#6E4E3A" stroke-width="1.7" stroke-linecap="round" />
+        ${mouthExtra}
+      `;
+
+      const renderWhiskers = (wy, spreadX) => `
+        <g opacity="0.72" stroke="#7A624E" stroke-width="1.15" stroke-linecap="round" fill="none">
+          <path d="M-13 ${wy} Q${-spreadX - 4} ${wy - 2.5} ${-spreadX - 11} ${wy - 1}" />
+          <path d="M-14 ${wy + 3} Q${-spreadX - 4} ${wy + 2.5} ${-spreadX - 10} ${wy + 5}" />
+          <path d="M-12 ${wy + 6} Q${-spreadX - 2} ${wy + 7} ${-spreadX - 7} ${wy + 10}" />
+          <path d="M13 ${wy} Q${spreadX + 4} ${wy - 2.5} ${spreadX + 11} ${wy - 1}" />
+          <path d="M14 ${wy + 3} Q${spreadX + 4} ${wy + 2.5} ${spreadX + 10} ${wy + 5}" />
+          <path d="M12 ${wy + 6} Q${spreadX + 2} ${wy + 7} ${spreadX + 7} ${wy + 10}" />
+        </g>
+      `;
+
+      // Standing Meerkat Pose when playing teaser wand
       if (mode === 'stand') {
         return `
-          <g transform="translate(160, 128)">
-            <!-- Fluffy Red Tail curved out for balance -->
-            <path d="M22 36 Q52 24 46 2 Q42 -8 33 0 Q28 14 14 28 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2" stroke-linejoin="round" />
-            <path d="M46 2 Q42 -8 36 -2 Q38 5 44 6 Z" fill="url(#creamWhiteGrad)" />
-
-            <!-- Upright Elongated Munchkin Torso -->
-            <path d="M-24 44 C-28 16 -22 -14 0 -14 C22 -14 28 16 24 44 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.2" />
-            <!-- White Belly & Bib -->
-            <path d="M-15 44 C-17 20 -12 -6 0 -6 C12 -6 17 20 15 44 Z" fill="url(#creamWhiteGrad)" />
-
-            <!-- Stubby Munchkin Hind Legs Standing -->
-            <ellipse cx="-14" cy="46" rx="9" ry="6.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-            <ellipse cx="14" cy="46" rx="9" ry="6.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-
-            <!-- Stubby Munchkin Front Paws Raised High -->
-            <g transform="translate(-22, 6) rotate(-32)">
-              <rect x="-6" y="-12" width="12" height="18" rx="6" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-              <circle cx="0" cy="-7" r="2.8" fill="url(#pinkBeanGrad)" />
-              <circle cx="-3.2" cy="-10" r="1.4" fill="url(#pinkBeanGrad)" />
-              <circle cx="0" cy="-11" r="1.4" fill="url(#pinkBeanGrad)" />
-              <circle cx="3.2" cy="-10" r="1.4" fill="url(#pinkBeanGrad)" />
+          <g transform="translate(160, 132)">
+            <g class="cat-tail-wag">
+              <path d="M18 36 C44 34 58 14 48 -4 C42 -14 29 -8 28 4 C27 15 18 24 10 30 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M48 -4 C42 -14 31 -9 30 1 C35 4 43 3 48 -4 Z" fill="url(#creamWhiteGrad)" />
             </g>
-            <g transform="translate(22, 6) rotate(32)">
-              <rect x="-6" y="-12" width="12" height="18" rx="6" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-              <circle cx="0" cy="-7" r="2.8" fill="url(#pinkBeanGrad)" />
-              <circle cx="-3.2" cy="-10" r="1.4" fill="url(#pinkBeanGrad)" />
-              <circle cx="0" cy="-11" r="1.4" fill="url(#pinkBeanGrad)" />
-              <circle cx="3.2" cy="-10" r="1.4" fill="url(#pinkBeanGrad)" />
+            <path d="M-25 46 C-30 18 -23 -15 0 -15 C23 -15 30 18 25 46 Z" fill="url(#redBackShade)" stroke="#5C4938" stroke-width="1.9" />
+            <path d="M-25 10 Q-18 12 -14 10 M-26 22 Q-18 24 -13 21 M25 10 Q18 12 14 10 M26 22 Q18 24 13 21" stroke="#B85318" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+            <path d="M-16 46 C-19 22 -14 -7 0 -7 C14 -7 19 22 16 46 Z" fill="url(#creamWhiteGrad)" />
+            <path d="M-11 -2 Q-5 3 0 -1 Q5 3 11 -2" fill="none" stroke="#E6D3BC" stroke-width="1.4" stroke-linecap="round" />
+
+            <ellipse cx="-14" cy="48" rx="9.5" ry="6.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+            <ellipse cx="14" cy="48" rx="9.5" ry="6.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+            <path d="M-17 48 L-17 52 M-13 48 L-13 52 M13 48 L13 52 M17 48 L17 52" stroke="#8C7561" stroke-width="1.2" stroke-linecap="round" />
+
+            <g transform="translate(-23, 5) rotate(-34)">
+              <rect x="-6.5" y="-13" width="13" height="19" rx="6.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+              <ellipse cx="0" cy="-7" rx="3.1" ry="2.4" fill="url(#pinkBeanGrad)" />
+              <circle cx="-3.6" cy="-10.2" r="1.45" fill="url(#pinkBeanGrad)" />
+              <circle cx="0" cy="-11.3" r="1.45" fill="url(#pinkBeanGrad)" />
+              <circle cx="3.6" cy="-10.2" r="1.45" fill="url(#pinkBeanGrad)" />
+            </g>
+            <g transform="translate(23, 5) rotate(34)">
+              <rect x="-6.5" y="-13" width="13" height="19" rx="6.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+              <ellipse cx="0" cy="-7" rx="3.1" ry="2.4" fill="url(#pinkBeanGrad)" />
+              <circle cx="-3.6" cy="-10.2" r="1.45" fill="url(#pinkBeanGrad)" />
+              <circle cx="0" cy="-11.3" r="1.45" fill="url(#pinkBeanGrad)" />
+              <circle cx="3.6" cy="-10.2" r="1.45" fill="url(#pinkBeanGrad)" />
             </g>
 
-            <!-- Alert Perky Ears -->
-            <path d="M-24 -28 L-28 -52 L-8 -37 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.1" stroke-linejoin="round" />
-            <path d="M-22 -31 L-25 -46 L-12 -36 Z" fill="#F9B5C4" />
-            <path d="M24 -28 L28 -52 L8 -37 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.1" stroke-linejoin="round" />
-            <path d="M22 -31 L25 -46 L12 -36 Z" fill="#F9B5C4" />
+            <path d="M-24 -27 Q-29 -46 -25 -53 Q-16 -49 -7 -36 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M-21 -30 Q-24 -43 -22 -47 Q-16 -44 -11 -35 Z" fill="#F9C1CE" />
+            <path d="M-19 -33 Q-16 -38 -13 -34" fill="none" stroke="#FFF9F0" stroke-width="1.6" stroke-linecap="round" />
 
-            <!-- Head -->
-            <ellipse cx="0" cy="-24" rx="${headRx * 0.92}" ry="${headRy * 0.92}" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.2" />
-            <!-- White Inverted-V Blaze on Muzzle -->
-            <path d="M0 -26 L-17 -11 Q0 -4 17 -11 Z" fill="url(#creamWhiteGrad)" />
-            <!-- Tabby M Mark -->
-            <path d="M-7 -37 L-4 -32 L0 -36 L4 -32 L7 -37" fill="none" stroke="#B85318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M24 -27 Q29 -46 25 -53 Q16 -49 7 -36 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M21 -30 Q24 -43 22 -47 Q16 -44 11 -35 Z" fill="#F9C1CE" />
+            <path d="M19 -33 Q16 -38 13 -34" fill="none" stroke="#FFF9F0" stroke-width="1.6" stroke-linecap="round" />
 
-            <!-- Dilated Excited Hunting Eyes -->
-            <circle cx="-10" cy="-23" r="5.6" fill="#3B2A1E" />
-            <circle cx="10" cy="-23" r="5.6" fill="#3B2A1E" />
-            <circle cx="-11.5" cy="-25" r="2" fill="#FFFFFF" />
-            <circle cx="8.5" cy="-25" r="2" fill="#FFFFFF" />
-            <circle cx="-8.5" cy="-21.5" r="1" fill="#FFFFFF" />
-            <circle cx="11.5" cy="-21.5" r="1" fill="#FFFFFF" />
+            <path d="M${-headRx * 0.92} -24 C${-headRx * 1.04} -35 ${-headRx * 0.55} -43 0 -43 C${headRx * 0.55} -43 ${headRx * 1.04} -35 ${headRx * 0.92} -24 C${headRx * 1.06} -18 ${headRx * 0.98} -11 ${headRx * 0.65} -8 Q0 -3 ${-headRx * 0.65} -8 C${-headRx * 0.98} -11 ${-headRx * 1.06} -18 ${-headRx * 0.92} -24 Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" />
+            <path d="M0 -28 L-18 -11 Q0 -4 18 -11 Z" fill="url(#creamWhiteGrad)" />
+            <path d="M-8 -37 L-4.5 -32 L0 -36.5 L4.5 -32 L8 -37" fill="none" stroke="#B85318" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
 
-            <!-- Nose & Excited Open Meow Mouth -->
-            <polygon points="-2.5,-17 2.5,-17 0,-14.5" fill="#E87D93" />
-            <ellipse cx="0" cy="-11" rx="3.2" ry="3.6" fill="#E87D93" stroke="#5C4938" stroke-width="1.4" />
+            ${renderAmberEyes(-23, 11, 5.6, 5.9, 4.1, 4.4)}
+            ${renderVelvetNoseAndMuzzle(-18, `<ellipse cx="0" cy="-9.5" rx="3.1" ry="3.4" fill="#F28FA4" stroke="#6E4E3A" stroke-width="1.2" />`)}
+            ${renderWhiskers(-16, headRx * 0.85)}
 
-            <!-- Teaser Wand Feather Floating Above -->
-            <text x="26" y="-48" font-size="18">🪶</text>
-            <text x="-38" y="-36" font-size="13">✨</text>
+            <text x="28" y="-48" font-size="18">🪶</text>
+            <text x="-40" y="-36" font-size="13">✨</text>
           </g>
         `;
       }
 
-      // Standard Seated / Loafing / King Munchkin Body
-      const baseY = 172;
+      const baseY = 178;
       const centerY = baseY - bodyH * 0.78;
-      const headY = centerY - bodyH * 0.62 - headRy * 0.45;
-      const tiltAngle = mode === 'kitten' ? -5 : 0; // Curious head tilt for Lv.1
+      const headY = centerY - bodyH * 0.60 - headRy * 0.44;
+      const tiltAngle = mode === 'kitten' ? -5.5 : 0;
 
-      // Ear transform (Airplane ears when annoyed!)
-      const leftEarPath = mode === 'airplane'
-        ? `M${-headRx * 0.68} ${headY - headRy * 0.35} L${-headRx - 14} ${headY - 2} L${-headRx * 0.35} ${headY - headRy * 0.72} Z`
-        : `M${-headRx * 0.75} ${headY - headRy * 0.42} L${-headRx * 0.85} ${headY - headRy - 14} L${-headRx * 0.22} ${headY - headRy * 0.85} Z`;
-      const rightEarPath = mode === 'airplane'
-        ? `M${headRx * 0.68} ${headY - headRy * 0.35} L${headRx + 14} ${headY - 2} L${headRx * 0.35} ${headY - headRy * 0.72} Z`
-        : `M${headRx * 0.75} ${headY - headRy * 0.42} L${headRx * 0.85} ${headY - headRy - 14} L${headRx * 0.22} ${headY - headRy * 0.85} Z`;
+      const earsSvg = mode === 'airplane'
+        ? `
+          <path d="M${-headRx * 0.65} ${headY - headRy * 0.35} Q${-headRx - 12} ${headY - 8} ${-headRx - 16} ${headY + 1} Q${-headRx * 0.6} ${headY + 2} ${-headRx * 0.32} ${headY - headRy * 0.72} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M${headRx * 0.65} ${headY - headRy * 0.35} Q${headRx + 12} ${headY - 8} ${headRx + 16} ${headY + 1} Q${headRx * 0.6} ${headY + 2} ${headRx * 0.32} ${headY - headRy * 0.72} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+        `
+        : `
+          <path d="M${-headRx * 0.78} ${headY - headRy * 0.36} Q${-headRx * 0.94} ${headY - headRy - 9} ${-headRx * 0.82} ${headY - headRy - 15} Q${-headRx * 0.48} ${headY - headRy - 11} ${-headRx * 0.22} ${headY - headRy * 0.84} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M${-headRx * 0.68} ${headY - headRy * 0.44} Q${-headRx * 0.78} ${headY - headRy - 6} ${-headRx * 0.72} ${headY - headRy - 10} Q${-headRx * 0.48} ${headY - headRy - 7} ${-headRx * 0.32} ${headY - headRy * 0.78} Z" fill="#F9C1CE" />
+          <path d="M${-headRx * 0.62} ${headY - headRy * 0.56} Q${-headRx * 0.52} ${headY - headRy * 0.75} ${-headRx * 0.42} ${headY - headRy * 0.62}" fill="none" stroke="#FFF9F0" stroke-width="1.5" stroke-linecap="round" />
 
-      // Eyes & Mouth by expression mode
+          <path d="M${headRx * 0.78} ${headY - headRy * 0.36} Q${headRx * 0.94} ${headY - headRy - 9} ${headRx * 0.82} ${headY - headRy - 15} Q${headRx * 0.48} ${headY - headRy - 11} ${headRx * 0.22} ${headY - headRy * 0.84} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M${headRx * 0.68} ${headY - headRy * 0.44} Q${headRx * 0.78} ${headY - headRy - 6} ${headRx * 0.72} ${headY - headRy - 10} Q${headRx * 0.48} ${headY - headRy - 7} ${headRx * 0.32} ${headY - headRy * 0.78} Z" fill="#F9C1CE" />
+          <path d="M${headRx * 0.62} ${headY - headRy * 0.56} Q${headRx * 0.52} ${headY - headRy * 0.75} ${headRx * 0.42} ${headY - headRy * 0.62}" fill="none" stroke="#FFF9F0" stroke-width="1.5" stroke-linecap="round" />
+        `;
+
       let eyesSvg = '';
-      let mouthSvg = '';
+      let mouthExtra = '';
       let fxSvg = '';
 
       if (mode === 'churu') {
-        // Happy squinted > < eyes + licking tongue + floating churu & hearts
         eyesSvg = `
-          <path d="M-15 ${headY - 3} L-8 ${headY} L-15 ${headY + 3}" fill="none" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M15 ${headY - 3} L8 ${headY} L15 ${headY + 3}" fill="none" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-16 ${headY - 3.5} L-8.5 ${headY} L-16 ${headY + 3.5}" fill="none" stroke="#4A2E1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 ${headY - 3.5} L8.5 ${headY} L16 ${headY + 3.5}" fill="none" stroke="#4A2E1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         `;
-        mouthSvg = `
-          <path d="M-5 ${headY + 7} Q-2.5 ${headY + 10} 0 ${headY + 7} Q2.5 ${headY + 10} 5 ${headY + 7}" fill="none" stroke="#5C4938" stroke-width="1.9" stroke-linecap="round" />
-          <path d="M1 ${headY + 8} Q6 ${headY + 13} 8 ${headY + 7}" fill="#F497A9" stroke="#5C4938" stroke-width="1.3" />
-        `;
-        fxSvg = `<text x="${headRx + 8}" y="${headY + 6}" font-size="18">🥫</text><text x="${-headRx - 18}" y="${headY - 8}" font-size="14">💖</text>`;
+        mouthExtra = `<path d="M1.5 ${headY + 9.5} Q6.8 ${headY + 14.5} 8.8 ${headY + 8.2}" fill="#F28FA4" stroke="#6E4E3A" stroke-width="1.3" />`;
+        fxSvg = `<text x="${headRx + 9}" y="${headY + 6}" font-size="18">🥫</text><text x="${-headRx - 19}" y="${headY - 8}" font-size="14">💖</text>`;
       } else if (mode === 'purr') {
-        // Curved blissful arc eyes + rosy cheeks + purr notes
         eyesSvg = `
-          <path d="M-15 ${headY + 1} Q-10.5 ${headY - 5} -6 ${headY + 1}" fill="none" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M6 ${headY + 1} Q10.5 ${headY - 5} 15 ${headY + 1}" fill="none" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M-16.5 ${headY + 1} Q-11.5 ${headY - 5.5} -6.5 ${headY + 1}" fill="none" stroke="#4A2E1B" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M6.5 ${headY + 1} Q11.5 ${headY - 5.5} 16.5 ${headY + 1}" fill="none" stroke="#4A2E1B" stroke-width="2.4" stroke-linecap="round" />
         `;
-        mouthSvg = `
-          <path d="M-5 ${headY + 7} Q-2.5 ${headY + 10.5} 0 ${headY + 7} Q2.5 ${headY + 10.5} 5 ${headY + 7}" fill="none" stroke="#5C4938" stroke-width="1.9" stroke-linecap="round" />
-        `;
-        fxSvg = `<text x="${headRx + 6}" y="${headY - 6}" font-size="13">♪</text><text x="${-headRx - 16}" y="${headY + 4}" font-size="13">💕</text>`;
+        fxSvg = `<text x="${headRx + 7}" y="${headY - 6}" font-size="13">♪</text><text x="${-headRx - 17}" y="${headY + 4}" font-size="13">💕</text>`;
       } else if (mode === 'airplane') {
-        // Grumpy half-lidded eyes + wavy pouting mouth
         eyesSvg = `
-          <circle cx="-10" cy="${headY + 1}" r="3.4" fill="#5C4938" />
-          <circle cx="10" cy="${headY + 1}" r="3.4" fill="#5C4938" />
-          <line x1="-15" y1="${headY - 2}" x2="-5" y2="${headY}" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="15" y1="${headY - 2}" x2="5" y2="${headY}" stroke="#5C4938" stroke-width="2.4" stroke-linecap="round" />
+          ${renderAmberEyes(headY + 0.5, 11.5, 4.8, 4.4, 2.2, 3.0)}
+          <line x1="-17" y1="${headY - 3}" x2="-6" y2="${headY - 0.5}" stroke="#4A2E1B" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="17" y1="${headY - 3}" x2="6" y2="${headY - 0.5}" stroke="#4A2E1B" stroke-width="2.5" stroke-linecap="round" />
         `;
-        mouthSvg = `
-          <path d="M-5 ${headY + 9} Q0 ${headY + 6} 5 ${headY + 9}" fill="none" stroke="#5C4938" stroke-width="2" stroke-linecap="round" />
-        `;
-        fxSvg = `<text x="${headRx + 4}" y="${headY - 12}" font-size="14">💢</text>`;
+        fxSvg = `<text x="${headRx + 5}" y="${headY - 12}" font-size="14">💢</text>`;
       } else if (mode === 'loaf') {
-        // Sleepy content half-closed eyes
         eyesSvg = `
-          <path d="M-15 ${headY} Q-10.5 ${headY + 4} -6 ${headY}" fill="none" stroke="#5C4938" stroke-width="2.3" stroke-linecap="round" />
-          <path d="M6 ${headY} Q10.5 ${headY + 4} 15 ${headY}" fill="none" stroke="#5C4938" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M-16.5 ${headY} Q-11.5 ${headY + 4.5} -6.5 ${headY}" fill="none" stroke="#4A2E1B" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M6.5 ${headY} Q11.5 ${headY + 4.5} 16.5 ${headY}" fill="none" stroke="#4A2E1B" stroke-width="2.3" stroke-linecap="round" />
         `;
-        mouthSvg = `
-          <path d="M-4.5 ${headY + 7} Q-2 ${headY + 9.5} 0 ${headY + 7} Q2 ${headY + 9.5} 4.5 ${headY + 7}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
-        `;
-        fxSvg = `<text x="${headRx + 6}" y="${headY - 10}" font-size="12">💤</text>`;
+        fxSvg = `<text x="${headRx + 7}" y="${headY - 10}" font-size="12">💤</text>`;
       } else if (mode === 'blep') {
-        // Happy eyes + tiny pink tongue sticking out (blep)
         eyesSvg = `
-          <path d="M-15 ${headY + 1} Q-10.5 ${headY - 4} -6 ${headY + 1}" fill="none" stroke="#5C4938" stroke-width="2.3" stroke-linecap="round" />
-          <path d="M6 ${headY + 1} Q10.5 ${headY - 4} 15 ${headY + 1}" fill="none" stroke="#5C4938" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M-16.5 ${headY + 1} Q-11.5 ${headY - 4.8} -6.5 ${headY + 1}" fill="none" stroke="#4A2E1B" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M6.5 ${headY + 1} Q11.5 ${headY - 4.8} 16.5 ${headY + 1}" fill="none" stroke="#4A2E1B" stroke-width="2.3" stroke-linecap="round" />
         `;
-        mouthSvg = `
-          <path d="M-5 ${headY + 7} Q-2.5 ${headY + 10} 0 ${headY + 7} Q2.5 ${headY + 10} 5 ${headY + 7}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
-          <path d="M-2.2 ${headY + 8.5} L-2.2 ${headY + 12} A2.2 2.2 0 0 0 2.2 ${headY + 12} L2.2 ${headY + 8.5} Z" fill="#F497A9" stroke="#5C4938" stroke-width="1.2" />
-        `;
+        mouthExtra = `<path d="M-2.3 ${headY + 9.5} L-2.3 ${headY + 13.2} A2.3 2.3 0 0 0 2.3 ${headY + 13.2} L2.3 ${headY + 9.5} Z" fill="#F28FA4" stroke="#6E4E3A" stroke-width="1.2" />`;
       } else {
-        // Realistic glossy amber-brown cat eyes (Lv.1 / Lv.2 / Lv.5)
-        eyesSvg = `
-          <ellipse cx="-10.5" cy="${headY}" rx="4.4" ry="4.8" fill="#5C3A21" />
-          <ellipse cx="10.5" cy="${headY}" rx="4.4" ry="4.8" fill="#5C3A21" />
-          <circle cx="-11.8" cy="${headY - 1.6}" r="1.7" fill="#FFFFFF" />
-          <circle cx="9.2" cy="${headY - 1.6}" r="1.7" fill="#FFFFFF" />
-          <circle cx="-9.2" cy="${headY + 1.5}" r="0.8" fill="#FFFFFF" />
-          <circle cx="11.8" cy="${headY + 1.5}" r="0.8" fill="#FFFFFF" />
-        `;
-        mouthSvg = `
-          <path d="M-5 ${headY + 7} Q-2.5 ${headY + 10.2} 0 ${headY + 7} Q2.5 ${headY + 10.2} 5 ${headY + 7}" fill="none" stroke="#5C4938" stroke-width="1.9" stroke-linecap="round" />
-        `;
+        eyesSvg = renderAmberEyes(headY, 11.5, 5.2, 5.6, 2.4, 3.6);
       }
 
-      // Stubby Munchkin Front Paws variation by stage
       let pawsSvg = '';
       if (mode === 'loaf') {
-        // Loaf pose: stubby paws tucked underneath the chubby belly!
         pawsSvg = `
-          <path d="M-18 ${baseY - 4} Q-10 ${baseY - 1} -3 ${baseY - 4}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
-          <path d="M3 ${baseY - 4} Q10 ${baseY - 1} 18 ${baseY - 4}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M-20 ${baseY - 4} Q-11 ${baseY - 0.5} -3 ${baseY - 4}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M3 ${baseY - 4} Q11 ${baseY - 0.5} 20 ${baseY - 4}" fill="none" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round" />
         `;
       } else if (mode === 'begging') {
-        // One stubby white paw lifted showing pink toe beans!
         pawsSvg = `
-          <ellipse cx="-13" cy="${baseY - 3}" rx="8.5" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-          <g transform="translate(18, ${centerY + 4}) rotate(22)">
-            <rect x="-6" y="-10" width="12" height="16" rx="6" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-            <circle cx="0" cy="-5" r="2.5" fill="url(#pinkBeanGrad)" />
-            <circle cx="-3" cy="-8" r="1.3" fill="url(#pinkBeanGrad)" />
-            <circle cx="0" cy="-9" r="1.3" fill="url(#pinkBeanGrad)" />
-            <circle cx="3" cy="-8" r="1.3" fill="url(#pinkBeanGrad)" />
+          <ellipse cx="-13" cy="${baseY - 3}" rx="8.8" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <path d="M-15.5 ${baseY - 3} L-15.5 ${baseY + 1} M-11.5 ${baseY - 3} L-11.5 ${baseY + 1}" stroke="#8C7561" stroke-width="1.2" stroke-linecap="round" />
+          <g transform="translate(19, ${centerY + 4}) rotate(22)">
+            <rect x="-6.5" y="-11" width="13" height="17" rx="6.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+            <ellipse cx="0" cy="-5.5" rx="2.8" ry="2.2" fill="url(#pinkBeanGrad)" />
+            <circle cx="-3.2" cy="-8.5" r="1.35" fill="url(#pinkBeanGrad)" />
+            <circle cx="0" cy="-9.5" r="1.35" fill="url(#pinkBeanGrad)" />
+            <circle cx="3.2" cy="-8.5" r="1.35" fill="url(#pinkBeanGrad)" />
           </g>
         `;
       } else if (mode === 'king') {
-        // Holding a golden taiyaki pastry + crown!
         pawsSvg = `
-          <text x="0" y="${centerY + 14}" text-anchor="middle" font-size="22">🥐</text>
-          <ellipse cx="-15" cy="${centerY + 6}" rx="8" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-          <ellipse cx="15" cy="${centerY + 6}" rx="8" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-          <ellipse cx="-18" cy="${baseY - 2}" rx="9" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-          <ellipse cx="18" cy="${baseY - 2}" rx="9" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
+          <text x="0" y="${centerY + 15}" text-anchor="middle" font-size="23">🥐</text>
+          <ellipse cx="-16" cy="${centerY + 6}" rx="8.2" ry="5.4" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <ellipse cx="16" cy="${centerY + 6}" rx="8.2" ry="5.4" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <ellipse cx="-19" cy="${baseY - 2}" rx="9.2" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <ellipse cx="19" cy="${baseY - 2}" rx="9.2" ry="5.5" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
         `;
       } else {
-        // Classic short Munchkin front paws planted close together
         pawsSvg = `
-          <ellipse cx="-11" cy="${baseY - 3}" rx="8" ry="5.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
-          <ellipse cx="11" cy="${baseY - 3}" rx="8" ry="5.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="2" />
+          <ellipse cx="-11.5" cy="${baseY - 3}" rx="8.5" ry="5.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <ellipse cx="11.5" cy="${baseY - 3}" rx="8.5" ry="5.2" fill="url(#creamWhiteGrad)" stroke="#5C4938" stroke-width="1.8" />
+          <path d="M-14 ${baseY - 3} L-14 ${baseY + 1} M-10 ${baseY - 3} L-10 ${baseY + 1} M10 ${baseY - 3} L10 ${baseY + 1} M14 ${baseY - 3} L14 ${baseY + 1}" stroke="#8C7561" stroke-width="1.2" stroke-linecap="round" />
         `;
       }
 
       const crownSvg = stage.level === 5
-        ? `<text x="0" y="${headY - headRy - 4}" text-anchor="middle" font-size="18">👑</text>`
+        ? `<text x="0" y="${headY - headRy - 5}" text-anchor="middle" font-size="18">👑</text>`
         : '';
 
       return `
         <g transform="translate(160, 0)">
-          <!-- Soft Floor Shadow -->
-          <ellipse cx="0" cy="${baseY + 1}" rx="${bodyW * 0.92}" ry="6" fill="#DECBB7" opacity="0.7" />
+          <ellipse cx="0" cy="${baseY + 1.5}" rx="${bodyW * 0.96}" ry="6.5" fill="#D9C2AA" opacity="0.72" />
 
-          <!-- Fluffy Red-Ginger Tail with White Tip -->
-          <path d="M${bodyW * 0.72} ${baseY - 8} Q${bodyW + 26} ${baseY - 22} ${bodyW + 18} ${baseY - 40} Q${bodyW + 12} ${baseY - 48} ${bodyW + 5} ${baseY - 38} Q${bodyW + 8} ${baseY - 22} ${bodyW * 0.6} ${baseY - 14} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2" stroke-linejoin="round" />
-          <path d="M${bodyW + 18} ${baseY - 40} Q${bodyW + 12} ${baseY - 48} ${bodyW + 6} ${baseY - 39} Q${bodyW + 12} ${baseY - 35} ${bodyW + 18} ${baseY - 40} Z" fill="url(#creamWhiteGrad)" />
+          <g class="cat-tail-wag">
+            <path d="M${bodyW * 0.68} ${baseY - 8} C${bodyW + 26} ${baseY - 14} ${bodyW + 30} ${baseY - 38} ${bodyW + 16} ${baseY - 46} C${bodyW + 7} ${baseY - 51} ${bodyW - 1} ${baseY - 40} ${bodyW + 3} ${baseY - 28} C${bodyW + 5} ${baseY - 20} ${bodyW * 0.56} ${baseY - 15} ${bodyW * 0.55} ${baseY - 10} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M${bodyW + 16} ${baseY - 46} C${bodyW + 7} ${baseY - 51} ${bodyW + 1} ${baseY - 42} ${bodyW + 4} ${baseY - 35} Q${bodyW + 12} ${baseY - 35} ${bodyW + 16} ${baseY - 46} Z" fill="url(#creamWhiteGrad)" />
+          </g>
 
-          <!-- Pear-Shaped Chubby Munchkin Body -->
-          <path d="M${-bodyW} ${baseY - 4} C${-bodyW * 1.05} ${centerY - bodyH * 0.55} ${-bodyW * 0.55} ${centerY - bodyH} 0 ${centerY - bodyH} C${bodyW * 0.55} ${centerY - bodyH} ${bodyW * 1.05} ${centerY - bodyH * 0.55} ${bodyW} ${baseY - 4} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.2" stroke-linejoin="round" />
+          <g class="cat-breathe">
+            <path d="M${-bodyW} ${baseY - 4} C${-bodyW * 1.08} ${centerY - bodyH * 0.56} ${-bodyW * 0.56} ${centerY - bodyH} 0 ${centerY - bodyH} C${bodyW * 0.56} ${centerY - bodyH} ${bodyW * 1.08} ${centerY - bodyH * 0.56} ${bodyW} ${baseY - 4} Z" fill="url(#redBackShade)" stroke="#5C4938" stroke-width="1.9" stroke-linejoin="round" />
 
-          <!-- White Chest Bib & Soft Belly Patch -->
-          <path d="M${-bodyW * 0.56} ${baseY - 4} C${-bodyW * 0.62} ${centerY - bodyH * 0.25} ${-bodyW * 0.36} ${centerY - bodyH * 0.85} 0 ${centerY - bodyH * 0.85} C${bodyW * 0.36} ${centerY - bodyH * 0.85} ${bodyW * 0.62} ${centerY - bodyH * 0.25} ${bodyW * 0.56} ${baseY - 4} Z" fill="url(#creamWhiteGrad)" />
+            <path d="M${-bodyW * 0.92} ${centerY - 2} Q${-bodyW * 0.68} ${centerY + 1} ${-bodyW * 0.56} ${centerY - 2} M${-bodyW * 0.95} ${centerY + 10} Q${-bodyW * 0.68} ${centerY + 13} ${-bodyW * 0.55} ${centerY + 9} M${bodyW * 0.92} ${centerY - 2} Q${bodyW * 0.68} ${centerY + 1} ${bodyW * 0.56} ${centerY - 2} M${bodyW * 0.95} ${centerY + 10} Q${bodyW * 0.68} ${centerY + 13} ${bodyW * 0.55} ${centerY + 9}" stroke="#B85318" stroke-width="2.1" stroke-linecap="round" opacity="0.52" />
 
-          <!-- Stubby Munchkin Paws -->
-          ${pawsSvg}
+            <path d="M${-bodyW * 0.58} ${baseY - 4} C${-bodyW * 0.64} ${centerY - bodyH * 0.22} ${-bodyW * 0.38} ${centerY - bodyH * 0.86} 0 ${centerY - bodyH * 0.86} C${bodyW * 0.38} ${centerY - bodyH * 0.86} ${bodyW * 0.64} ${centerY - bodyH * 0.22} ${bodyW * 0.58} ${baseY - 4} Z" fill="url(#creamWhiteGrad)" />
+            <path d="M-13 ${centerY - bodyH * 0.48} Q-6 ${centerY - bodyH * 0.36} 0 ${centerY - bodyH * 0.45} Q6 ${centerY - bodyH * 0.36} 13 ${centerY - bodyH * 0.48}" fill="none" stroke="#E5D1B8" stroke-width="1.5" stroke-linecap="round" />
 
-          <!-- Head Group (with slight curious tilt for Lv.1) -->
-          <g transform="rotate(${tiltAngle}, 0, ${headY})">
-            <!-- Ears -->
-            <path d="${leftEarPath}" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.1" stroke-linejoin="round" />
-            <path d="${rightEarPath}" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.1" stroke-linejoin="round" />
+            ${pawsSvg}
 
-            <!-- Chubby Cheeked Head -->
-            <ellipse cx="0" cy="${headY}" rx="${headRx}" ry="${headRy}" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="2.2" />
+            <g transform="rotate(${tiltAngle}, 0, ${headY})">
+              ${earsSvg}
 
-            <!-- Classic Red-White Bicolor Inverted-V White Muzzle & Double Chin -->
-            <path d="M0 ${headY - 3} L${-headRx * 0.72} ${headY + headRy * 0.62} Q0 ${headY + headRy * 1.08} ${headRx * 0.72} ${headY + headRy * 0.62} Z" fill="url(#creamWhiteGrad)" />
+              <path d="M${-headRx * 0.92} ${headY - 2} C${-headRx * 1.02} ${headY - headRy * 0.68} ${-headRx * 0.54} ${headY - headRy} 0 ${headY - headRy} C${headRx * 0.54} ${headY - headRy} ${headRx * 1.02} ${headY - headRy * 0.68} ${headRx * 0.92} ${headY - 2} C${headRx * 1.07} ${headY + headRy * 0.28} ${headRx * 0.98} ${headY + headRy * 0.72} ${headRx * 0.62} ${headY + headRy * 0.88} Q0 ${headY + headRy * 1.08} ${-headRx * 0.62} ${headY + headRy * 0.88} C${-headRx * 0.98} ${headY + headRy * 0.72} ${-headRx * 1.07} ${headY + headRy * 0.28} ${-headRx * 0.92} ${headY - 2} Z" fill="url(#redFurGrad)" stroke="#5C4938" stroke-width="1.9" />
 
-            <!-- Red Tabby Forehead Stripes (M-mark) -->
-            <path d="M-8 ${headY - headRy * 0.62} L-4 ${headY - headRy * 0.42} L0 ${headY - headRy * 0.58} L4 ${headY - headRy * 0.42} L8 ${headY - headRy * 0.62}" fill="none" stroke="#B85318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="${-headRx + 3}" y1="${headY - 2}" x2="${-headRx + 9}" y2="${headY - 1}" stroke="#B85318" stroke-width="1.6" stroke-linecap="round" />
-            <line x1="${headRx - 3}" y1="${headY - 2}" x2="${headRx - 9}" y2="${headY - 1}" stroke="#B85318" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M0 ${headY - 4} L${-headRx * 0.76} ${headY + headRy * 0.62} Q0 ${headY + headRy * 1.06} ${headRx * 0.76} ${headY + headRy * 0.62} Z" fill="url(#creamWhiteGrad)" />
 
-            <!-- Eyes -->
-            ${eyesSvg}
+              <path d="M-9 ${headY - headRy * 0.64} L-4.5 ${headY - headRy * 0.42} L0 ${headY - headRy * 0.60} L4.5 ${headY - headRy * 0.42} L9 ${headY - headRy * 0.64}" fill="none" stroke="#B85318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M${-headRx + 2} ${headY - 1} Q${-headRx + 7} ${headY - 2} ${-headRx + 11} ${headY} M${-headRx + 2} ${headY + 4} Q${-headRx + 7} ${headY + 3} ${-headRx + 11} ${headY + 5}" stroke="#B85318" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+              <path d="M${headRx - 2} ${headY - 1} Q${headRx - 7} ${headY - 2} ${headRx - 11} ${headY} M${headRx - 2} ${headY + 4} Q${headRx - 7} ${headY + 3} ${headRx - 11} ${headY + 5}" stroke="#B85318" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
 
-            <!-- Rosy Cheeks -->
-            <ellipse cx="-16" cy="${headY + 5}" rx="4.2" ry="2.3" fill="#F497A9" opacity="0.55" />
-            <ellipse cx="16" cy="${headY + 5}" rx="4.2" ry="2.3" fill="#F497A9" opacity="0.55" />
+              ${eyesSvg}
+              ${renderVelvetNoseAndMuzzle(headY + 3.2, mouthExtra)}
+              ${renderWhiskers(headY + 4.5, headRx * 0.85)}
 
-            <!-- Pink Cat Nose -->
-            <polygon points="-2.6,${headY + 3.5} 2.6,${headY + 3.5} 0,${headY + 6.2}" fill="#E87D93" />
-
-            <!-- Mouth -->
-            ${mouthSvg}
-
-            <!-- Delicate Whiskers -->
-            <line x1="${-headRx - 5}" y1="${headY + 3}" x2="-15" y2="${headY + 4.5}" stroke="#8C7561" stroke-width="1.3" stroke-linecap="round" />
-            <line x1="${-headRx - 4}" y1="${headY + 8}" x2="-15" y2="${headY + 7.5}" stroke="#8C7561" stroke-width="1.3" stroke-linecap="round" />
-            <line x1="${headRx + 5}" y1="${headY + 3}" x2="15" y2="${headY + 4.5}" stroke="#8C7561" stroke-width="1.3" stroke-linecap="round" />
-            <line x1="${headRx + 4}" y1="${headY + 8}" x2="15" y2="${headY + 7.5}" stroke="#8C7561" stroke-width="1.3" stroke-linecap="round" />
-
-            ${crownSvg}
-            ${fxSvg}
+              ${crownSvg}
+              ${fxSvg}
+            </g>
           </g>
         </g>
       `;
     }
 
     function renderBaseView() {
-      const { totalKcal, peiyunCount, bensonCount, peiyunKcal, bensonKcal, stage } = computeCatStats();
+      const { totalKcal, peiyunCount, bensonCount, peiyunKcal, bensonKcal, stage: realStage } = computeCatStats();
+      const stage = previewStageOverride
+        ? (CAT_STAGES.find(s => s.level === previewStageOverride) || realStage)
+        : realStage;
 
-      // Update Header & Progress Bar
-      document.getElementById('catStageTitle').textContent = stage.name;
+      const autoBtn = document.getElementById('prevStageAuto');
+      if (autoBtn) {
+        autoBtn.className = previewStageOverride === null
+          ? 'px-2 py-0.5 rounded-xl text-[10px] font-black bg-souffle-cocoa text-white transition shrink-0'
+          : 'px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0';
+      }
+      [1, 2, 3, 4, 5].forEach(lv => {
+        const b = document.getElementById(`prevStage${lv}`);
+        if (b) {
+          b.className = previewStageOverride === lv
+            ? 'px-2 py-0.5 rounded-xl text-[10px] font-black bg-souffle-peach text-white transition shrink-0'
+            : 'px-2 py-0.5 rounded-xl text-[10px] font-extrabold text-souffle-cocoaSoft hover:bg-white transition shrink-0';
+        }
+      });
+
+      document.getElementById('catStageTitle').textContent = previewStageOverride
+        ? `${stage.name}（預覽中）`
+        : stage.name;
       document.getElementById('catLevelBadge').textContent = `${totalKcal} kcal`;
 
       if (stage.nextKcal) {
@@ -1526,7 +1565,6 @@
         document.getElementById('catExpBar').style.width = '100%';
       }
 
-      // Render Realistic Red-White Munchkin Sprite & Unlock Room Decorations
       const spriteEl = document.getElementById('munchkinCatSprite');
       if (spriteEl) spriteEl.innerHTML = buildRealisticMunchkinSvg(stage, catActionOverride);
 
@@ -1535,7 +1573,6 @@
         if (el) el.setAttribute('opacity', stage.level >= lv ? '1' : '0.2');
       });
 
-      // Speech Bubble (only overwrite when not in temporary action override)
       if (!catActionOverride) {
         const bubble = document.getElementById('catSpeechBubble');
         if (bubble) {
@@ -1543,7 +1580,6 @@
         }
       }
 
-      // Update Daily Churu Button States
       const btnP = document.getElementById('btnFeedPeiyun');
       const btnB = document.getElementById('btnFeedBenson');
       if (btnP) {
@@ -1553,12 +1589,10 @@
         btnB.innerHTML = hasFedToday('Benson') ? '<span>✅</span><span>Benson已餵肉泥</span>' : '<span>🥫</span><span>Benson餵肉泥</span>';
       }
 
-      // Dual Feeding Stats
       document.getElementById('catTotalMealsText').textContent = `共餵食 ${peiyunCount + bensonCount} 餐`;
       document.getElementById('peiyunFeedCount').textContent = `${peiyunCount} 筆 · ${peiyunKcal} kcal`;
       document.getElementById('bensonFeedCount').textContent = `${bensonCount} 筆 · ${bensonKcal} kcal`;
 
-      // Furniture Grid
       const furnGrid = document.getElementById('furnitureGrid');
       if (furnGrid) {
         furnGrid.innerHTML = FURNITURE_ITEMS.map(item => {
@@ -1575,7 +1609,7 @@
     }
 
     // =========================================================================
-    // 8. Navigation & Modals (Add/Edit, Pending, Settle)
+    // 9. Navigation & Modals
     // =========================================================================
     function switchTab(tab) {
       ['home', 'calendar', 'base'].forEach(t => {
@@ -1660,7 +1694,6 @@
       }
     }
 
-    // Pop-up Calculator Modal Logic
     let calcExpr = '';
 
     function toggleCalcPad() {
@@ -1724,7 +1757,7 @@
     }
 
     // =========================================================================
-    // 9. Fine-Grained Single-Record Firebase Mutations
+    // 10. Firebase & Local Mutations
     // =========================================================================
     function saveTransaction() {
       const title = document.getElementById('inputItemName').value.trim() || '美味小點心';
@@ -1745,8 +1778,16 @@
         timestamp: Date.now()
       };
 
-      if (!txRef) {
-        showToast('目前為離線狀態，無法寫入雲端');
+      if (!txRef || editId.startsWith('demo_')) {
+        if (editId) {
+          const idx = allTransactions.findIndex(t => t.id === editId);
+          if (idx !== -1) Object.assign(allTransactions[idx], payload);
+        } else {
+          allTransactions.unshift({ id: 'demo_' + Date.now(), likes: 0, ...payload });
+        }
+        closeEntryModal();
+        renderAll();
+        showToast(isPending ? '✉️ 已存入待補小紙條！' : '🍰 幸福發胖紀錄 +1！');
         return;
       }
 
@@ -1773,20 +1814,40 @@
     }
 
     function cheerTx(id, currentLikes) {
-      if (!txRef) return;
+      if (!txRef || id.startsWith('demo_')) {
+        const tx = allTransactions.find(t => t.id === id);
+        if (tx) tx.likes = (Number(tx.likes) || 0) + 1;
+        renderAll();
+        showToast('💖 收到你的愛心攻擊！');
+        return;
+      }
       txRef.child(id).update({ likes: (Number(currentLikes) || 0) + 1 });
       showToast('💖 收到你的愛心攻擊！');
     }
 
-    function deleteTx(id) {
-      if (!txRef) return;
-      if (!confirm('確定要刪除這筆紀錄嗎？')) return;
+    function requestDeleteTx(id) {
+      pendingDeleteId = id;
+      renderTxList();
+    }
+
+    function cancelDeleteTx() {
+      pendingDeleteId = null;
+      renderTxList();
+    }
+
+    function confirmDeleteTx(id) {
+      pendingDeleteId = null;
+      if (!txRef || id.startsWith('demo_')) {
+        allTransactions = allTransactions.filter(t => t.id !== id);
+        renderAll();
+        showToast('🗑️ 已刪除該筆紀錄');
+        return;
+      }
       txRef.child(id).remove().then(() => {
         showToast('🗑️ 已刪除該筆紀錄');
       });
     }
 
-    // Pending Drafts Modal
     function openPendingModal() {
       const container = document.getElementById('pendingListContainer');
       const pendings = allTransactions.filter(t => t.pending);
@@ -1820,7 +1881,15 @@
         showToast('請輸入大於 0 的金額喔');
         return;
       }
-      if (!txRef) return;
+      if (!txRef || id.startsWith('demo_')) {
+        const tx = allTransactions.find(t => t.id === id);
+        if (tx) { tx.amount = val; tx.pending = false; }
+        renderAll();
+        showToast('✨ 補帳成功！天秤已重新平衡');
+        if (allTransactions.filter(t => t.pending).length === 0) closePendingModal();
+        else openPendingModal();
+        return;
+      }
       txRef.child(id).update({ amount: val, pending: false }).then(() => {
         showToast('✨ 補帳成功！天秤已重新平衡');
         setTimeout(() => {
@@ -1830,7 +1899,6 @@
       });
     }
 
-    // Settlement Flow
     function openSettleModal() {
       const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
       if (unsettled.length === 0) {
@@ -1839,7 +1907,7 @@
       }
       const diffText = document.getElementById('diffCenterText').textContent;
       document.getElementById('settleSummaryText').textContent =
-        `本輪共有 ${unsettled.length} 筆消費（${diffText}）。確認結算封存為第 ${settlementLogs.length + 1} 枚通關紀念章嗎？`;
+        `本輪共有 ${unsettled.length} 筆消費（${diffText}）。確認結算歸檔並開啟第 ${settlementLogs.length + 2} 輪日常嗎？`;
       document.getElementById('settleModal').classList.remove('hidden');
     }
 
@@ -1848,15 +1916,23 @@
     }
 
     function confirmSettlement() {
-      if (!txRef) return;
       const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      const roundNo = settlementLogs.length + 1;
+      const diffText = document.getElementById('diffCenterText').textContent;
+
+      if (!txRef || unsettled.some(t => t.id.startsWith('demo_'))) {
+        unsettled.forEach(t => { t.settled = true; });
+        settlementLogs.unshift({ title: `第 ${roundNo} 關 · 心有靈犀通關`, summary: diffText, count: unsettled.length, date: getTodayStr(), timestamp: Date.now() });
+        closeSettleModal();
+        renderAll();
+        showToast(`🎉 第 ${roundNo} 關通關成功！`);
+        return;
+      }
+
       const updates = {};
       unsettled.forEach(t => {
         updates[`${t.id}/settled`] = true;
       });
-
-      const roundNo = settlementLogs.length + 1;
-      const diffText = document.getElementById('diffCenterText').textContent;
 
       txRef.update(updates).then(() => {
         if (logsRef) {
@@ -1869,12 +1945,12 @@
           });
         }
         closeSettleModal();
-        showToast(`🎉 第 ${roundNo} 關通關成功！紀念章已收入基地`);
+        showToast(`🎉 第 ${roundNo} 關通關成功！`);
       });
     }
 
     // =========================================================================
-    // 10. Master Render & Boot
+    // 11. Master Render & Boot
     // =========================================================================
     function renderAll() {
       renderBalanceScale();
