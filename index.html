@@ -100,16 +100,19 @@
       </div>
     </header>
 
-    <!-- Pending Draft Banner (Only shown if pending items exist) -->
-    <button id="pendingBanner" onclick="openPendingModal()" class="hidden w-full mb-3 px-3.5 py-2.5 rounded-2xl bg-souffle-honeySoft border border-souffle-honey/80 shadow-pill flex items-center justify-between text-left active:scale-[0.99] transition">
-      <div class="flex items-center gap-2">
-        <span class="text-base">✉️</span>
+    <!-- Pending Draft Banner (Eye-catching reminder when pending items exist) -->
+    <button id="pendingBanner" onclick="openPendingModal()" class="hidden w-full mb-3.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#FFF3D1] via-[#FFE7A3] to-[#FFD97D] border-2 border-[#E69D24] shadow-cozy flex items-center justify-between text-left active:scale-[0.98] transition relative overflow-hidden">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-2xl bg-white border border-[#E69D24]/60 flex items-center justify-center text-lg shadow-xs animate-bounce">✉️</span>
         <div>
-          <p id="pendingBannerTitle" class="text-xs font-extrabold text-souffle-cocoa">還有 0 筆小紙條待補金額</p>
-          <p class="text-[11px] text-souffle-cocoaSoft">點我打開小精靈待補視窗，順手補上數字 ✨</p>
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded-md bg-[#D97706] text-white text-[10px] font-black tracking-wide">待補提醒</span>
+            <p id="pendingBannerTitle" class="text-xs font-black text-souffle-cocoa">還有 0 筆小紙條待補金額！</p>
+          </div>
+          <p class="text-[11px] font-bold text-souffle-cocoa/80 mt-0.5">點我馬上打開小精靈補帳視窗 ✨</p>
         </div>
       </div>
-      <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-extrabold text-souffle-cocoa border border-souffle-border">去補帳 →</span>
+      <span class="px-3 py-1.5 rounded-full bg-souffle-cocoa text-white text-[11px] font-black shadow-sm shrink-0">立即補帳 →</span>
     </button>
 
     <!-- VIEW 1: LEDGER HOME -->
@@ -224,8 +227,8 @@
         <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition">
           全部紀錄
         </button>
-        <button onclick="setFilter('pending')" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition">
-          ✉️ 只看待補
+        <button onclick="setFilter('pending')" id="filterPendingPill" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-amber-800 border-2 border-souffle-honey whitespace-nowrap transition">
+          ✉️ 待補金額 <span id="pendingPillCount" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px]">0</span>
         </button>
         <button onclick="setFilter('peiyun')" data-filter="peiyun" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-peachDark border border-souffle-border whitespace-nowrap transition">
           🎀 佩筠先付
@@ -429,11 +432,6 @@
         <span class="text-[11px] mt-1">帳本天秤</span>
       </button>
 
-      <button onclick="openEntryModal()" class="px-5 py-2.5 -mt-5 rounded-full bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-sm shadow-cozy flex items-center gap-1.5 active:scale-95 transition border-2 border-white">
-        <span class="text-base leading-none">＋</span>
-        <span>記一筆</span>
-      </button>
-
       <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
         <span class="text-base leading-none">📅</span>
         <span class="text-[11px] mt-1">時光月曆</span>
@@ -442,6 +440,11 @@
       <button onclick="switchTab('base')" id="nav-base" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
         <span class="text-base leading-none">🗺️</span>
         <span class="text-[11px] mt-1">基地地圖</span>
+      </button>
+
+      <button onclick="openEntryModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-xs shadow-cozy flex items-center gap-1 active:scale-95 transition shrink-0">
+        <span class="text-sm leading-none">＋</span>
+        <span>記一筆</span>
       </button>
     </div>
   </nav>
@@ -486,25 +489,7 @@
           <button type="button" onclick="toggleCalcPad()" class="px-3 rounded-2xl bg-souffle-honeySoft border border-souffle-honey text-xs font-black text-souffle-cocoa">🧮 計算機</button>
         </div>
 
-        <!-- Inline Mini Calculator -->
-        <div id="miniCalcPad" class="hidden mt-2 p-2.5 rounded-2xl bg-souffle-bg border border-souffle-border grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="calcAppend('7')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">7</button>
-          <button type="button" onclick="calcAppend('8')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">8</button>
-          <button type="button" onclick="calcAppend('9')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">9</button>
-          <button type="button" onclick="calcAppend('+')" class="py-2 rounded-xl bg-souffle-peachSoft font-black text-sm text-souffle-peachDark border border-souffle-peach/40">＋</button>
-          <button type="button" onclick="calcAppend('4')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">4</button>
-          <button type="button" onclick="calcAppend('5')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">5</button>
-          <button type="button" onclick="calcAppend('6')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">6</button>
-          <button type="button" onclick="calcAppend('-')" class="py-2 rounded-xl bg-souffle-peachSoft font-black text-sm text-souffle-peachDark border border-souffle-peach/40">－</button>
-          <button type="button" onclick="calcAppend('1')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">1</button>
-          <button type="button" onclick="calcAppend('2')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">2</button>
-          <button type="button" onclick="calcAppend('3')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">3</button>
-          <button type="button" onclick="calcAppend('*')" class="py-2 rounded-xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/40">×</button>
-          <button type="button" onclick="calcClear()" class="py-2 rounded-xl bg-white font-black text-xs text-souffle-cocoaSoft border border-souffle-border">清除</button>
-          <button type="button" onclick="calcAppend('0')" class="py-2 rounded-xl bg-white font-black text-sm text-souffle-cocoa border border-souffle-border">0</button>
-          <button type="button" onclick="calcBackspace()" class="py-2 rounded-xl bg-white font-black text-xs text-souffle-cocoaSoft border border-souffle-border">⌫</button>
-          <button type="button" onclick="calcEvaluate()" class="py-2 rounded-xl bg-souffle-honey font-black text-sm text-souffle-cocoa">＝</button>
-        </div>
+
       </div>
 
       <!-- Payer Selection -->
@@ -570,6 +555,46 @@
       <div class="flex gap-2">
         <button onclick="closeSettleModal()" class="flex-1 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-black text-souffle-cocoaSoft">先等等</button>
         <button onclick="confirmSettlement()" class="flex-1 py-2.5 rounded-2xl bg-souffle-honey text-xs font-black text-souffle-cocoa shadow-pill">✨ 確認通關</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP CALCULATOR MODAL -->
+  <div id="calcModal" class="hidden fixed inset-0 z-[60] bg-souffle-cocoa/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl border-2 border-souffle-honey p-4 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-black text-souffle-cocoa flex items-center gap-1">🧮 吃貨小計算機</span>
+        <button type="button" onclick="closeCalcModal()" class="w-7 h-7 rounded-full bg-souffle-bg text-xs font-black text-souffle-cocoa">✕</button>
+      </div>
+      <!-- Calculator Screen -->
+      <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border text-right mb-3">
+        <p id="calcExprDisplay" class="text-xs font-bold text-souffle-cocoaSoft min-h-[16px] break-all">0</p>
+        <p id="calcResultDisplay" class="text-xl font-black text-souffle-peachDark mt-0.5">$0</p>
+      </div>
+      <!-- Keypad -->
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" onclick="calcClear()" class="py-2.5 rounded-2xl bg-rose-50 font-black text-xs text-rose-600 border border-rose-200 active:scale-95">AC</button>
+        <button type="button" onclick="calcBackspace()" class="py-2.5 rounded-2xl bg-souffle-bg font-black text-xs text-souffle-cocoa border border-souffle-border active:scale-95">⌫</button>
+        <button type="button" onclick="calcAppend('/')" class="py-2.5 rounded-2xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/40 active:scale-95">÷</button>
+        <button type="button" onclick="calcAppend('*')" class="py-2.5 rounded-2xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/40 active:scale-95">×</button>
+
+        <button type="button" onclick="calcAppend('7')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">7</button>
+        <button type="button" onclick="calcAppend('8')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">8</button>
+        <button type="button" onclick="calcAppend('9')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">9</button>
+        <button type="button" onclick="calcAppend('-')" class="py-2.5 rounded-2xl bg-souffle-peachSoft font-black text-base text-souffle-peachDark border border-souffle-peach/40 active:scale-95">－</button>
+
+        <button type="button" onclick="calcAppend('4')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">4</button>
+        <button type="button" onclick="calcAppend('5')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">5</button>
+        <button type="button" onclick="calcAppend('6')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">6</button>
+        <button type="button" onclick="calcAppend('+')" class="py-2.5 rounded-2xl bg-souffle-peachSoft font-black text-base text-souffle-peachDark border border-souffle-peach/40 active:scale-95">＋</button>
+
+        <button type="button" onclick="calcAppend('1')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">1</button>
+        <button type="button" onclick="calcAppend('2')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">2</button>
+        <button type="button" onclick="calcAppend('3')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">3</button>
+        <button type="button" onclick="calcEvaluate()" class="py-2.5 rounded-2xl bg-souffle-honeySoft font-black text-base text-souffle-cocoa border border-souffle-honey active:scale-95">＝</button>
+
+        <button type="button" onclick="calcAppend('0')" class="col-span-2 py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-xs active:scale-95">0</button>
+        <button type="button" onclick="applyCalcToInput()" class="col-span-2 py-2.5 rounded-2xl bg-gradient-to-r from-souffle-peach to-souffle-peachDark text-white font-black text-xs shadow-pill active:scale-95">✨ 套用金額</button>
       </div>
     </div>
   </div>
@@ -853,10 +878,15 @@
     function setFilter(filter) {
       currentFilter = filter;
       document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isPendingPill = btn.dataset.filter === 'pending';
         const active = btn.dataset.filter === filter;
-        btn.className = active
-          ? 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition'
-          : 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition';
+        if (active) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-cocoa text-white shadow-pill whitespace-nowrap transition';
+        } else if (isPendingPill) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-amber-800 border-2 border-souffle-honey whitespace-nowrap transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-souffle-cocoa border border-souffle-border whitespace-nowrap transition';
+        }
       });
       renderTxList();
     }
@@ -865,10 +895,12 @@
       const container = document.getElementById('txListContainer');
       const pendingItems = allTransactions.filter(t => t.pending);
       const banner = document.getElementById('pendingBanner');
+      const pillCount = document.getElementById('pendingPillCount');
+      if (pillCount) pillCount.textContent = pendingItems.length;
 
       if (pendingItems.length > 0) {
         banner.classList.remove('hidden');
-        document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingItems.length} 筆小紙條待補金額`;
+        document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingItems.length} 筆小紙條待補金額！`;
       } else {
         banner.classList.add('hidden');
       }
@@ -898,25 +930,30 @@
           : 'bg-souffle-seaSoft text-souffle-seaDark';
         const splitText = tx.split === 'FULL' ? '幫對方全出' : '一人一半';
 
+        const cardSurface = tx.pending
+          ? 'bg-[#FFFDF5] border-2 border-[#F59E0B] shadow-cozy'
+          : 'bg-white border border-souffle-border shadow-pill';
+
         return `
-          <article class="bg-white rounded-2xl border border-souffle-border shadow-pill overflow-hidden flex items-stretch ${tx.settled ? 'opacity-70' : ''}">
-            <div class="w-1.5 ${stripeColor} shrink-0"></div>
+          <article class="${cardSurface} rounded-2xl overflow-hidden flex items-stretch ${tx.settled ? 'opacity-70' : ''}">
+            <div class="w-2 ${tx.pending ? 'bg-amber-400' : stripeColor} shrink-0"></div>
             <div class="flex-1 p-3 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${badgeStyle}">${tx.payer}</span>
                   <span class="text-[10px] font-bold text-souffle-cocoaSoft">${tx.date} · ${splitText}</span>
                   ${tx.settled ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-souffle-bg text-souffle-cocoaSoft border border-souffle-border">已通關</span>' : ''}
-                  ${tx.pending ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-souffle-honeySoft text-souffle-cocoa border border-souffle-honey">✉️ 待補</span>' : ''}
+                  ${tx.pending ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white shadow-xs">✉️ 待補金額</span>' : ''}
                 </div>
                 <h4 class="text-sm font-black text-souffle-cocoa truncate mt-1">${escapeHtml(tx.title)}</h4>
               </div>
 
               <div class="flex items-center gap-1.5 shrink-0">
                 <div class="text-right mr-1">
-                  <p class="text-sm font-black ${tx.pending ? 'text-amber-600' : (isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark')}">
-                    ${tx.pending ? '待補$' : formatMoney(tx.amount)}
-                  </p>
+                  ${tx.pending
+                    ? `<button onclick="openEditModal('${tx.id}')" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-black shadow-xs active:scale-95">補上 $</button>`
+                    : `<p class="text-sm font-black ${isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark'}">${formatMoney(tx.amount)}</p>`
+                  }
                 </div>
                 <button onclick="cheerTx('${tx.id}', ${tx.likes})" class="px-2 py-1 rounded-full bg-souffle-bg hover:bg-souffle-peachSoft border border-souffle-border text-[11px] font-black text-souffle-peachDark active:scale-90 transition" title="給這筆喝采">
                   ❤️ ${tx.likes > 0 ? tx.likes : ''}
@@ -1144,7 +1181,7 @@
       document.getElementById('inputItemName').value = '';
       document.getElementById('inputAmount').value = '';
       document.getElementById('inputDate').value = getTodayStr();
-      document.getElementById('miniCalcPad').classList.add('hidden');
+      document.getElementById('calcModal').classList.add('hidden');
       selectPayer('佩筠');
       selectSplit('AA');
       updateAmountPreview();
@@ -1165,7 +1202,7 @@
       document.getElementById('inputItemName').value = tx.title;
       document.getElementById('inputAmount').value = tx.pending ? '' : String(tx.amount);
       document.getElementById('inputDate').value = tx.date || getTodayStr();
-      document.getElementById('miniCalcPad').classList.add('hidden');
+      document.getElementById('calcModal').classList.add('hidden');
       selectPayer(tx.payer);
       selectSplit(tx.split || 'AA');
       updateAmountPreview();
@@ -1207,26 +1244,38 @@
       }
     }
 
-    // Mini Calculator Logic
+    // Pop-up Calculator Modal Logic
+    let calcExpr = '';
+
     function toggleCalcPad() {
-      document.getElementById('miniCalcPad').classList.toggle('hidden');
+      calcExpr = document.getElementById('inputAmount').value.trim();
+      syncCalcScreen();
+      document.getElementById('calcModal').classList.remove('hidden');
+    }
+
+    function closeCalcModal() {
+      document.getElementById('calcModal').classList.add('hidden');
+    }
+
+    function syncCalcScreen() {
+      document.getElementById('calcExprDisplay').textContent = calcExpr || '0';
+      const val = safeEvalMath(calcExpr);
+      document.getElementById('calcResultDisplay').textContent = formatMoney(val);
     }
 
     function calcAppend(ch) {
-      const inp = document.getElementById('inputAmount');
-      inp.value += ch;
-      updateAmountPreview();
+      calcExpr += ch;
+      syncCalcScreen();
     }
 
     function calcClear() {
-      document.getElementById('inputAmount').value = '';
-      updateAmountPreview();
+      calcExpr = '';
+      syncCalcScreen();
     }
 
     function calcBackspace() {
-      const inp = document.getElementById('inputAmount');
-      inp.value = inp.value.slice(0, -1);
-      updateAmountPreview();
+      calcExpr = calcExpr.slice(0, -1);
+      syncCalcScreen();
     }
 
     function safeEvalMath(expr) {
@@ -1241,10 +1290,16 @@
     }
 
     function calcEvaluate() {
-      const inp = document.getElementById('inputAmount');
-      const res = safeEvalMath(inp.value);
-      inp.value = res > 0 ? String(res) : '';
+      const res = safeEvalMath(calcExpr);
+      calcExpr = res > 0 ? String(res) : '';
+      syncCalcScreen();
+    }
+
+    function applyCalcToInput() {
+      const res = safeEvalMath(calcExpr);
+      document.getElementById('inputAmount').value = res > 0 ? String(res) : '';
       updateAmountPreview();
+      closeCalcModal();
     }
 
     function updateAmountPreview() {
