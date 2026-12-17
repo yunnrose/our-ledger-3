@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>幸福發胖小本本 · 佩筠 × Benson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            souffle: {
+              bg: '#FAF6F0',
+              card: '#FFFFFF',
+              border: '#EAE0D5',
+              cocoa: '#6E5D4F',
+              cocoaSoft: '#9C8B7B',
+              peach: '#F3B5C1',
+              peachDark: '#D48A99',
+              peachSoft: '#FCEBEF',
+              sea: '#A8CBE2',
+              seaDark: '#6B99B8',
+              seaSoft: '#EEF5FA',
+              honey: '#F5D59B',
+              honeySoft: '#FDF7EA',
+              mint: '#B5D8C5',
+              mintSoft: '#F2F9F5'
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'Noto Sans TC', 'sans-serif']
+          },
+          boxShadow: {
+            cozy: '0 6px 24px -6px rgba(130, 110, 90, 0.08)',
+            pill: '0 3px 12px -3px rgba(130, 110, 90, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(243, 181, 193, 0.16), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(168, 203, 226, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(245, 213, 155, 0.14), transparent 38%);
+      color: #6E5D4F;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .float-soft { animation: floatGentle 3.2s ease-in-out infinite; }
+    .scale-beam { transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1); transform-origin: 160px 38px; }
+    .scale-pan-left { transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1); transform-origin: 64px 38px; }
+    .scale-pan-right { transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1); transform-origin: 256px 38px; }
+    .washi-tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(243, 181, 193, 0.26),
+        rgba(243, 181, 193, 0.26) 8px,
+        rgba(245, 213, 155, 0.24) 8px,
+        rgba(245, 213, 155, 0.24) 16px
+      );
+    }
+    /* Cute Dessert Minesweeper Animations & Tactile Tiles */
+    @keyframes tilePop {
+      0% { transform: scale(0.65) rotate(-4deg); opacity: 0.4; }
+      65% { transform: scale(1.08) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes flagDrop {
+      0% { transform: translateY(-10px) scale(0.5); opacity: 0; }
+      60% { transform: translateY(2px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes bombBoom {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.22) rotate(-10deg); }
+      45% { transform: scale(1.18) rotate(10deg); }
+      70% { transform: scale(1.12) rotate(-6deg); }
+    }
+    @keyframes winSparkle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.05); }
+    }
+    .mine-tile-cover {
+      background: linear-gradient(145deg, #E8F4EC 0%, #D3EAD9 100%);
+      border: 1.5px solid #B5D8C2;
+      box-shadow: 0 3px 0 #A7CDB6, inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .mine-tile-cover:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #A7CDB6;
+    }
+    .mine-tile-open {
+      background: linear-gradient(145deg, #FDF6EC 0%, #F5E7D3 100%);
+      border: 1px solid #E5D2B8;
+      box-shadow: inset 0 1.5px 3px rgba(138, 112, 84, 0.14);
+      animation: tilePop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .mine-flag-anim { display: inline-block; animation: flagDrop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .mine-bomb-anim { display: inline-block; animation: bombBoom 0.55s ease-in-out both; }
+    .mine-win-tile { animation: winSparkle 1.1s ease-in-out infinite; }
+
+    /* Traditional Cute Wooden Chinese Dark Chess (Banqi) */
+    @keyframes pieceFlip {
+      0% { transform: scaleX(0.15) scaleY(1.12); filter: brightness(1.15); }
+      65% { transform: scaleX(1.08) scaleY(0.96); }
+      100% { transform: scaleX(1) scaleY(1); filter: brightness(1); }
+    }
+    @keyframes pieceFloat {
+      0%, 100% { transform: translateY(-2px) scale(1.06); }
+      50% { transform: translateY(-5px) scale(1.09); }
+    }
+    .xiangqi-board-frame {
+      background:
+        repeating-linear-gradient(90deg, rgba(166, 121, 72, 0.06) 0px, rgba(166, 121, 72, 0.06) 2px, transparent 2px, transparent 11px),
+        linear-gradient(180deg, #EED3AC 0%, #E3C08D 50%, #D9B17A 100%);
+      border: 3px solid #B58754;
+      box-shadow: 0 6px 0 #9D7142, inset 0 2px 0 rgba(255, 248, 235, 0.7);
+    }
+    .xiangqi-cell-slot {
+      position: relative;
+      background-color: rgba(255, 248, 236, 0.26);
+      border: 1px solid rgba(139, 94, 52, 0.34);
+    }
+    .xiangqi-cell-slot::before,
+    .xiangqi-cell-slot::after {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-color: rgba(139, 94, 52, 0.45);
+      pointer-events: none;
+    }
+    .xiangqi-cell-slot::before { top: 2px; left: 2px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .xiangqi-cell-slot::after { bottom: 2px; right: 2px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+    .wood-disc-back {
+      background: radial-gradient(circle at 32% 28%, #C49363 0%, #9E6E40 65%, #7D532B 100%);
+      border: 2px solid #694321;
+      box-shadow: 0 3.5px 0 #5C3A1B, 0 5px 8px rgba(72, 45, 20, 0.28), inset 0 1.5px 1px rgba(255, 235, 205, 0.45);
+    }
+    .wood-disc-front {
+      background: radial-gradient(circle at 32% 26%, #FFFDF8 0%, #F7EAD3 70%, #E7D2B0 100%);
+      box-shadow: 0 3.5px 0 #B6956A, 0 5px 8px rgba(92, 66, 38, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+    }
+    .piece-flip-anim { animation: pieceFlip 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .piece-selected-float { animation: pieceFloat 1.2s ease-in-out infinite; }
+    .xiangqi-char {
+      font-family: 'Noto Serif TC', 'Kaiti TC', 'DFKai-SB', 'BiauKai', serif;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+  <div id="app" class="max-w-md mx-auto px-4 pt-4">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between mb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-black tracking-tight text-souffle-cocoa">幸福發胖小本本</h1>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-souffle-honeySoft border border-souffle-honey/70 text-souffle-cocoa">
+            佩筠 × Benson
+          </span>
+        </div>
+        <p class="text-xs font-bold text-souffle-cocoaSoft mt-0.5">一起記下三餐四季 ☁️🌸</p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-souffle-border shadow-pill text-souffle-cocoaSoft">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span id="syncText">連線中…</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Pending Draft Banner (Soft Cream-Honey Pastel) -->
+    <button id="pendingBanner" onclick="openPendingModal()" class="hidden w-full mb-3.5 px-4 py-3 rounded-3xl bg-gradient-to-r from-[#FDF7EA] via-[#FBF0D6] to-[#FCEBEF] border border-[#ECCB8B] shadow-cozy flex items-center justify-between text-left active:scale-[0.98] transition relative overflow-hidden">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-2xl bg-white/90 border border-[#ECCB8B]/60 flex items-center justify-center text-lg shadow-pill float-soft">✉️</span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-[#E8BA66] text-white text-[10px] font-black tracking-wide">待補小紙條</span>
+            <p id="pendingBannerTitle" class="text-xs font-black text-souffle-cocoa">還有 0 筆小紙條待補金額！</p>
+          </div>
+          <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-0.5">點我打開暖心小精靈補帳視窗 ✨</p>
+        </div>
+      </div>
+      <span class="px-3 py-1.5 rounded-full bg-white border border-souffle-border text-souffle-cocoa text-[11px] font-black shadow-pill shrink-0">立即補帳 →</span>
+    </button>
+
+    <!-- VIEW 1: LEDGER HOME -->
+    <main id="view-home" class="space-y-3.5">
+      <!-- Clean At-a-Glance Settlement Transfer Card (Hidden when balanced / $0) -->
+      <section id="settlementCard" class="hidden bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoa">
+            💌 本輪結算 · <span id="roundLabel">第 1 輪日常</span>
+          </span>
+          <span class="text-[11px] font-bold text-souffle-cocoaSoft">
+            累積花費 <span id="roundTotalSpent" class="font-black text-souffle-cocoa">$0</span>
+          </span>
+        </div>
+
+        <!-- Dual Avatars + Directional Love Letter Arrow -->
+        <div class="flex items-center justify-between gap-2 px-1 py-1">
+          <!-- Peiyun Avatar -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="relative">
+              <img src="./peiyun.jpg" alt="佩筠" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-full object-cover border-2 border-souffle-peach shadow-pill bg-souffle-peachSoft" />
+              <div style="display:none" class="w-12 h-12 rounded-full border-2 border-souffle-peach bg-souffle-peachSoft items-center justify-center text-xl">🐰</div>
+            </div>
+            <span class="mt-1 px-2 py-0.2 rounded-full text-[10px] font-black bg-souffle-peachSoft text-souffle-peachDark">佩筠</span>
+          </div>
+
+          <!-- Center Directional Transfer Indicator -->
+          <div class="flex-1 flex flex-col items-center justify-center text-center px-1">
+            <div id="transferArrowRow" class="w-full flex items-center justify-center gap-1 text-xs font-black text-souffle-peachDark mb-1">
+              <span>◀──</span>
+              <span class="px-2 py-0.5 rounded-full bg-souffle-peachSoft border border-souffle-peach/50 text-[11px] float-soft">💌</span>
+              <span>──</span>
+            </div>
+            <p id="transferHeadline" class="text-[13px] font-black text-souffle-cocoa leading-tight">Benson 應給 佩筠</p>
+            <p id="transferAmountBig" class="text-2xl font-black text-souffle-peachDark tracking-tight mt-0.5">$0</p>
+          </div>
+
+          <!-- Benson Avatar -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="relative">
+              <img src="./benson.png" alt="Benson" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-full object-cover border-2 border-souffle-sea shadow-pill bg-souffle-seaSoft" />
+              <div style="display:none" class="w-12 h-12 rounded-full border-2 border-souffle-sea bg-souffle-seaSoft items-center justify-center text-xl">🧸</div>
+            </div>
+            <span class="mt-1 px-2 py-0.2 rounded-full text-[10px] font-black bg-souffle-seaSoft text-souffle-seaDark">Benson</span>
+          </div>
+        </div>
+
+        <!-- Prepaid Breakdown & Settle Button -->
+        <div class="mt-3 pt-3 border-t border-souffle-border/70 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[11px] font-extrabold">
+            <span class="px-2.5 py-1 rounded-xl bg-souffle-peachSoft/80 text-souffle-peachDark">
+              🎀 佩筠先墊 <strong id="peiyunPaidTotal" class="font-black">$0</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-xl bg-souffle-seaSoft/80 text-souffle-seaDark">
+              🛡️ Benson先墊 <strong id="bensonPaidTotal" class="font-black">$0</strong>
+            </span>
+          </div>
+          <button onclick="openSettleModal()" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#F7DDA8] to-[#F1C97E] hover:brightness-105 text-xs font-black text-souffle-cocoa shadow-pill active:scale-95 transition shrink-0">
+            ✨ 結算清零
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Pills + Category Stats Pill -->
+      <section class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#8A7766] text-white shadow-pill whitespace-nowrap transition">
+          全部紀錄
+        </button>
+        <button onclick="setFilter('stats')" data-filter="stats" class="filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-mintSoft text-[#4C7E63] border border-souffle-mint whitespace-nowrap transition">
+          📊 消費小統計
+        </button>
+        <button onclick="setFilter('pending')" id="filterPendingPill" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-[#9E7632] border border-souffle-honey whitespace-nowrap transition">
+          ✉️ 待補金額 <span id="pendingPillCount" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-[#E5B869] text-white text-[10px]">0</span>
+        </button>
+        <button onclick="setFilter('peiyun')" data-filter="peiyun" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-peachDark border border-souffle-border whitespace-nowrap transition">
+          🐰 佩筠先付
+        </button>
+        <button onclick="setFilter('benson')" data-filter="benson" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-seaDark border border-souffle-border whitespace-nowrap transition">
+          🧸 Benson先付
+        </button>
+        <button onclick="setFilter('unsettled')" data-filter="unsettled" class="filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-cocoaSoft border border-souffle-border whitespace-nowrap transition">
+          本輪未結算
+        </button>
+      </section>
+
+      <!-- 📊 Dual Expense Category Mini-Stats Panel (Toggled via '📊 消費小統計' pill) -->
+      <section id="categoryStatsPanel" class="hidden space-y-3 animate-pop pb-4">
+        <div class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-black text-souffle-cocoa flex items-center gap-1.5">📊 雙人消費類別小統計</h2>
+              <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-0.5">自動依品項智慧歸類 ✨</p>
+            </div>
+            <!-- 3-Stage Time Range Switcher -->
+            <div class="inline-flex items-center p-1 rounded-full bg-souffle-bg border border-souffle-border shrink-0">
+              <button type="button" onclick="setStatsRange('month')" data-range="month" class="stats-range-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#8A7766] text-white shadow-pill transition">
+                本月
+              </button>
+              <button type="button" onclick="setStatsRange('unsettled')" data-range="unsettled" class="stats-range-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold text-souffle-cocoaSoft transition">
+                本輪
+              </button>
+              <button type="button" onclick="setStatsRange('all')" data-range="all" class="stats-range-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold text-souffle-cocoaSoft transition">
+                全部
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Summary Card: Total & Individual Contributions -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#FDF7EA] via-[#FAF6F0] to-[#EEF5FA] border border-souffle-border mb-3.5">
+            <div class="flex items-baseline justify-between mb-2">
+              <span id="statsRangeCaption" class="text-xs font-extrabold text-souffle-cocoaSoft">本月累積總額（0 筆）</span>
+              <span id="statsTotalAmount" class="text-xl font-black text-souffle-cocoa tracking-tight">$0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="px-3 py-2 rounded-xl bg-white/90 border border-souffle-peach/50 flex items-center justify-between">
+                <span class="text-[11px] font-black text-souffle-peachDark">🎀 佩筠出資</span>
+                <span id="statsPeiyunTotal" class="text-xs font-black text-souffle-cocoa">$0</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-white/90 border border-souffle-sea/50 flex items-center justify-between">
+                <span class="text-[11px] font-black text-souffle-seaDark">🧸 Benson 出資</span>
+                <span id="statsBensonTotal" class="text-xs font-black text-souffle-cocoa">$0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ranked Category Progress Bars -->
+          <div id="categoryBreakdownList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- Transaction Feed -->
+      <section id="txListContainer" class="space-y-2.5 pb-4">
+        <div class="bg-white/95 rounded-3xl border border-souffle-border p-6 text-center shadow-cozy">
+          <p class="text-2xl mb-1">🍮</p>
+          <p class="text-xs font-bold text-souffle-cocoaSoft">正在翻開幸福發胖小本本…</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: TIMELINE NOTEBOOK CALENDAR + PERIOD TRACKER -->
+    <main id="view-calendar" class="hidden space-y-3.5">
+      <!-- Period Cycle Status Card -->
+      <section class="bg-gradient-to-r from-[#FCEBEF] via-[#FDF7F8] to-[#FDF7EA] rounded-3xl border border-souffle-peach/60 shadow-cozy p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-white/90 border border-souffle-peach/50 flex items-center justify-center text-lg shadow-pill shrink-0">🌸</span>
+            <div>
+              <p id="periodStatusMain" class="text-xs font-black text-souffle-cocoa">尚未紀錄生理期 · 點下方日期開始記錄</p>
+              <p id="periodStatusSub" class="text-[11px] font-bold text-souffle-peachDark mt-0.5">點擊任意日期即可標記生理期與流量 ✨</p>
+            </div>
+          </div>
+          <span id="periodCyclePill" class="px-2.5 py-1 rounded-full bg-white/90 border border-souffle-peach/50 text-[10px] font-black text-souffle-peachDark shrink-0">
+            週期 28 天
+          </span>
+        </div>
+      </section>
+
+      <section class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4 relative overflow-hidden">
+        <div class="washi-tape h-3 w-24 mx-auto -mt-4 mb-2 rounded-b-lg opacity-85"></div>
+        <div class="flex items-center justify-between mb-2">
+          <button onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">‹</button>
+          <div class="text-center">
+            <h2 id="calMonthTitle" class="text-base font-black text-souffle-cocoa">2026 年 12 月</h2>
+            <p id="calMonthSummary" class="text-[11px] font-bold text-souffle-cocoaSoft">本月一起寫下 0 筆幸福足跡 ✨</p>
+          </div>
+          <button onclick="changeCalMonth(1)" class="w-8 h-8 rounded-full bg-souffle-bg border border-souffle-border font-black text-souffle-cocoa active:scale-90 transition">›</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] font-bold text-souffle-cocoaSoft mb-2.5">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-peach"></span>佩筠</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-sea"></span>Benson</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-souffle-honey"></span>雙人</span>
+          <span class="inline-flex items-center gap-1">🗓️ 行程</span>
+          <span class="inline-flex items-center gap-1">🌸 生理期</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-dashed border-souffle-peach bg-souffle-peachSoft/60"></span>預計經期</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-black mb-1.5">
+          <div class="text-souffle-peachDark">日</div>
+          <div class="text-souffle-cocoaSoft">一</div>
+          <div class="text-souffle-cocoaSoft">二</div>
+          <div class="text-souffle-cocoaSoft">三</div>
+          <div class="text-souffle-cocoaSoft">四</div>
+          <div class="text-souffle-cocoaSoft">五</div>
+          <div class="text-souffle-peachDark">六</div>
+        </div>
+
+        <div id="calDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+      </section>
+
+      <section class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4 relative">
+        <div class="flex items-start justify-between gap-2 mb-2.5">
+          <div class="min-w-0">
+            <h3 id="selectedDayTitle" class="text-sm font-black text-souffle-cocoa">✨ 今日的兩人小日常</h3>
+            <p id="selectedDaySub" class="text-[11px] font-bold text-souffle-cocoaSoft">點擊日期貼紙查看或補記這天的足跡</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openEventModalForSelectedDate()" class="px-2.5 py-1.5 rounded-full bg-[#F3EEFA] hover:bg-[#E7DDF5] border border-[#CDBCE8] text-xs font-black text-[#6E5694] active:scale-95 transition">
+              🗓️ 記行程
+            </button>
+            <button onclick="openAddModalForSelectedDate()" class="px-2.5 py-1.5 rounded-full bg-souffle-peachSoft hover:bg-souffle-peach/30 border border-souffle-peach text-xs font-black text-souffle-peachDark active:scale-95 transition">
+              ＋ 記帳
+            </button>
+          </div>
+        </div>
+
+        <!-- LINE Schedule Export Bar -->
+        <div class="mb-3 p-2.5 rounded-2xl bg-[#EFF8F1] border border-[#B9DFC3] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-[#3F7A52] flex items-center gap-1">💬 行程轉發給另一半</p>
+            <p class="text-[10px] font-bold text-[#5C8D6B]">一鍵排版成可愛 LINE 訊息格式</p>
+          </div>
+          <button type="button" onclick="openLineExportModal('month')" class="px-3 py-1.5 rounded-full bg-[#4CA866] hover:brightness-105 text-white text-xs font-black shadow-pill active:scale-95 transition shrink-0">
+            📤 匯出 LINE
+          </button>
+        </div>
+
+        <!-- One-Tap Period Toggle & Flow Bar for Selected Date -->
+        <div id="selectedDayPeriodBox" class="mb-3 p-2.5 rounded-2xl bg-[#FCEBEF]/70 border border-souffle-peach/50 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="togglePeriodForSelectedDate()" id="btnTogglePeriodDay" class="px-3 py-1.5 rounded-full bg-white border border-souffle-peach text-xs font-black text-souffle-peachDark active:scale-95 transition">
+            🌸 標記這天生理期
+          </button>
+          <div id="periodFlowSelector" class="hidden flex items-center gap-1">
+            <span class="text-[10px] font-extrabold text-souffle-cocoaSoft mr-0.5">流量：</span>
+            <button type="button" onclick="setPeriodFlow('light')" data-flow="light" class="flow-btn px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-souffle-border text-souffle-cocoaSoft">量少</button>
+            <button type="button" onclick="setPeriodFlow('normal')" data-flow="normal" class="flow-btn px-2 py-0.5 rounded-full text-[10px] font-black bg-souffle-peach text-white">適中</button>
+            <button type="button" onclick="setPeriodFlow('heavy')" data-flow="heavy" class="flow-btn px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-souffle-border text-souffle-cocoaSoft">量多</button>
+          </div>
+        </div>
+
+        <!-- Selected Day Scheduled Events -->
+        <div class="mb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-black text-[#6E5694]">🗓️ 當日約會與行程</span>
+            <span id="selectedDayEventCount" class="text-[10px] font-bold text-souffle-cocoaSoft">0 個行程</span>
+          </div>
+          <div id="selectedDayEventList" class="space-y-2"></div>
+        </div>
+
+        <!-- Selected Day Expenses -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-black text-souffle-cocoa">🍰 當日吃貨與花費</span>
+            <span id="selectedDayExpenseCount" class="text-[10px] font-bold text-souffle-cocoaSoft">0 筆紀錄</span>
+          </div>
+          <div id="selectedDayList" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: TWO-PLAYER MINI GAMES ARCADE (SOFT PASTEL) -->
+    <main id="view-base" class="hidden space-y-3.5">
+      <section class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-souffle-honeySoft border border-souffle-honey/70 text-souffle-cocoa">
+              🎮 雲朵雙人遊戲屋 · 等餐不無聊
+            </span>
+            <h2 class="text-base font-black text-souffle-cocoa mt-1">佩筠 × Benson 休閒對決</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-souffle-bg border border-souffle-border">
+          <button type="button" onclick="switchArcadeGame('mines')" id="tabGameMines" class="py-2 px-3 rounded-xl bg-[#8A7766] text-white text-xs font-black shadow-pill transition">
+            🍓 草莓抹茶踩地雷
+          </button>
+          <button type="button" onclick="switchArcadeGame('banqi')" id="tabGameBanqi" class="py-2 px-3 rounded-xl text-souffle-cocoaSoft text-xs font-black transition">
+            ♟️ 可愛木紋暗棋 (4×8)
+          </button>
+        </div>
+      </section>
+
+      <!-- GAME A: DESSERT MINESWEEPER -->
+      <section id="gamePanelMines" class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="initMinesweeper(7, 7)" id="mineDiffEasy" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark">初級 7×7</button>
+            <button type="button" onclick="initMinesweeper(9, 12)" id="mineDiffMed" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft">中級 9×9</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-black">
+            <span class="px-2.5 py-1 rounded-full bg-souffle-honeySoft border border-souffle-honey/70 text-souffle-cocoa">💣 <span id="mineRemainingCount">7</span></span>
+            <span class="px-2.5 py-1 rounded-full bg-souffle-seaSoft border border-souffle-sea/60 text-souffle-seaDark">⏱️ <span id="mineTimerText">000</span>s</span>
+            <button type="button" onclick="resetCurrentMinesweeper()" class="w-7 h-7 rounded-full bg-souffle-bg border border-souffle-border text-xs font-black text-souffle-cocoa active:scale-90 transition">🔄</button>
+          </div>
+        </div>
+
+        <!-- Mobile Tap Mode Toggle -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="setMineTapMode('reveal')" id="btnMineModeReveal" class="py-2 rounded-2xl border-2 border-souffle-sea bg-souffle-seaSoft text-souffle-seaDark text-xs font-black flex items-center justify-center gap-1 transition">
+            <span>👆</span><span>翻開抹茶格</span>
+          </button>
+          <button type="button" onclick="setMineTapMode('flag')" id="btnMineModeFlag" class="py-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft text-xs font-black flex items-center justify-center gap-1 transition">
+            <span>🚩</span><span>插草莓旗子</span>
+          </button>
+        </div>
+
+        <div id="mineStatusBanner" class="text-center text-xs font-black text-souffle-cocoa bg-gradient-to-r from-[#F2F9F5] via-[#FDF7EA] to-[#FCEBEF] border border-souffle-border rounded-2xl py-1.5 px-3">
+          🍰 避開隱藏的焦糖爆爆糖，把所有抹茶軟墊翻開吧！
+        </div>
+
+        <!-- Minesweeper Grid -->
+        <div id="mineBoardGrid" class="grid gap-1.5 bg-[#F4ECE1] p-2.5 rounded-3xl border-2 border-[#E3D3BE] shadow-inner select-none"></div>
+      </section>
+
+      <!-- GAME B: TAIWANESE DARK CHESS (BANQI 4x8) -->
+      <section id="gamePanelBanqi" class="hidden bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setBanqiMode('ai')" id="btnBanqiAi" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark">🤖 對戰電腦</button>
+            <button type="button" onclick="setBanqiMode('pvp')" id="btnBanqiPvp" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft">👫 雙人對戰</button>
+          </div>
+          <button type="button" onclick="initBanqi()" class="px-3 py-1 rounded-full bg-souffle-honeySoft border border-souffle-honey text-[11px] font-black text-souffle-cocoa active:scale-95 transition">
+            🔄 重新開局
+          </button>
+        </div>
+
+        <div class="p-2.5 rounded-2xl bg-souffle-bg/80 border border-souffle-border flex items-center justify-between text-xs font-black">
+          <span id="banqiPlayerTag" class="text-souffle-cocoaSoft">翻出第一顆木棋決定紅黑方</span>
+          <span id="banqiTurnBadge" class="px-2.5 py-0.5 rounded-full bg-white border border-souffle-border text-souffle-cocoa">請先翻棋</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <div class="p-2 rounded-2xl bg-souffle-peachSoft/70 border border-souffle-peach/45">
+            <p class="font-black text-souffle-peachDark mb-0.5">被吃掉的紅棋</p>
+            <p id="banqiDeadRed" class="font-bold text-souffle-peachDark/90 min-h-[18px] tracking-wider">無</p>
+          </div>
+          <div class="p-2 rounded-2xl bg-souffle-seaSoft/70 border border-souffle-sea/45">
+            <p class="font-black text-souffle-seaDark mb-0.5">被吃掉的黑棋</p>
+            <p id="banqiDeadBlack" class="font-bold text-souffle-seaDark/90 min-h-[18px] tracking-wider">無</p>
+          </div>
+        </div>
+
+        <!-- 4x8 Cute Traditional Wooden Xiangqi Dark Chess Board -->
+        <div class="xiangqi-board-frame p-2.5 rounded-3xl select-none">
+          <div class="flex items-center justify-between px-1.5 pb-1.5 text-[10px] font-black text-[#7C532B]/80">
+            <span>✿ 楚河漢界 · 可愛木棋盤</span>
+            <span>雲朵棋院 🐾</span>
+          </div>
+          <div id="banqiBoardGrid" class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl border-2 border-[#8B5E34]/55 bg-[#E7C697]/60"></div>
+        </div>
+
+        <p class="text-center text-[10px] font-bold text-souffle-cocoaSoft">
+          帥/將 ＞ 仕/士 ＞ 相/象 ＞ 俥/車 ＞ 傌/馬 ＞ 炮/包(隔一子吃) ＞ 兵/卒(可吃帥/將)
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-souffle-border px-4 py-2">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-peachDark bg-souffle-peachSoft font-black transition">
+        <span class="text-base leading-none">💌</span>
+        <span class="text-[11px] mt-1">帳本明細</span>
+      </button>
+
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
+        <span class="text-base leading-none">📅</span>
+        <span class="text-[11px] mt-1">時光月曆</span>
+      </button>
+
+      <button onclick="switchTab('base')" id="nav-base" class="nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition">
+        <span class="text-base leading-none">🎮</span>
+        <span class="text-[11px] mt-1">雙人遊戲</span>
+      </button>
+
+      <button onclick="openEntryModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#F3B5C1] to-[#E396A6] text-white font-black text-xs shadow-cozy flex items-center gap-1 active:scale-95 transition shrink-0">
+        <span class="text-sm leading-none">＋</span>
+        <span>記一筆</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADD / EDIT TRANSACTION DRAWER MODAL -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 bg-[#6E5D4F]/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="entryModalTitle" class="text-base font-black text-souffle-cocoa">🍰 記下幸福發胖的一筆</h3>
+        <button onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
+      </div>
+
+      <input type="hidden" id="editTxId" value="" />
+
+      <!-- Item Name -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-1">
+          <label class="block text-xs font-extrabold text-souffle-cocoa">品項名稱</label>
+          <span id="liveCategoryPreview" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-souffle-honeySoft text-souffle-cocoa border border-souffle-honey/60">🍱 吃吃喝喝</span>
+        </div>
+        <input id="inputItemName" type="text" oninput="updateLiveCategoryPreview()" placeholder="例如：五十嵐波霸紅茶拿鐵、晚餐鹽酥雞…" class="w-full px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-sm font-bold text-souffle-cocoa focus:outline-none focus:border-souffle-peach" />
+      </div>
+
+      <!-- Amount + Mini Calculator Toggle -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs font-extrabold text-souffle-cocoa">金額（留空或 0 會存成「✉️ 待補小紙條」）</label>
+          <span id="amountPreview" class="text-xs font-black text-souffle-peachDark">$0</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="inputAmount" type="text" inputmode="decimal" oninput="updateAmountPreview()" placeholder="輸入數字或算式，如 120+85" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-base font-black text-souffle-cocoa focus:outline-none focus:border-souffle-peach" />
+          <button type="button" onclick="toggleCalcPad()" class="px-3 rounded-2xl bg-souffle-honeySoft border border-souffle-honey text-xs font-black text-souffle-cocoa">🧮 計算機</button>
+        </div>
+      </div>
+
+      <!-- Payer Selection -->
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1.5">誰先買單？</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="payerBtnPeiyun" onclick="selectPayer('佩筠')" class="py-2.5 px-3 rounded-2xl border-2 border-souffle-peach bg-souffle-peachSoft text-souffle-peachDark font-black text-xs flex items-center justify-center gap-1.5 transition">
+            <span>🐰</span><span>佩筠先付</span>
+          </button>
+          <button type="button" id="payerBtnBenson" onclick="selectPayer('Benson')" class="py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition">
+            <span>🧸</span><span>Benson 先付</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Mode -->
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1.5">分攤方式</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="splitBtnHalf" onclick="selectSplit('AA')" class="py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition">
+            🍰 一人一半 (50/50)
+          </button>
+          <button type="button" id="splitBtnFull" onclick="selectSplit('FULL')" class="py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition">
+            🎁 幫對方全出 (100%)
+          </button>
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="mb-4">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">消費日期</label>
+        <input id="inputDate" type="date" class="w-full px-3.5 py-2 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-extrabold text-souffle-cocoa focus:outline-none" />
+      </div>
+
+      <button type="button" onclick="saveTransaction()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#F3B5C1] to-[#E396A6] text-white font-black text-sm shadow-cozy active:scale-[0.99] transition">
+        ✨ 寫進幸福發胖小本本
+      </button>
+    </div>
+  </div>
+
+  <!-- PENDING DRAFTS MODAL -->
+  <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-[#6E5D4F]/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h3 class="text-base font-black text-souffle-cocoa">✉️ 小精靈的待補小紙條</h3>
+          <p class="text-[11px] font-bold text-souffle-cocoaSoft">順手補上數字，讓雲朵天秤重新平衡 ✨</p>
+        </div>
+        <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
+      </div>
+      <div id="pendingListContainer" class="space-y-2.5 mt-3"></div>
+    </div>
+  </div>
+
+  <!-- SETTLE CONFIRMATION MODAL -->
+  <div id="settleModal" class="hidden fixed inset-0 z-50 bg-[#6E5D4F]/30 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop text-center">
+      <div class="text-3xl mb-2">🎉</div>
+      <h3 class="text-base font-black text-souffle-cocoa mb-1">默契結算 · 幸福通關！</h3>
+      <p id="settleSummaryText" class="text-xs font-bold text-souffle-cocoaSoft leading-relaxed mb-4">
+        確認將目前未結算的帳目歸檔，並開啟新一輪雲朵天秤嗎？
+      </p>
+      <div class="flex gap-2">
+        <button onclick="closeSettleModal()" class="flex-1 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-black text-souffle-cocoaSoft">先等等</button>
+        <button onclick="confirmSettlement()" class="flex-1 py-2.5 rounded-2xl bg-souffle-honey text-xs font-black text-souffle-cocoa shadow-pill">✨ 確認通關</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP CALCULATOR MODAL -->
+  <div id="calcModal" class="hidden fixed inset-0 z-[60] bg-[#6E5D4F]/35 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl border border-souffle-honey p-4 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-black text-souffle-cocoa flex items-center gap-1">🧮 吃貨小計算機</span>
+        <button type="button" onclick="closeCalcModal()" class="w-7 h-7 rounded-full bg-souffle-bg text-xs font-black text-souffle-cocoa">✕</button>
+      </div>
+      <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border text-right mb-3">
+        <p id="calcExprDisplay" class="text-xs font-bold text-souffle-cocoaSoft min-h-[16px] break-all">0</p>
+        <p id="calcResultDisplay" class="text-xl font-black text-souffle-peachDark mt-0.5">$0</p>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" onclick="calcClear()" class="py-2.5 rounded-2xl bg-souffle-peachSoft font-black text-xs text-souffle-peachDark border border-souffle-peach/50 active:scale-95">AC</button>
+        <button type="button" onclick="calcBackspace()" class="py-2.5 rounded-2xl bg-souffle-bg font-black text-xs text-souffle-cocoa border border-souffle-border active:scale-95">⌫</button>
+        <button type="button" onclick="calcAppend('/')" class="py-2.5 rounded-2xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/50 active:scale-95">÷</button>
+        <button type="button" onclick="calcAppend('*')" class="py-2.5 rounded-2xl bg-souffle-seaSoft font-black text-sm text-souffle-seaDark border border-souffle-sea/50 active:scale-95">×</button>
+
+        <button type="button" onclick="calcAppend('7')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">7</button>
+        <button type="button" onclick="calcAppend('8')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">8</button>
+        <button type="button" onclick="calcAppend('9')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">9</button>
+        <button type="button" onclick="calcAppend('-')" class="py-2.5 rounded-2xl bg-souffle-peachSoft font-black text-base text-souffle-peachDark border border-souffle-peach/50 active:scale-95">－</button>
+
+        <button type="button" onclick="calcAppend('4')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">4</button>
+        <button type="button" onclick="calcAppend('5')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">5</button>
+        <button type="button" onclick="calcAppend('6')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">6</button>
+        <button type="button" onclick="calcAppend('+')" class="py-2.5 rounded-2xl bg-souffle-peachSoft font-black text-base text-souffle-peachDark border border-souffle-peach/50 active:scale-95">＋</button>
+
+        <button type="button" onclick="calcAppend('1')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">1</button>
+        <button type="button" onclick="calcAppend('2')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">2</button>
+        <button type="button" onclick="calcAppend('3')" class="py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">3</button>
+        <button type="button" onclick="calcEvaluate()" class="py-2.5 rounded-2xl bg-souffle-honeySoft font-black text-base text-souffle-cocoa border border-souffle-honey active:scale-95">＝</button>
+
+        <button type="button" onclick="calcAppend('0')" class="col-span-2 py-2.5 rounded-2xl bg-white font-black text-base text-souffle-cocoa border border-souffle-border shadow-pill active:scale-95">0</button>
+        <button type="button" onclick="applyCalcToInput()" class="col-span-2 py-2.5 rounded-2xl bg-gradient-to-r from-[#F3B5C1] to-[#E396A6] text-white font-black text-xs shadow-pill active:scale-95">✨ 套用金額</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT SCHEDULE EVENT MODAL -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#6E5D4F]/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="eventModalTitle" class="text-base font-black text-souffle-cocoa">🗓️ 新增兩人小行程</h3>
+        <button type="button" onclick="closeEventModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
+      </div>
+
+      <input type="hidden" id="editEventId" value="" />
+
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">行程名稱</label>
+        <input id="inputEventTitle" type="text" placeholder="例如：看電影、吃燒肉大餐、大安森林公園散步…" class="w-full px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-sm font-bold text-souffle-cocoa focus:outline-none focus:border-[#B69EE0]" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <div>
+          <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">日期</label>
+          <input id="inputEventDate" type="date" class="w-full px-3 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-extrabold text-souffle-cocoa focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">時間（選填）</label>
+          <input id="inputEventTime" type="time" value="19:00" class="w-full px-3 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-extrabold text-souffle-cocoa focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1.5">誰的行程？</label>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="evWhoBoth" onclick="selectEventWho('兩人約會')" class="py-2 px-2 rounded-2xl border-2 border-[#B69EE0] bg-[#F3EEFA] text-[#6E5694] font-black text-xs transition">
+            👫 兩人約會
+          </button>
+          <button type="button" id="evWhoPeiyun" onclick="selectEventWho('佩筠')" class="py-2 px-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition">
+            🎀 佩筠
+          </button>
+          <button type="button" id="evWhoBenson" onclick="selectEventWho('Benson')" class="py-2 px-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition">
+            🧸 Benson
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-extrabold text-souffle-cocoa mb-1">地點或備註（選填）</label>
+        <input id="inputEventNote" type="text" placeholder="例如：捷運忠孝復興 2 號出口集合、記得帶外套…" class="w-full px-3.5 py-2.5 rounded-2xl bg-souffle-bg border border-souffle-border text-xs font-bold text-souffle-cocoa focus:outline-none focus:border-[#B69EE0]" />
+      </div>
+
+      <button type="button" onclick="saveScheduleEvent()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#B89FE3] to-[#987AC9] text-white font-black text-sm shadow-cozy active:scale-[0.99] transition">
+        ✨ 儲存進時光月曆
+      </button>
+    </div>
+  </div>
+
+  <!-- LINE EXPORT PREVIEW & COPY MODAL -->
+  <div id="lineExportModal" class="hidden fixed inset-0 z-50 bg-[#6E5D4F]/35 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-souffle-border p-5 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h3 class="text-base font-black text-souffle-cocoa flex items-center gap-1.5">💬 匯出 LINE 行程訊息</h3>
+          <p class="text-[11px] font-bold text-souffle-cocoaSoft">挑選範圍後即可一鍵複製或直接傳進 LINE ✨</p>
+        </div>
+        <button type="button" onclick="closeLineExportModal()" class="w-8 h-8 rounded-full bg-souffle-bg text-souffle-cocoa font-black">✕</button>
+      </div>
+
+      <!-- Scope Switcher -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-souffle-bg border border-souffle-border my-3">
+        <button type="button" id="expScopeDay" onclick="setLineExportScope('day')" class="py-1.5 px-2 rounded-xl text-xs font-black text-souffle-cocoaSoft transition">
+          📅 僅這天
+        </button>
+        <button type="button" id="expScopeWeek" onclick="setLineExportScope('week')" class="py-1.5 px-2 rounded-xl text-xs font-black text-souffle-cocoaSoft transition">
+          🗓️ 未來 7 天
+        </button>
+        <button type="button" id="expScopeMonth" onclick="setLineExportScope('month')" class="py-1.5 px-2 rounded-xl bg-[#8A7766] text-white text-xs font-black shadow-pill transition">
+          ✨ 本月全部
+        </button>
+      </div>
+
+      <textarea id="lineExportTextarea" rows="9" readonly class="w-full p-3.5 rounded-2xl bg-[#F8FAF8] border border-[#CBE4D1] text-xs font-bold text-souffle-cocoa leading-relaxed focus:outline-none resize-none"></textarea>
+
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <button type="button" onclick="copyLineExportText()" class="py-3 px-3 rounded-2xl bg-souffle-honeySoft hover:bg-souffle-honey/60 border border-souffle-honey text-xs font-black text-souffle-cocoa active:scale-95 transition">
+          📋 一鍵複製文字
+        </button>
+        <a id="lineShareDirectBtn" href="https://line.me/R/share?text=" target="_blank" rel="noopener noreferrer" class="py-3 px-3 rounded-2xl bg-[#06C755] hover:brightness-105 text-white text-xs font-black text-center shadow-pill active:scale-95 transition flex items-center justify-center gap-1">
+          <span>💬</span><span>直接傳到 LINE</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#7A695A] text-white text-xs font-extrabold shadow-lg animate-pop"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    // =========================================================================
+    // 1. Global State & Utilities
+    // =========================================================================
+    const FIREBASE_DB_URL = 'https://our-ledger-2-default-rtdb.asia-southeast1.firebasedatabase.app';
+    let db = null;
+    let txRef = null;
+    let logsRef = null;
+    let eventsRef = null;
+    let allTransactions = [];
+    let allEvents = [];
+    let settlementLogs = [];
+    let periodLogs = {};
+    let currentFilter = 'all';
+    let statsTimeRange = 'month'; // 'month' | 'unsettled' | 'all'
+    let selectedPayer = 'Benson';
+    let selectedSplit = 'AA';
+    let selectedEventWho = '兩人約會';
+    let lineExportScope = 'month';
+    let pendingDeleteId = null;
+    let pendingDeleteEventId = null;
+
+    const nowInit = new Date();
+    let calYear = nowInit.getFullYear();
+    let calMonth = nowInit.getMonth();
+    let selectedDateStr = getTodayStr();
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatMoney(n) {
+      return '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // Smart Expense Categorizer (5 Cozy Categories)
+    // =========================================================================
+    const EXPENSE_CATEGORIES = [
+      {
+        key: 'food',
+        icon: '🍱',
+        label: '吃吃喝喝',
+        badgeCls: 'bg-[#FDF4E7] text-[#B87A2B] border-[#F0D6A8]',
+        barBg: 'bg-[#F3C57B]',
+        keywords: ['餐', '飯', '麵', '肉', '雞', '牛', '豬', '魚', '蝦', '鍋', '燒', '烤', '炸', '飲', '茶', '咖啡', '拿鐵', '奶', '冰', '甜', '蛋糕', '麵包', '吐司', '餅', '糖', '果', '宵夜', '早', '午', '晚', '點心', '五十嵐', '星巴克', '麥當勞', '肯德基', '壽司', '拉麵', '便當', '滷味', '水餃', '湯', '豆花', '芋圓', '酒', '吃', '喝', '食', '美食', '小吃', '自助餐', '牛排', '漢堡', '披薩', '義大利麵', '咖哩', '丼', '串燒', '居酒屋']
+      },
+      {
+        key: 'daily',
+        icon: '🛒',
+        label: '日用居家',
+        badgeCls: 'bg-[#EFF8F3] text-[#4C8265] border-[#BFE0CE]',
+        barBg: 'bg-[#94C9AD]',
+        keywords: ['全聯', '家樂福', '超商', '7-11', '全家', '寶雅', '屈臣氏', '康是美', '無印', '宜家', 'ikea', '衛生紙', '洗', '沐浴', '牙膏', '日用', '居家', '水電', '電費', '水費', '瓦斯', '房租', '網路', '超市', '生活', '清潔', '收納', '藥', '口罩', '棉', '傘', '電池', '雜貨', '五金', '蝦皮', '網購']
+      },
+      {
+        key: 'date',
+        icon: '🎡',
+        label: '約會玩樂',
+        badgeCls: 'bg-[#FCEBEF] text-[#C96C80] border-[#F2C2CC]',
+        barBg: 'bg-[#F0A3B3]',
+        keywords: ['電影', '威秀', '國賓', '秀泰', '門票', '遊樂', '展覽', '展', '唱歌', 'ktv', '錢櫃', '好樂迪', '湯姆熊', '夾娃娃', '扭蛋', '住宿', '飯店', '民宿', '旅遊', '旅行', '玩', '約會', '禮物', '花', '拍貼', '密室', '桌遊', '露營', '溫泉', '泡湯', '水族館', '動物園', '樂園', '演唱會', '球賽']
+      },
+      {
+        key: 'transport',
+        icon: '🚗',
+        label: '交通出行',
+        badgeCls: 'bg-[#EEF5FA] text-[#5687A8] border-[#BFD9EB]',
+        barBg: 'bg-[#96C2DF]',
+        keywords: ['車', '捷運', '悠遊卡', '高鐵', '台鐵', '火車', '客運', '公車', '計程車', 'uber', 'taxi', '加油', '油錢', '中油', '停車', '過路費', 'etag', '機票', '船票', '租車', '共享', 'goshare', 'wemo', 'irent', '交通', '通勤', '車資', '車票']
+      },
+      {
+        key: 'other',
+        icon: '✨',
+        label: '其他甜蜜日常',
+        badgeCls: 'bg-[#F5F1FA] text-[#7A639E] border-[#D8CBEA]',
+        barBg: 'bg-[#BDA8DF]',
+        keywords: []
+      }
+    ];
+
+    function classifyExpenseItem(title) {
+      const text = String(title || '').toLowerCase();
+      for (const cat of EXPENSE_CATEGORIES) {
+        if (cat.key === 'other') continue;
+        if (cat.keywords.some(kw => text.includes(kw))) {
+          return cat;
+        }
+      }
+      return EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1];
+    }
+
+    function updateLiveCategoryPreview() {
+      const input = document.getElementById('inputItemName');
+      const badge = document.getElementById('liveCategoryPreview');
+      if (!input || !badge) return;
+      const cat = classifyExpenseItem(input.value);
+      badge.textContent = `${cat.icon} ${cat.label}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      if (label) label.textContent = text;
+      if (!dot) return;
+      if (state === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else if (state === 'offline') {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
+      }
+    }
+
+    function loadPreviewSampleData() {
+      const today = getTodayStr();
+      allTransactions = [
+        { id: 'demo_1', title: '🧋 五十嵐波霸紅茶拿鐵', amount: 120, payer: '佩筠', split: 'AA', date: today, pending: false, settled: false, likes: 2, timestamp: Date.now() - 1000 },
+        { id: 'demo_2', title: '🍜 晚餐拉麵大餐', amount: 580, payer: 'Benson', split: 'AA', date: today, pending: false, settled: false, likes: 3, timestamp: Date.now() - 2000 },
+        { id: 'demo_3', title: '🎬 晚場電影票與爆米花', amount: 640, payer: 'Benson', split: 'AA', date: today, pending: false, settled: false, likes: 1, timestamp: Date.now() - 3000 },
+        { id: 'demo_4', title: '🛒 全聯買水果與衛生紙', amount: 310, payer: '佩筠', split: 'AA', date: today, pending: false, settled: false, likes: 1, timestamp: Date.now() - 4000 }
+      ];
+      allEvents = [
+        { id: 'demo_ev_1', title: '🎬 晚場電影約會', date: today, time: '19:30', who: '兩人約會', note: '記得提早 15 分鐘買爆米花', done: false, timestamp: Date.now() }
+      ];
+    }
+
+    // =========================================================================
+    // 2. Firebase Realtime Database Initialization (Non-Destructive)
+    // =========================================================================
+    function initFirebaseSync() {
+      try {
+        if (!window.firebase) {
+          setSyncStatus('offline', '預覽模式');
+          loadPreviewSampleData();
+          return;
+        }
+        if (!firebase.apps.length) {
+          firebase.initializeApp({
+            databaseURL: FIREBASE_DB_URL
+          });
+        }
+        db = firebase.database();
+        txRef = db.ref('transactions');
+        logsRef = db.ref('logs');
+        eventsRef = db.ref('events');
+
+        db.ref('.info/connected').on('value', snap => {
+          if (snap.val() === true) {
+            setSyncStatus('online', '雲端同步中');
+          } else {
+            setSyncStatus('connecting', '重新連線…');
+          }
+        });
+
+        txRef.on('value', snap => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            allTransactions = Object.entries(val).map(([id, item]) => ({
+              id,
+              title: item.title || item.item || '美味小點心',
+              amount: Number(item.amount) || 0,
+              payer: item.payer === 'Benson' ? 'Benson' : '佩筠',
+              split: item.split === 'FULL' ? 'FULL' : 'AA',
+              date: item.date || getTodayStr(),
+              pending: Boolean(item.pending) || (Number(item.amount) || 0) <= 0,
+              settled: Boolean(item.settled),
+              likes: Number(item.likes) || 0,
+              timestamp: Number(item.timestamp) || 0
+            }));
+            allTransactions.sort((a, b) => (b.date.localeCompare(a.date)) || (b.timestamp - a.timestamp));
+          } else {
+            allTransactions = [];
+          }
+          renderAll();
+        }, err => {
+          console.warn('txRef read error:', err);
+          setSyncStatus('offline', '預覽模式');
+          if (allTransactions.length === 0) loadPreviewSampleData();
+          renderAll();
+        });
+
+        logsRef.on('value', snap => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            settlementLogs = Object.entries(val).map(([id, item]) => ({
+              id,
+              ...item
+            })).sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+          } else {
+            settlementLogs = [];
+          }
+          renderAll();
+        });
+
+        periodLogs = loadPeriodLogsBackup();
+        db.ref('period_logs').on('value', snap => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            periodLogs = val;
+            savePeriodLogsBackup();
+          } else {
+            periodLogs = {};
+            savePeriodLogsBackup();
+          }
+          if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+            renderCalendar();
+          }
+        }, err => {
+          console.warn('period_logs read error:', err);
+          periodLogs = loadPeriodLogsBackup();
+          if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+            renderCalendar();
+          }
+        });
+
+        eventsRef.on('value', snap => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            allEvents = Object.entries(val).map(([id, item]) => ({
+              id,
+              title: item.title || '兩人小約會',
+              date: item.date || getTodayStr(),
+              time: item.time || '',
+              who: item.who || '兩人約會',
+              note: item.note || '',
+              done: Boolean(item.done),
+              timestamp: Number(item.timestamp) || 0
+            })).sort((a, b) => (a.date.localeCompare(b.date)) || (a.time || '99:99').localeCompare(b.time || '99:99'));
+          } else {
+            allEvents = [];
+          }
+          if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+            renderCalendar();
+          }
+        });
+      } catch (e) {
+        console.warn('Firebase init fallback:', e);
+        setSyncStatus('offline', '預覽模式');
+        periodLogs = loadPeriodLogsBackup();
+        loadPreviewSampleData();
+      }
+    }
+
+    // =========================================================================
+    // 3. At-a-Glance Settlement Transfer Card Renderer (Hidden when $0)
+    // =========================================================================
+    let currentDiffSummaryText = '目前雙方打平 $0';
+
+    function renderTransferSummary() {
+      const card = document.getElementById('settlementCard');
+      const activeTxs = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      let peiyunPaid = 0;
+      let bensonPaid = 0;
+      let peiyunCredit = 0;
+      let bensonCredit = 0;
+
+      activeTxs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        const share = t.split === 'FULL' ? amt : amt / 2;
+        if (t.payer === '佩筠') {
+          peiyunPaid += amt;
+          peiyunCredit += share;
+        } else {
+          bensonPaid += amt;
+          bensonCredit += share;
+        }
+      });
+
+      const totalPaid = peiyunPaid + bensonPaid;
+      const netDiff = Math.round(peiyunCredit - bensonCredit);
+      const absDiff = Math.abs(netDiff);
+
+      const roundEl = document.getElementById('roundLabel');
+      const totalEl = document.getElementById('roundTotalSpent');
+      const pPaidEl = document.getElementById('peiyunPaidTotal');
+      const bPaidEl = document.getElementById('bensonPaidTotal');
+      if (roundEl) roundEl.textContent = `第 ${settlementLogs.length + 1} 輪日常`;
+      if (totalEl) totalEl.textContent = formatMoney(totalPaid);
+      if (pPaidEl) pPaidEl.textContent = formatMoney(peiyunPaid);
+      if (bPaidEl) bPaidEl.textContent = formatMoney(bensonPaid);
+
+      // Update pending banner & filter badge regardless of balance
+      const pendingCount = allTransactions.filter(t => t.pending).length;
+      const banner = document.getElementById('pendingBanner');
+      const pillCount = document.getElementById('pendingPillCount');
+      if (pillCount) pillCount.textContent = String(pendingCount);
+      if (banner) {
+        if (pendingCount > 0) {
+          document.getElementById('pendingBannerTitle').textContent = `還有 ${pendingCount} 筆小紙條待補金額！`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      // Hide settlement card completely when balanced ($0 difference)
+      if (absDiff === 0) {
+        currentDiffSummaryText = '目前雙方打平 $0';
+        if (card) card.classList.add('hidden');
+        return;
+      }
+
+      if (card) card.classList.remove('hidden');
+      const arrowRow = document.getElementById('transferArrowRow');
+      const headline = document.getElementById('transferHeadline');
+      const amountBig = document.getElementById('transferAmountBig');
+
+      if (netDiff > 0) {
+        currentDiffSummaryText = `Benson 應給 佩筠 ${formatMoney(absDiff)}`;
+        if (headline) headline.textContent = 'Benson 應給 佩筠';
+        if (amountBig) {
+          amountBig.textContent = formatMoney(absDiff);
+          amountBig.className = 'text-2xl font-black text-souffle-peachDark tracking-tight mt-0.5';
+        }
+        if (arrowRow) {
+          arrowRow.className = 'w-full flex items-center justify-center gap-1 text-xs font-black text-souffle-peachDark mb-1';
+          arrowRow.innerHTML = '<span>◀──</span><span class="px-2 py-0.5 rounded-full bg-souffle-peachSoft border border-souffle-peach/50 text-[11px] float-soft">💌</span><span>──</span>';
+        }
+      } else {
+        currentDiffSummaryText = `佩筠 應給 Benson ${formatMoney(absDiff)}`;
+        if (headline) headline.textContent = '佩筠 應給 Benson';
+        if (amountBig) {
+          amountBig.textContent = formatMoney(absDiff);
+          amountBig.className = 'text-2xl font-black text-souffle-seaDark tracking-tight mt-0.5';
+        }
+        if (arrowRow) {
+          arrowRow.className = 'w-full flex items-center justify-center gap-1 text-xs font-black text-souffle-seaDark mb-1';
+          arrowRow.innerHTML = '<span>──</span><span class="px-2 py-0.5 rounded-full bg-souffle-seaSoft border border-souffle-sea/50 text-[11px] float-soft">💌</span><span>──▶</span>';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. Filter, Category Mini-Stats & Transaction Feed Renderer
+    // =========================================================================
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const key = btn.getAttribute('data-filter');
+        const isTarget = key === f;
+        if (isTarget) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#8A7766] text-white shadow-pill whitespace-nowrap transition';
+        } else if (key === 'stats') {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-mintSoft text-[#4C7E63] border border-souffle-mint whitespace-nowrap transition';
+        } else if (key === 'pending') {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-black bg-souffle-honeySoft text-[#9E7632] border border-souffle-honey whitespace-nowrap transition';
+        } else if (key === 'peiyun') {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-peachDark border border-souffle-border whitespace-nowrap transition';
+        } else if (key === 'benson') {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-seaDark border border-souffle-border whitespace-nowrap transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/90 text-souffle-cocoaSoft border border-souffle-border whitespace-nowrap transition';
+        }
+      });
+
+      const isStatsView = f === 'stats';
+      const statsPanel = document.getElementById('categoryStatsPanel');
+      const txListEl = document.getElementById('txListContainer');
+      if (statsPanel) statsPanel.classList.toggle('hidden', !isStatsView);
+      if (txListEl) txListEl.classList.toggle('hidden', isStatsView);
+
+      if (isStatsView) {
+        renderCategoryStats();
+      } else {
+        renderTxList();
+      }
+    }
+
+    function setStatsRange(range) {
+      statsTimeRange = range;
+      document.querySelectorAll('.stats-range-btn').forEach(btn => {
+        const active = btn.getAttribute('data-range') === range;
+        btn.className = active
+          ? 'stats-range-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#8A7766] text-white shadow-pill transition'
+          : 'stats-range-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold text-souffle-cocoaSoft transition';
+      });
+      renderCategoryStats();
+    }
+
+    function renderCategoryStats() {
+      const listEl = document.getElementById('categoryBreakdownList');
+      if (!listEl) return;
+
+      const todayPrefix = getTodayStr().slice(0, 7); // YYYY-MM
+      let scoped = allTransactions.filter(t => !t.pending && t.amount > 0);
+      let rangeLabel = '本月累積總額';
+
+      if (statsTimeRange === 'month') {
+        scoped = scoped.filter(t => (t.date || '').startsWith(todayPrefix));
+        rangeLabel = '本月累積總額';
+      } else if (statsTimeRange === 'unsettled') {
+        scoped = scoped.filter(t => !t.settled);
+        rangeLabel = '本輪未結算總額';
+      } else {
+        rangeLabel = '全部累積總額';
+      }
+
+      let grandTotal = 0;
+      let peiyunSum = 0;
+      let bensonSum = 0;
+
+      const bucketMap = {};
+      EXPENSE_CATEGORIES.forEach(cat => {
+        bucketMap[cat.key] = { ...cat, total: 0, peiyun: 0, benson: 0, count: 0 };
+      });
+
+      scoped.forEach(tx => {
+        const amt = Number(tx.amount) || 0;
+        const cat = classifyExpenseItem(tx.title);
+        const bucket = bucketMap[cat.key];
+        grandTotal += amt;
+        bucket.total += amt;
+        bucket.count += 1;
+        if (tx.payer === '佩筠') {
+          peiyunSum += amt;
+          bucket.peiyun += amt;
+        } else {
+          bensonSum += amt;
+          bucket.benson += amt;
+        }
+      });
+
+      document.getElementById('statsRangeCaption').textContent = `${rangeLabel}（${scoped.length} 筆）`;
+      document.getElementById('statsTotalAmount').textContent = formatMoney(grandTotal);
+      document.getElementById('statsPeiyunTotal').textContent = formatMoney(peiyunSum);
+      document.getElementById('statsBensonTotal').textContent = formatMoney(bensonSum);
+
+      if (scoped.length === 0 || grandTotal <= 0) {
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center">
+            <p class="text-2xl mb-1">🍮</p>
+            <p class="text-xs font-black text-souffle-cocoa">這個時間範圍還沒有已確認金額的紀錄喔</p>
+            <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-1">切換右上角時間範圍，或點右下角記一筆美食吧 ✨</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort categories from highest amount to lowest
+      const ranked = Object.values(bucketMap).sort((a, b) => b.total - a.total);
+
+      listEl.innerHTML = ranked.map(cat => {
+        const pct = grandTotal > 0 ? Math.round((cat.total / grandTotal) * 100) : 0;
+        const barWidth = cat.total > 0 ? Math.max(4, pct) : 0;
+        return `
+          <div class="p-3 rounded-2xl bg-souffle-bg/85 border border-souffle-border/80 ${cat.total === 0 ? 'opacity-55' : ''}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-black border ${cat.badgeCls}">${cat.icon} ${cat.label}</span>
+                <span class="text-[10px] font-bold text-souffle-cocoaSoft">${cat.count} 筆</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-sm font-black text-souffle-cocoa">${formatMoney(cat.total)}</span>
+                <span class="ml-1 text-[11px] font-extrabold text-souffle-cocoaSoft">(${pct}%)</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-white border border-souffle-border/70 overflow-hidden mb-1.5">
+              <div class="h-full rounded-full ${cat.barBg} transition-all duration-500" style="width: ${barWidth}%"></div>
+            </div>
+
+            <!-- Dual Contribution Breakdown -->
+            <div class="flex items-center justify-between text-[11px] font-extrabold">
+              <span class="text-souffle-peachDark">🎀 佩筠 ${formatMoney(cat.peiyun)}</span>
+              <span class="text-souffle-seaDark">🧸 Benson ${formatMoney(cat.benson)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTxList() {
+      const container = document.getElementById('txListContainer');
+      if (!container) return;
+
+      let list = [...allTransactions];
+      if (currentFilter === 'pending') list = list.filter(t => t.pending);
+      else if (currentFilter === 'peiyun') list = list.filter(t => t.payer === '佩筠');
+      else if (currentFilter === 'benson') list = list.filter(t => t.payer === 'Benson');
+      else if (currentFilter === 'unsettled') list = list.filter(t => !t.settled);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white/95 rounded-3xl border border-dashed border-souffle-border p-6 text-center">
+            <p class="text-2xl mb-1">🧁</p>
+            <p class="text-xs font-black text-souffle-cocoa">這個分類目前還沒有紀錄喔</p>
+            <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-1">點右下角「＋ 記一筆」寫下今天的美食吧 ✨</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(tx => {
+        const isPeiyun = tx.payer === '佩筠';
+        const badgeBg = isPeiyun ? 'bg-souffle-peachSoft text-souffle-peachDark border-souffle-peach/45' : 'bg-souffle-seaSoft text-souffle-seaDark border-souffle-sea/45';
+        const splitLabel = tx.split === 'FULL' ? '🎁 幫對方全出' : '🍰 一人一半';
+        const cat = classifyExpenseItem(tx.title);
+        const settledTag = tx.settled ? '<span class="px-1.5 py-0.5 rounded-md bg-souffle-mintSoft text-emerald-700 text-[10px] font-black">已結算</span>' : '';
+        const amountHtml = tx.pending
+          ? `<button onclick="openPendingModal()" class="px-2.5 py-1 rounded-full bg-souffle-honeySoft border border-souffle-honey text-[#9E7632] text-xs font-black">✉️ 待補金額</button>`
+          : `<span class="text-base font-black ${isPeiyun ? 'text-souffle-peachDark' : 'text-souffle-seaDark'}">${formatMoney(tx.amount)}</span>`;
+
+        const deleteControls = pendingDeleteId === tx.id
+          ? `<button onclick="confirmDeleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-[#DF8696] text-white text-[11px] font-black">確認刪除</button>
+             <button onclick="cancelDeleteTx()" class="px-2 py-1 rounded-full bg-souffle-bg text-[11px] font-bold text-souffle-cocoaSoft">取消</button>`
+          : `<button onclick="requestDeleteTx('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-[#C97686]">刪除</button>`;
+
+        return `
+          <article class="bg-white/95 rounded-3xl border border-souffle-border shadow-cozy p-3.5 transition ${tx.settled ? 'opacity-70' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeBg}">${isPeiyun ? '🐰 佩筠' : '🧸 Benson'}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${cat.badgeCls}">${cat.icon} ${cat.label}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-souffle-bg text-souffle-cocoaSoft">${splitLabel}</span>
+                  ${settledTag}
+                </div>
+                <h4 class="text-sm font-black text-souffle-cocoa truncate">${escapeHtml(tx.title)}</h4>
+                <p class="text-[11px] font-bold text-souffle-cocoaSoft mt-0.5">📅 ${escapeHtml(tx.date)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                ${amountHtml}
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-souffle-border/60 flex items-center justify-between">
+              <button onclick="cheerTx('${tx.id}', ${tx.likes || 0})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-souffle-peachSoft/75 hover:bg-souffle-peachSoft text-[11px] font-black text-souffle-peachDark active:scale-95 transition">
+                <span>💖</span><span>${tx.likes || 0}</span>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditModal('${tx.id}')" class="px-2.5 py-1 rounded-full bg-souffle-bg text-[11px] font-extrabold text-souffle-cocoa">編輯</button>
+                ${deleteControls}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. Calendar, Period Tracker & Schedule Renderer
+    // =========================================================================
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function selectCalendarDay(dateStr) {
+      selectedDateStr = dateStr;
+      pendingDeleteEventId = null;
+      renderCalendar();
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function diffDaysBetween(d1Str, d2Str) {
+      const [y1, m1, d1] = d1Str.split('-').map(Number);
+      const [y2, m2, d2] = d2Str.split('-').map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function computePeriodInsights() {
+      const activeDates = Object.keys(periodLogs)
+        .filter(d => periodLogs[d] && periodLogs[d].active)
+        .sort();
+
+      if (activeDates.length === 0) {
+        return {
+          cycleStarts: [],
+          avgCycleLen: 28,
+          predictedSet: new Set(),
+          statusMain: '尚未紀錄生理期 · 點下方日期開始記錄',
+          statusSub: '點擊任意日期即可標記生理期與流量 ✨'
+        };
+      }
+
+      const cycleStarts = [activeDates[0]];
+      for (let i = 1; i < activeDates.length; i++) {
+        if (diffDaysBetween(activeDates[i - 1], activeDates[i]) > 3) {
+          cycleStarts.push(activeDates[i]);
+        }
+      }
+
+      let avgCycleLen = 28;
+      if (cycleStarts.length >= 2) {
+        const diffs = [];
+        for (let i = 1; i < cycleStarts.length; i++) {
+          const gap = diffDaysBetween(cycleStarts[i - 1], cycleStarts[i]);
+          if (gap >= 21 && gap <= 45) diffs.push(gap);
+        }
+        if (diffs.length > 0) {
+          avgCycleLen = Math.round(diffs.reduce((a, b) => a + b, 0) / diffs.length);
+        }
+      }
+
+      const lastStart = cycleStarts[cycleStarts.length - 1];
+      const nextPredictedStart = addDaysToDateStr(lastStart, avgCycleLen);
+      const predictedSet = new Set();
+      for (let offset = 0; offset < 5; offset++) {
+        predictedSet.add(addDaysToDateStr(nextPredictedStart, offset));
+      }
+
+      const todayStr = getTodayStr();
+      const daysSinceStart = diffDaysBetween(lastStart, todayStr);
+      const isOngoingToday = Boolean(periodLogs[todayStr] && periodLogs[todayStr].active);
+
+      let statusMain = '';
+      let statusSub = '';
+      if (isOngoingToday || (daysSinceStart >= 0 && daysSinceStart <= 6 && activeDates[activeDates.length - 1] >= addDaysToDateStr(todayStr, -2))) {
+        statusMain = `🌸 生理期第 ${Math.max(1, daysSinceStart + 1)} 天 · 多喝溫熱飲好好休息`;
+        statusSub = `下次預計報到：${nextPredictedStart}（依平均週期 ${avgCycleLen} 天推算）`;
+      } else {
+        const daysUntilNext = diffDaysBetween(todayStr, nextPredictedStart);
+        if (daysUntilNext > 0) {
+          statusMain = `🌷 距離下次預計生理期還有 ${daysUntilNext} 天`;
+          statusSub = `預計開始日：${nextPredictedStart} · 上次開始：${lastStart}`;
+        } else if (daysUntilNext === 0) {
+          statusMain = `🌸 預計今天生理期報到囉！記得隨身備好小物`;
+          statusSub = `上次開始日：${lastStart} · 平均週期 ${avgCycleLen} 天`;
+        } else {
+          statusMain = `🌸 預計生理期已順延 ${Math.abs(daysUntilNext)} 天`;
+          statusSub = `原預計日：${nextPredictedStart} · 來了點下方日期即可記錄`;
+        }
+      }
+
+      return { cycleStarts, avgCycleLen, predictedSet, statusMain, statusSub };
+    }
+
+    function savePeriodLogsBackup() {
+      try {
+        localStorage.setItem('our_ledger_period_logs', JSON.stringify(periodLogs));
+      } catch (e) {}
+    }
+
+    function loadPeriodLogsBackup() {
+      try {
+        const raw = localStorage.getItem('our_ledger_period_logs');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function togglePeriodForSelectedDate() {
+      const existing = periodLogs[selectedDateStr];
+      const nextActive = !(existing && existing.active);
+
+      // 樂觀更新本地狀態並立即重繪月曆，確保點擊當下立刻顯示
+      if (nextActive) {
+        periodLogs[selectedDateStr] = { active: true, flow: 'normal', updatedAt: Date.now() };
+      } else {
+        delete periodLogs[selectedDateStr];
+      }
+      savePeriodLogsBackup();
+      renderCalendar();
+      showToast(nextActive ? `🌸 已標記 ${selectedDateStr} 為生理期` : `✨ 已取消 ${selectedDateStr} 的生理期標記`);
+
+      if (db) {
+        const ref = db.ref(`period_logs/${selectedDateStr}`);
+        const op = nextActive
+          ? ref.set({ active: true, flow: 'normal', updatedAt: Date.now() })
+          : ref.remove();
+        op.catch(err => {
+          console.warn('period_logs write error:', err);
+          showToast('⚠️ 雲端權限未開，已先保存於此裝置瀏覽器');
+        });
+      }
+    }
+
+    function setPeriodFlow(flow) {
+      if (!periodLogs[selectedDateStr] || !periodLogs[selectedDateStr].active) return;
+      periodLogs[selectedDateStr].flow = flow;
+      periodLogs[selectedDateStr].updatedAt = Date.now();
+      savePeriodLogsBackup();
+      renderCalendar();
+      if (db) {
+        db.ref(`period_logs/${selectedDateStr}`).update({ flow, updatedAt: Date.now() }).catch(err => {
+          console.warn('period_logs flow update error:', err);
+        });
+      }
+    }
+
+    function renderCalendar() {
+      const titleEl = document.getElementById('calMonthTitle');
+      const sumEl = document.getElementById('calMonthSummary');
+      const gridEl = document.getElementById('calDaysGrid');
+      if (!gridEl) return;
+
+      const { avgCycleLen, predictedSet, statusMain, statusSub } = computePeriodInsights();
+      const pMainEl = document.getElementById('periodStatusMain');
+      const pSubEl = document.getElementById('periodStatusSub');
+      const pPillEl = document.getElementById('periodCyclePill');
+      if (pMainEl) pMainEl.textContent = statusMain;
+      if (pSubEl) pSubEl.textContent = statusSub;
+      if (pPillEl) pPillEl.textContent = `週期 ${avgCycleLen} 天`;
+
+      const todayStr = getTodayStr();
+      const ymPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      titleEl.textContent = `${calYear} 年 ${calMonth + 1} 月`;
+
+      const monthTxs = allTransactions.filter(t => (t.date || '').startsWith(ymPrefix));
+      const monthEvents = allEvents.filter(ev => (ev.date || '').startsWith(ymPrefix));
+      const monthSpent = monthTxs.reduce((acc, t) => acc + (t.pending ? 0 : t.amount), 0);
+      sumEl.textContent = `本月 ${monthEvents.length} 個行程 · ${monthTxs.length} 筆足跡 (${formatMoney(monthSpent)}) ✨`;
+
+      const byDate = {};
+      monthTxs.forEach(t => {
+        if (!byDate[t.date]) byDate[t.date] = [];
+        byDate[t.date].push(t);
+      });
+
+      const eventsByDate = {};
+      monthEvents.forEach(ev => {
+        if (!eventsByDate[ev.date]) eventsByDate[ev.date] = [];
+        eventsByDate[ev.date].push(ev);
+      });
+
+      const firstDow = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDow; i++) {
+        cellsHtml += `<div class="h-12 rounded-2xl bg-souffle-bg/40"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${ymPrefix}-${String(d).padStart(2, '0')}`;
+        const items = byDate[dStr] || [];
+        const dayEvs = eventsByDate[dStr] || [];
+        const isSelected = dStr === selectedDateStr;
+        const isToday = dStr === todayStr;
+        const isPeriod = Boolean(periodLogs[dStr] && periodLogs[dStr].active);
+        const isPredicted = !isPeriod && predictedSet.has(dStr);
+
+        let indicatorHtml = '';
+        if (items.length > 0 || dayEvs.length > 0 || isPeriod) {
+          const hasPending = items.some(x => x.pending);
+          const hasPeiyun = items.some(x => x.payer === '佩筠');
+          const hasBenson = items.some(x => x.payer === 'Benson');
+          const dotColor = hasPeiyun && hasBenson ? 'bg-souffle-honey' : hasPeiyun ? 'bg-souffle-peach' : 'bg-souffle-sea';
+          indicatorHtml = `<div class="flex items-center justify-center gap-0.5 mt-0.5">
+            ${dayEvs.length > 0 ? '<span class="text-[9px] leading-none">🗓️</span>' : ''}
+            ${isPeriod ? '<span class="text-[9px] leading-none">🌸</span>' : ''}
+            ${items.length > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>` : ''}
+            ${hasPending ? '<span class="text-[8px] leading-none">✉️</span>' : ''}
+          </div>`;
+        }
+
+        let cellStyle = 'bg-white border-souffle-border text-souffle-cocoa font-bold';
+        if (isPeriod) {
+          cellStyle = 'bg-[#FFD6E2] border-[#E38B9E] text-[#B8576D] font-black shadow-xs';
+        } else if (dayEvs.length > 0 && !isToday) {
+          cellStyle = 'bg-[#F6F2FC] border-[#D4C5EB] text-souffle-cocoa font-black';
+        } else if (isPredicted) {
+          cellStyle = 'bg-souffle-peachSoft/50 border-dashed border-souffle-peach text-souffle-cocoa font-bold';
+        } else if (isToday) {
+          cellStyle = 'bg-souffle-honeySoft border-souffle-honey text-souffle-cocoa font-black';
+        }
+        if (isSelected) {
+          cellStyle += ' ring-2 ring-souffle-cocoa';
+        }
+
+        cellsHtml += `
+          <button onclick="selectCalendarDay('${dStr}')" class="h-12 rounded-2xl border flex flex-col items-center justify-center transition ${cellStyle}">
+            <span class="text-xs leading-none">${d}</span>
+            ${indicatorHtml}
+          </button>
+        `;
+      }
+      gridEl.innerHTML = cellsHtml;
+
+      // Update Selected Day Period Controls
+      const selPeriod = periodLogs[selectedDateStr];
+      const isSelPeriod = Boolean(selPeriod && selPeriod.active);
+      const toggleBtn = document.getElementById('btnTogglePeriodDay');
+      const flowBox = document.getElementById('periodFlowSelector');
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isSelPeriod ? '🌸 已標記生理期（點擊取消）' : '🌸 標記這天生理期';
+        toggleBtn.className = isSelPeriod
+          ? 'px-3 py-1.5 rounded-full bg-souffle-peach text-white text-xs font-black active:scale-95 transition'
+          : 'px-3 py-1.5 rounded-full bg-white border border-souffle-peach text-xs font-black text-souffle-peachDark active:scale-95 transition';
+      }
+      if (flowBox) {
+        flowBox.classList.toggle('hidden', !isSelPeriod);
+        if (isSelPeriod) {
+          const curFlow = selPeriod.flow || 'normal';
+          flowBox.querySelectorAll('.flow-btn').forEach(btn => {
+            const active = btn.getAttribute('data-flow') === curFlow;
+            btn.className = active
+              ? 'flow-btn px-2 py-0.5 rounded-full text-[10px] font-black bg-souffle-peach text-white'
+              : 'flow-btn px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-souffle-border text-souffle-cocoaSoft';
+          });
+        }
+      }
+
+      const dayItems = allTransactions.filter(t => t.date === selectedDateStr);
+      const dayEvents = allEvents.filter(ev => ev.date === selectedDateStr);
+      document.getElementById('selectedDayTitle').textContent = `📅 ${selectedDateStr} 的兩人小日常`;
+      document.getElementById('selectedDaySub').textContent =
+        (dayEvents.length > 0 || dayItems.length > 0)
+          ? `這天共有 ${dayEvents.length} 個行程、${dayItems.length} 筆花費足跡`
+          : '這天還沒有行程或記帳，點右上方按鈕新增吧 ✨';
+
+      // Render Scheduled Events for Selected Date
+      const evCountEl = document.getElementById('selectedDayEventCount');
+      const evListEl = document.getElementById('selectedDayEventList');
+      if (evCountEl) evCountEl.textContent = `${dayEvents.length} 個行程`;
+      if (evListEl) {
+        if (dayEvents.length === 0) {
+          evListEl.innerHTML = `<div class="p-3 rounded-2xl bg-[#F8F5FC] border border-dashed border-[#D8C9EE] text-center text-[11px] font-bold text-[#8572A6]">這天還沒有安排約會或待辦行程喔 🗓️</div>`;
+        } else {
+          evListEl.innerHTML = dayEvents.map(ev => {
+            const whoBadge = ev.who === '佩筠'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-souffle-peachSoft text-souffle-peachDark">🎀 佩筠</span>'
+              : ev.who === 'Benson'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-souffle-seaSoft text-souffle-seaDark">🧸 Benson</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#EDE5F8] text-[#6E5694]">👫 兩人約會</span>';
+
+            const delEvCtrl = pendingDeleteEventId === ev.id
+              ? `<button type="button" onclick="confirmDeleteEvent('${ev.id}')" class="px-2 py-0.5 rounded-full bg-[#DF8696] text-white text-[10px] font-black">確認</button>
+                 <button type="button" onclick="cancelDeleteEvent()" class="px-2 py-0.5 rounded-full bg-white text-[10px] font-bold text-souffle-cocoaSoft">取消</button>`
+              : `<button type="button" onclick="requestDeleteEvent('${ev.id}')" class="px-2 py-0.5 rounded-full bg-white border border-souffle-border text-[10px] font-bold text-[#C97686]">刪除</button>`;
+
+            return `
+              <div class="p-3 rounded-2xl bg-[#F6F2FC] border border-[#D9CCF0] flex items-start justify-between gap-2 transition ${ev.done ? 'opacity-65' : ''}">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <button type="button" onclick="toggleEventDone('${ev.id}', ${ev.done})" class="mt-0.5 w-5 h-5 rounded-full border-2 ${ev.done ? 'bg-[#987AC9] border-[#987AC9] text-white' : 'bg-white border-[#B69EE0] text-transparent'} flex items-center justify-center text-[10px] font-black shrink-0 transition">✓</button>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                      ${ev.time ? `<span class="px-2 py-0.5 rounded-full bg-white border border-[#D4C5EB] text-[10px] font-black text-[#6E5694]">⏰ ${escapeHtml(ev.time)}</span>` : ''}
+                      ${whoBadge}
+                    </div>
+                    <p class="text-xs font-black text-souffle-cocoa ${ev.done ? 'line-through' : ''}">${escapeHtml(ev.title)}</p>
+                    ${ev.note ? `<p class="text-[11px] font-bold text-souffle-cocoaSoft mt-0.5">📍 ${escapeHtml(ev.note)}</p>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="openEditEventModal('${ev.id}')" class="px-2 py-0.5 rounded-full bg-white border border-souffle-border text-[10px] font-bold text-souffle-cocoa">編輯</button>
+                  ${delEvCtrl}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const expCountEl = document.getElementById('selectedDayExpenseCount');
+      if (expCountEl) expCountEl.textContent = `${dayItems.length} 筆紀錄`;
+
+      const dayListEl = document.getElementById('selectedDayList');
+      if (dayItems.length === 0) {
+        dayListEl.innerHTML = `<div class="p-3.5 rounded-2xl bg-souffle-bg border border-dashed border-souffle-border text-center text-[11px] font-bold text-souffle-cocoaSoft">這天還沒有記帳紀錄，是不是去吃了隱藏版美食沒記到？🍰</div>`;
+      } else {
+        dayListEl.innerHTML = dayItems.map(t => {
+          const cat = classifyExpenseItem(t.title);
+          return `
+            <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-black text-souffle-cocoa truncate">${escapeHtml(t.title)}</p>
+                <p class="text-[10px] font-bold text-souffle-cocoaSoft">${cat.icon} ${cat.label} · ${t.payer}先付</p>
+              </div>
+              <span class="text-xs font-black ${t.pending ? 'text-amber-600' : 'text-souffle-peachDark'} shrink-0">${t.pending ? '✉️ 待補' : formatMoney(t.amount)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 7B. Schedule Events & LINE Message Export Functions
+    // =========================================================================
+    function openEventModalForSelectedDate() {
+      document.getElementById('editEventId').value = '';
+      document.getElementById('eventModalTitle').textContent = '🗓️ 新增兩人小行程';
+      document.getElementById('inputEventTitle').value = '';
+      document.getElementById('inputEventDate').value = selectedDateStr;
+      document.getElementById('inputEventTime').value = '19:00';
+      document.getElementById('inputEventNote').value = '';
+      selectEventWho('兩人約會');
+      document.getElementById('eventModal').classList.remove('hidden');
+      setTimeout(() => {
+        const el = document.getElementById('inputEventTitle');
+        if (el) el.focus();
+      }, 120);
+    }
+
+    function openEditEventModal(id) {
+      const ev = allEvents.find(x => x.id === id);
+      if (!ev) return;
+      document.getElementById('editEventId').value = ev.id;
+      document.getElementById('eventModalTitle').textContent = '✏️ 修改這筆小行程';
+      document.getElementById('inputEventTitle').value = ev.title;
+      document.getElementById('inputEventDate').value = ev.date || selectedDateStr;
+      document.getElementById('inputEventTime').value = ev.time || '';
+      document.getElementById('inputEventNote').value = ev.note || '';
+      selectEventWho(ev.who || '兩人約會');
+      document.getElementById('eventModal').classList.remove('hidden');
+    }
+
+    function closeEventModal() {
+      document.getElementById('eventModal').classList.add('hidden');
+    }
+
+    function selectEventWho(who) {
+      selectedEventWho = who;
+      const map = {
+        '兩人約會': document.getElementById('evWhoBoth'),
+        '佩筠': document.getElementById('evWhoPeiyun'),
+        'Benson': document.getElementById('evWhoBenson')
+      };
+      Object.entries(map).forEach(([key, btn]) => {
+        if (!btn) return;
+        if (key === who) {
+          btn.className = 'py-2 px-2 rounded-2xl border-2 border-[#B69EE0] bg-[#F3EEFA] text-[#6E5694] font-black text-xs transition';
+        } else {
+          btn.className = 'py-2 px-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition';
+        }
+      });
+    }
+
+    function saveScheduleEvent() {
+      const title = document.getElementById('inputEventTitle').value.trim();
+      if (!title) {
+        showToast('請輸入行程名稱喔 🗓️');
+        document.getElementById('inputEventTitle').focus();
+        return;
+      }
+      const date = document.getElementById('inputEventDate').value || selectedDateStr;
+      const time = document.getElementById('inputEventTime').value || '';
+      const note = document.getElementById('inputEventNote').value.trim();
+      const editId = document.getElementById('editEventId').value;
+
+      const payload = {
+        title,
+        date,
+        time,
+        who: selectedEventWho,
+        note,
+        timestamp: Date.now()
+      };
+
+      selectedDateStr = date;
+      const [yy, mm] = date.split('-').map(Number);
+      if (yy && mm) {
+        calYear = yy;
+        calMonth = mm - 1;
+      }
+
+      if (!eventsRef || editId.startsWith('demo_')) {
+        if (editId) {
+          const idx = allEvents.findIndex(x => x.id === editId);
+          if (idx !== -1) Object.assign(allEvents[idx], payload);
+        } else {
+          allEvents.push({ id: 'demo_ev_' + Date.now(), done: false, ...payload });
+        }
+        allEvents.sort((a, b) => (a.date.localeCompare(b.date)) || (a.time || '99:99').localeCompare(b.time || '99:99'));
+        closeEventModal();
+        renderCalendar();
+        showToast('🗓️ 已加入時光月曆行程！');
+        return;
+      }
+
+      if (editId) {
+        eventsRef.child(editId).update(payload).then(() => {
+          closeEventModal();
+          showToast('✨ 已更新這筆小行程！');
+        });
+      } else {
+        payload.done = false;
+        eventsRef.push(payload).then(() => {
+          closeEventModal();
+          showToast('🗓️ 已加入時光月曆行程！');
+        });
+      }
+    }
+
+    function toggleEventDone(id, currentDone) {
+      const nextDone = !currentDone;
+      if (!eventsRef || id.startsWith('demo_')) {
+        const ev = allEvents.find(x => x.id === id);
+        if (ev) ev.done = nextDone;
+        renderCalendar();
+        return;
+      }
+      eventsRef.child(id).update({ done: nextDone });
+    }
+
+    function requestDeleteEvent(id) {
+      pendingDeleteEventId = id;
+      renderCalendar();
+    }
+
+    function cancelDeleteEvent() {
+      pendingDeleteEventId = null;
+      renderCalendar();
+    }
+
+    function confirmDeleteEvent(id) {
+      pendingDeleteEventId = null;
+      if (!eventsRef || id.startsWith('demo_')) {
+        allEvents = allEvents.filter(x => x.id !== id);
+        renderCalendar();
+        showToast('🗑️ 已刪除該行程');
+        return;
+      }
+      eventsRef.child(id).remove().then(() => {
+        showToast('🗑️ 已刪除該行程');
+      });
+    }
+
+    function formatDateWithWeekday(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+      return `${m}/${d} (${weeks[dt.getDay()]})`;
+    }
+
+    function buildLineScheduleText(scope) {
+      let targetEvents = [];
+      let headerTitle = '';
+
+      if (scope === 'day') {
+        targetEvents = allEvents.filter(ev => ev.date === selectedDateStr);
+        headerTitle = `📅 佩筠 × Benson 行程表｜${formatDateWithWeekday(selectedDateStr)}`;
+      } else if (scope === 'week') {
+        const endStr = addDaysToDateStr(selectedDateStr, 6);
+        targetEvents = allEvents.filter(ev => ev.date >= selectedDateStr && ev.date <= endStr);
+        headerTitle = `📅 佩筠 × Benson 一週行程 (${formatDateWithWeekday(selectedDateStr)} ~ ${formatDateWithWeekday(endStr)})`;
+      } else {
+        const ymPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+        targetEvents = allEvents.filter(ev => (ev.date || '').startsWith(ymPrefix));
+        headerTitle = `📅 佩筠 × Benson ${calYear}年${calMonth + 1}月 幸福行程表`;
+      }
+
+      if (targetEvents.length === 0) {
+        return `${headerTitle}\n──────────────\n目前這個區間還沒有安排行程喔～\n一起來挑一天出去吃好吃的吧！🍰✨`;
+      }
+
+      const grouped = {};
+      targetEvents.forEach(ev => {
+        if (!grouped[ev.date]) grouped[ev.date] = [];
+        grouped[ev.date].push(ev);
+      });
+
+      const lines = [headerTitle, '──────────────'];
+      Object.keys(grouped).sort().forEach(dStr => {
+        lines.push(`\n🌸 ${formatDateWithWeekday(dStr)}`);
+        grouped[dStr].forEach(ev => {
+          const check = ev.done ? '✅' : '▫️';
+          const timePart = ev.time ? `${ev.time} ` : '';
+          const whoPart = ev.who && ev.who !== '兩人約會' ? ` [${ev.who}]` : '';
+          lines.push(`${check} ${timePart}${ev.title}${whoPart}`);
+          if (ev.note) {
+            lines.push(`   📍 ${ev.note}`);
+          }
+        });
+      });
+
+      lines.push('\n──────────────');
+      lines.push('💌 幸福發胖小本本自動整理');
+      return lines.join('\n');
+    }
+
+    function setLineExportScope(scope) {
+      lineExportScope = scope;
+      const btns = {
+        day: document.getElementById('expScopeDay'),
+        week: document.getElementById('expScopeWeek'),
+        month: document.getElementById('expScopeMonth')
+      };
+      Object.entries(btns).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === scope
+          ? 'py-1.5 px-2 rounded-xl bg-[#8A7766] text-white text-xs font-black shadow-pill transition'
+          : 'py-1.5 px-2 rounded-xl text-xs font-black text-souffle-cocoaSoft transition';
+      });
+
+      const formatted = buildLineScheduleText(scope);
+      const textarea = document.getElementById('lineExportTextarea');
+      const shareBtn = document.getElementById('lineShareDirectBtn');
+      if (textarea) textarea.value = formatted;
+      if (shareBtn) {
+        shareBtn.href = `https://line.me/R/share?text=${encodeURIComponent(formatted)}`;
+      }
+    }
+
+    function openLineExportModal(defaultScope = 'month') {
+      setLineExportScope(defaultScope);
+      document.getElementById('lineExportModal').classList.remove('hidden');
+    }
+
+    function closeLineExportModal() {
+      document.getElementById('lineExportModal').classList.add('hidden');
+    }
+
+    function copyLineExportText() {
+      const textarea = document.getElementById('lineExportTextarea');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 已複製 LINE 行程訊息！快去貼給另一半吧 💬');
+      } catch {
+        showToast('請長按上方文字框全選複製喔 ✨');
+      }
+    }
+
+    // =========================================================================
+    // 8. Two-Player Arcade Games (Dessert Minesweeper & Taiwanese Banqi 4x8)
+    // =========================================================================
+    let activeArcadeGame = 'mines';
+
+    function switchArcadeGame(game) {
+      activeArcadeGame = game;
+      const isMines = game === 'mines';
+      document.getElementById('gamePanelMines').classList.toggle('hidden', !isMines);
+      document.getElementById('gamePanelBanqi').classList.toggle('hidden', isMines);
+
+      document.getElementById('tabGameMines').className = isMines
+        ? 'py-2 px-3 rounded-xl bg-souffle-cocoa text-white text-xs font-black shadow-xs transition'
+        : 'py-2 px-3 rounded-xl text-souffle-cocoaSoft text-xs font-black transition';
+      document.getElementById('tabGameBanqi').className = !isMines
+        ? 'py-2 px-3 rounded-xl bg-souffle-cocoa text-white text-xs font-black shadow-xs transition'
+        : 'py-2 px-3 rounded-xl text-souffle-cocoaSoft text-xs font-black transition';
+
+      renderBaseView();
+    }
+
+    // --- Game A: Dessert Minesweeper ---
+    let mineSize = 7;
+    let mineTotal = 7;
+    let mineGrid = [];
+    let mineTapMode = 'reveal';
+    let mineGameOver = false;
+    let mineWon = false;
+    let mineFirstClick = true;
+    let mineSeconds = 0;
+    let mineTimerInterval = null;
+
+    function initMinesweeper(size = 7, mines = 7) {
+      mineSize = size;
+      mineTotal = mines;
+      mineGameOver = false;
+      mineWon = false;
+      mineFirstClick = true;
+      mineSeconds = 0;
+      clearInterval(mineTimerInterval);
+
+      const easyBtn = document.getElementById('mineDiffEasy');
+      const medBtn = document.getElementById('mineDiffMed');
+      if (easyBtn && medBtn) {
+        easyBtn.className = size === 7
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft';
+        medBtn.className = size === 9
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft';
+      }
+
+      mineGrid = Array.from({ length: size }, (_, r) =>
+        Array.from({ length: size }, (_, c) => ({
+          r, c, isMine: false, isRevealed: false, isFlagged: false, count: 0, waveDelay: 0
+        }))
+      );
+
+      const banner = document.getElementById('mineStatusBanner');
+      if (banner) banner.textContent = '🍰 避開隱藏的焦糖爆爆糖，把所有抹茶軟墊翻開吧！';
+      renderMinesweeperBoard();
+    }
+
+    function resetCurrentMinesweeper() {
+      initMinesweeper(mineSize, mineTotal);
+    }
+
+    function setMineTapMode(mode) {
+      mineTapMode = mode;
+      const revBtn = document.getElementById('btnMineModeReveal');
+      const flgBtn = document.getElementById('btnMineModeFlag');
+      if (revBtn && flgBtn) {
+        revBtn.className = mode === 'reveal'
+          ? 'py-2 rounded-2xl border-2 border-souffle-sea bg-souffle-seaSoft text-souffle-seaDark text-xs font-black flex items-center justify-center gap-1 transition'
+          : 'py-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft text-xs font-black flex items-center justify-center gap-1 transition';
+        flgBtn.className = mode === 'flag'
+          ? 'py-2 rounded-2xl border-2 border-souffle-peach bg-souffle-peachSoft text-souffle-peachDark text-xs font-black flex items-center justify-center gap-1 transition'
+          : 'py-2 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft text-xs font-black flex items-center justify-center gap-1 transition';
+      }
+    }
+
+    function placeMinesSafely(safeR, safeC) {
+      let placed = 0;
+      while (placed < mineTotal) {
+        const r = Math.floor(Math.random() * mineSize);
+        const c = Math.floor(Math.random() * mineSize);
+        if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
+        if (!mineGrid[r][c].isMine) {
+          mineGrid[r][c].isMine = true;
+          placed += 1;
+        }
+      }
+      for (let r = 0; r < mineSize; r++) {
+        for (let c = 0; c < mineSize; c++) {
+          if (mineGrid[r][c].isMine) continue;
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].isMine) cnt++;
+            }
+          }
+          mineGrid[r][c].count = cnt;
+        }
+      }
+    }
+
+    function revealMineCell(r, c, depth = 0) {
+      const cell = mineGrid[r][c];
+      if (cell.isRevealed || cell.isFlagged) return;
+      cell.isRevealed = true;
+      cell.waveDelay = Math.min(depth * 28, 320);
+      if (cell.count === 0 && !cell.isMine) {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize) {
+              revealMineCell(nr, nc, depth + 1);
+            }
+          }
+        }
+      }
+    }
+
+    function handleMineCellClick(r, c) {
+      if (mineGameOver || mineWon) return;
+      const cell = mineGrid[r][c];
+
+      if (mineTapMode === 'flag') {
+        if (!cell.isRevealed) {
+          cell.isFlagged = !cell.isFlagged;
+          renderMinesweeperBoard();
+        }
+        return;
+      }
+
+      if (cell.isFlagged || cell.isRevealed) return;
+
+      if (mineFirstClick) {
+        mineFirstClick = false;
+        placeMinesSafely(r, c);
+        mineTimerInterval = setInterval(() => {
+          mineSeconds = Math.min(999, mineSeconds + 1);
+          const tEl = document.getElementById('mineTimerText');
+          if (tEl) tEl.textContent = String(mineSeconds).padStart(3, '0');
+        }, 1000);
+      }
+
+      if (cell.isMine) {
+        mineGameOver = true;
+        clearInterval(mineTimerInterval);
+        mineGrid.forEach(row => row.forEach(item => { if (item.isMine) item.isRevealed = true; }));
+        document.getElementById('mineStatusBanner').textContent = '💥 咬到焦糖爆爆糖啦！點 🔄 再來一盤甜點';
+        showToast('💥 踩到爆爆糖啦！');
+      } else {
+        revealMineCell(r, c, 0);
+        const unrevealedSafe = mineGrid.flat().filter(x => !x.isMine && !x.isRevealed).length;
+        if (unrevealedSafe === 0) {
+          mineWon = true;
+          clearInterval(mineTimerInterval);
+          document.getElementById('mineStatusBanner').textContent = `🎉 甜點大師通關！只花 ${mineSeconds} 秒找出全部爆爆糖！`;
+          showToast('🎉 草莓抹茶踩地雷完美通關！');
+        }
+      }
+      renderMinesweeperBoard();
+    }
+
+    function renderMinesweeperBoard() {
+      const boardEl = document.getElementById('mineBoardGrid');
+      if (!boardEl || mineGrid.length === 0) return;
+
+      const flaggedCount = mineGrid.flat().filter(x => x.isFlagged).length;
+      const remEl = document.getElementById('mineRemainingCount');
+      const timEl = document.getElementById('mineTimerText');
+      if (remEl) remEl.textContent = String(Math.max(0, mineTotal - flaggedCount));
+      if (timEl) timEl.textContent = String(mineSeconds).padStart(3, '0');
+
+      const numColors = ['', 'text-[#5A93B8]', 'text-[#569473]', 'text-[#D66B80]', 'text-[#7B6FA8]', 'text-[#C28445]', 'text-[#4D9494]', 'text-[#9B6B9E]', 'text-[#6E5D4F]'];
+      boardEl.style.gridTemplateColumns = `repeat(${mineSize}, minmax(0, 1fr))`;
+
+      boardEl.innerHTML = mineGrid.flat().map(cell => {
+        if (!cell.isRevealed) {
+          return `
+            <button type="button" onclick="handleMineCellClick(${cell.r}, ${cell.c})" class="mine-tile-cover aspect-square rounded-2xl flex items-center justify-center text-sm font-black transition relative">
+              ${cell.isFlagged ? '<span class="mine-flag-anim text-base drop-shadow-xs">🚩</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-white/75"></span>'}
+            </button>
+          `;
+        }
+        if (cell.isMine) {
+          return `<div class="aspect-square rounded-2xl bg-gradient-to-br from-[#FFE0E6] to-[#FFC2CE] border-2 border-[#F095A7] flex items-center justify-center text-base shadow-xs"><span class="mine-bomb-anim">💣</span></div>`;
+        }
+        const winCls = mineWon ? 'mine-win-tile' : '';
+        return `
+          <div style="animation-delay: ${cell.waveDelay || 0}ms" class="mine-tile-open ${winCls} aspect-square rounded-2xl flex items-center justify-center text-xs sm:text-sm font-black ${numColors[cell.count] || ''}">
+            ${cell.count > 0 ? cell.count : (mineWon ? '🍓' : '')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Game B: Taiwanese Dark Chess (Banqi 4x8) ---
+    let banqiMode = 'ai';
+    let banqiCells = [];
+    let banqiTurn = null;
+    let banqiPlayerColor = null;
+    let banqiSelectedIdx = null;
+    let banqiLastFlippedIdx = null;
+    let banqiDeadRed = [];
+    let banqiDeadBlack = [];
+    let banqiWinner = null;
+
+    function setBanqiMode(mode) {
+      banqiMode = mode;
+      const aiBtn = document.getElementById('btnBanqiAi');
+      const pvpBtn = document.getElementById('btnBanqiPvp');
+      if (aiBtn && pvpBtn) {
+        aiBtn.className = mode === 'ai'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft';
+        pvpBtn.className = mode === 'pvp'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-souffle-peachSoft border border-souffle-peach text-souffle-peachDark'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-souffle-bg border border-souffle-border text-souffle-cocoaSoft';
+      }
+      initBanqi();
+    }
+
+    function initBanqi() {
+      const specs = [
+        { color: 'red', rank: 7, label: '帥', count: 1 },
+        { color: 'red', rank: 6, label: '仕', count: 2 },
+        { color: 'red', rank: 5, label: '相', count: 2 },
+        { color: 'red', rank: 4, label: '俥', count: 2 },
+        { color: 'red', rank: 3, label: '傌', count: 2 },
+        { color: 'red', rank: 2, label: '炮', count: 2 },
+        { color: 'red', rank: 1, label: '兵', count: 5 },
+        { color: 'black', rank: 7, label: '將', count: 1 },
+        { color: 'black', rank: 6, label: '士', count: 2 },
+        { color: 'black', rank: 5, label: '象', count: 2 },
+        { color: 'black', rank: 4, label: '車', count: 2 },
+        { color: 'black', rank: 3, label: '馬', count: 2 },
+        { color: 'black', rank: 2, label: '包', count: 2 },
+        { color: 'black', rank: 1, label: '卒', count: 5 }
+      ];
+
+      const deck = [];
+      specs.forEach(s => {
+        for (let i = 0; i < s.count; i++) {
+          deck.push({ color: s.color, rank: s.rank, label: s.label, revealed: false });
+        }
+      });
+
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+
+      banqiCells = deck;
+      banqiTurn = null;
+      banqiPlayerColor = null;
+      banqiSelectedIdx = null;
+      banqiLastFlippedIdx = null;
+      banqiDeadRed = [];
+      banqiDeadBlack = [];
+      banqiWinner = null;
+      renderBanqiBoard();
+    }
+
+    function canBanqiAttack(attacker, defender) {
+      if (!attacker || !defender || attacker.color === defender.color) return false;
+      if (attacker.rank === 2) return true;
+      if (attacker.rank === 1 && defender.rank === 7) return true;
+      if (attacker.rank === 7 && defender.rank === 1) return false;
+      return attacker.rank >= defender.rank;
+    }
+
+    function isValidBanqiMove(fromIdx, toIdx) {
+      const attacker = banqiCells[fromIdx];
+      const target = banqiCells[toIdx];
+      if (!attacker || !attacker.revealed) return false;
+      if (target && !target.revealed) return false;
+      if (target && target.color === attacker.color) return false;
+
+      const r1 = Math.floor(fromIdx / 4), c1 = fromIdx % 4;
+      const r2 = Math.floor(toIdx / 4), c2 = toIdx % 4;
+      const dist = Math.abs(r1 - r2) + Math.abs(c1 - c2);
+
+      if (attacker.rank === 2 && target !== null) {
+        if (r1 !== r2 && c1 !== c2) return false;
+        let between = 0;
+        if (r1 === r2) {
+          for (let c = Math.min(c1, c2) + 1; c < Math.max(c1, c2); c++) {
+            if (banqiCells[r1 * 4 + c] !== null) between++;
+          }
+        } else {
+          for (let r = Math.min(r1, r2) + 1; r < Math.max(r1, r2); r++) {
+            if (banqiCells[r * 4 + c1] !== null) between++;
+          }
+        }
+        return between === 1;
+      }
+
+      if (dist !== 1) return false;
+      if (target === null) return true;
+      return canBanqiAttack(attacker, target);
+    }
+
+    function checkBanqiWinner() {
+      const redAlive = banqiCells.some(c => c && c.color === 'red');
+      const blackAlive = banqiCells.some(c => c && c.color === 'black');
+      if (!redAlive) banqiWinner = 'black';
+      else if (!blackAlive) banqiWinner = 'red';
+    }
+
+    function executeBanqiMove(fromIdx, toIdx) {
+      const target = banqiCells[toIdx];
+      if (target) {
+        if (target.color === 'red') banqiDeadRed.push(target.label);
+        else banqiDeadBlack.push(target.label);
+      }
+      banqiCells[toIdx] = banqiCells[fromIdx];
+      banqiCells[fromIdx] = null;
+      banqiSelectedIdx = null;
+      checkBanqiWinner();
+      if (!banqiWinner) {
+        banqiTurn = banqiTurn === 'red' ? 'black' : 'red';
+      }
+    }
+
+    function triggerBanqiAiTurn() {
+      if (banqiMode !== 'ai' || banqiWinner || banqiTurn === banqiPlayerColor) return;
+      setTimeout(() => {
+        if (banqiWinner || banqiTurn === banqiPlayerColor) return;
+        const aiColor = banqiTurn;
+        const captures = [];
+        const moves = [];
+        const unrevealed = [];
+
+        for (let i = 0; i < 32; i++) {
+          const p = banqiCells[i];
+          if (!p) continue;
+          if (!p.revealed) {
+            unrevealed.push(i);
+          } else if (p.color === aiColor) {
+            for (let j = 0; j < 32; j++) {
+              if (isValidBanqiMove(i, j)) {
+                if (banqiCells[j]) captures.push({ from: i, to: j, score: banqiCells[j].rank });
+                else moves.push({ from: i, to: j });
+              }
+            }
+          }
+        }
+
+        if (captures.length > 0) {
+          captures.sort((a, b) => b.score - a.score);
+          executeBanqiMove(captures[0].from, captures[0].to);
+        } else if (unrevealed.length > 0 && (Math.random() < 0.72 || moves.length === 0)) {
+          const pick = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+          banqiCells[pick].revealed = true;
+          banqiLastFlippedIdx = pick;
+          banqiTurn = banqiPlayerColor;
+        } else if (moves.length > 0) {
+          const pick = moves[Math.floor(Math.random() * moves.length)];
+          executeBanqiMove(pick.from, pick.to);
+        } else if (unrevealed.length > 0) {
+          const pick = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+          banqiCells[pick].revealed = true;
+          banqiLastFlippedIdx = pick;
+          banqiTurn = banqiPlayerColor;
+        } else {
+          banqiWinner = banqiPlayerColor;
+        }
+        renderBanqiBoard();
+      }, 420);
+    }
+
+    function handleBanqiCellClick(idx) {
+      if (banqiWinner) return;
+      if (banqiMode === 'ai' && banqiTurn && banqiTurn !== banqiPlayerColor) return;
+
+      const cell = banqiCells[idx];
+
+      if (cell && !cell.revealed) {
+        cell.revealed = true;
+        banqiLastFlippedIdx = idx;
+        banqiSelectedIdx = null;
+        if (!banqiTurn) {
+          banqiPlayerColor = cell.color;
+          banqiTurn = cell.color === 'red' ? 'black' : 'red';
+        } else {
+          banqiTurn = banqiTurn === 'red' ? 'black' : 'red';
+        }
+        renderBanqiBoard();
+        triggerBanqiAiTurn();
+        return;
+      }
+
+      if (cell && cell.revealed && cell.color === banqiTurn) {
+        banqiLastFlippedIdx = null;
+        banqiSelectedIdx = banqiSelectedIdx === idx ? null : idx;
+        renderBanqiBoard();
+        return;
+      }
+
+      if (banqiSelectedIdx !== null && isValidBanqiMove(banqiSelectedIdx, idx)) {
+        banqiLastFlippedIdx = null;
+        executeBanqiMove(banqiSelectedIdx, idx);
+        renderBanqiBoard();
+        if (banqiWinner) {
+          showToast(`🎉 ${banqiWinner === 'red' ? '紅方' : '黑方'}獲勝！`);
+        } else {
+          triggerBanqiAiTurn();
+        }
+      }
+    }
+
+    function renderBanqiBoard() {
+      const boardEl = document.getElementById('banqiBoardGrid');
+      if (!boardEl || banqiCells.length === 0) return;
+
+      const playerTag = document.getElementById('banqiPlayerTag');
+      const turnBadge = document.getElementById('banqiTurnBadge');
+      if (playerTag && turnBadge) {
+        if (!banqiTurn) {
+          playerTag.textContent = '翻出第一顆木棋決定紅黑方';
+          turnBadge.textContent = '請先翻棋';
+          turnBadge.className = 'px-2.5 py-0.5 rounded-full bg-white border border-souffle-border text-souffle-cocoa';
+        } else if (banqiWinner) {
+          playerTag.textContent = `🏆 ${banqiWinner === 'red' ? '紅方' : '黑方'}取得勝利！`;
+          turnBadge.textContent = '對局結束';
+          turnBadge.className = 'px-2.5 py-0.5 rounded-full bg-souffle-honey text-souffle-cocoa';
+        } else {
+          if (banqiMode === 'ai') {
+            playerTag.textContent = `你執${banqiPlayerColor === 'red' ? '🔴 紅方' : '⚫ 黑方'} · 電腦執${banqiPlayerColor === 'red' ? '⚫ 黑方' : '🔴 紅方'}`;
+          } else {
+            playerTag.textContent = '佩筠 vs Benson 同機對決';
+          }
+          const isRedTurn = banqiTurn === 'red';
+          turnBadge.textContent = isRedTurn ? '🔴 輪到紅方' : '⚫ 輪到黑方';
+          turnBadge.className = isRedTurn
+            ? 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-300'
+            : 'px-2.5 py-0.5 rounded-full bg-slate-800 text-white';
+        }
+      }
+
+      const deadRedEl = document.getElementById('banqiDeadRed');
+      const deadBlackEl = document.getElementById('banqiDeadBlack');
+      if (deadRedEl) deadRedEl.textContent = banqiDeadRed.length > 0 ? banqiDeadRed.join(' ') : '無';
+      if (deadBlackEl) deadBlackEl.textContent = banqiDeadBlack.length > 0 ? banqiDeadBlack.join(' ') : '無';
+
+      boardEl.innerHTML = banqiCells.map((cell, idx) => {
+        const isSelected = banqiSelectedIdx === idx;
+        const canTarget = banqiSelectedIdx !== null && isValidBanqiMove(banqiSelectedIdx, idx);
+        const justFlipped = banqiLastFlippedIdx === idx;
+
+        if (!cell) {
+          return `
+            <button type="button" onclick="handleBanqiCellClick(${idx})" class="xiangqi-cell-slot aspect-square rounded-xl flex items-center justify-center transition ${canTarget ? 'ring-2 ring-emerald-500 bg-emerald-100/60' : ''}">
+              ${canTarget ? '<span class="w-3 h-3 rounded-full bg-emerald-500/85 shadow-xs animate-ping"></span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#8B5E34]/25"></span>'}
+            </button>
+          `;
+        }
+
+        if (!cell.revealed) {
+          return `
+            <button type="button" onclick="handleBanqiCellClick(${idx})" class="xiangqi-cell-slot aspect-square rounded-xl p-1 flex items-center justify-center transition">
+              <span class="wood-disc-back w-full h-full rounded-full flex items-center justify-center active:scale-90 transition">
+                <span class="w-[78%] h-[78%] rounded-full border border-amber-200/45 flex items-center justify-center text-amber-100/90 text-xs font-black">
+                  🐾
+                </span>
+              </span>
+            </button>
+          `;
+        }
+
+        const isRed = cell.color === 'red';
+        const discWrapAnim = isSelected ? 'piece-selected-float' : (justFlipped ? 'piece-flip-anim' : '');
+        return `
+          <button type="button" onclick="handleBanqiCellClick(${idx})" class="xiangqi-cell-slot aspect-square rounded-xl p-1 flex items-center justify-center transition ${canTarget ? 'bg-rose-200/55 ring-2 ring-rose-400' : ''}">
+            <span class="wood-disc-front ${discWrapAnim} w-full h-full rounded-full border-2 ${isSelected ? 'border-amber-500 ring-2 ring-amber-400' : canTarget ? 'border-rose-500' : isRed ? 'border-[#C84B47]' : 'border-[#3A434E]'} flex items-center justify-center transition">
+              <span class="w-[82%] h-[82%] rounded-full border-[1.5px] ${isRed ? 'border-[#C84B47]/75 text-[#C43B37]' : 'border-[#3A434E]/75 text-[#2C353F]'} flex items-center justify-center">
+                <span class="xiangqi-char text-lg sm:text-xl font-black leading-none">${cell.label}</span>
+              </span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBaseView() {
+      if (mineGrid.length === 0) initMinesweeper(7, 7);
+      if (banqiCells.length === 0) initBanqi();
+      renderMinesweeperBoard();
+      renderBanqiBoard();
+    }
+
+    // =========================================================================
+    // 9. Navigation & Modals
+    // =========================================================================
+    function switchTab(tab) {
+      ['home', 'calendar', 'base'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.className = 'nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-peachDark bg-souffle-peachSoft font-black transition';
+        } else {
+          navBtn.className = 'nav-btn flex-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-souffle-cocoaSoft font-bold transition';
+        }
+      });
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'base') renderBaseView();
+    }
+
+    function openEntryModal() {
+      document.getElementById('editTxId').value = '';
+      document.getElementById('entryModalTitle').textContent = '🍰 記下幸福發胖的一筆';
+      document.getElementById('inputItemName').value = '';
+      document.getElementById('inputAmount').value = '';
+      document.getElementById('inputDate').value = getTodayStr();
+      document.getElementById('calcModal').classList.add('hidden');
+      selectPayer('Benson');
+      selectSplit('AA');
+      updateAmountPreview();
+      updateLiveCategoryPreview();
+      document.getElementById('entryModal').classList.remove('hidden');
+      setTimeout(() => {
+        const nameInput = document.getElementById('inputItemName');
+        if (nameInput) nameInput.focus();
+      }, 120);
+    }
+
+    function openAddModalForSelectedDate() {
+      openEntryModal();
+      document.getElementById('inputDate').value = selectedDateStr;
+    }
+
+    function openEditModal(id) {
+      const tx = allTransactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editTxId').value = tx.id;
+      document.getElementById('entryModalTitle').textContent = '✏️ 修改這筆小日常';
+      document.getElementById('inputItemName').value = tx.title;
+      document.getElementById('inputAmount').value = tx.pending ? '' : String(tx.amount);
+      document.getElementById('inputDate').value = tx.date || getTodayStr();
+      document.getElementById('calcModal').classList.add('hidden');
+      selectPayer(tx.payer);
+      selectSplit(tx.split || 'AA');
+      updateAmountPreview();
+      updateLiveCategoryPreview();
+      document.getElementById('entryModal').classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entryModal').classList.add('hidden');
+    }
+
+    function selectPayer(payer) {
+      selectedPayer = payer;
+      const pBtn = document.getElementById('payerBtnPeiyun');
+      const bBtn = document.getElementById('payerBtnBenson');
+      if (payer === '佩筠') {
+        pBtn.className = 'py-2.5 px-3 rounded-2xl border-2 border-souffle-peach bg-souffle-peachSoft text-souffle-peachDark font-black text-xs flex items-center justify-center gap-1.5 transition';
+        bBtn.className = 'py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition';
+      } else {
+        bBtn.className = 'py-2.5 px-3 rounded-2xl border-2 border-souffle-sea bg-souffle-seaSoft text-souffle-seaDark font-black text-xs flex items-center justify-center gap-1.5 transition';
+        pBtn.className = 'py-2.5 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs flex items-center justify-center gap-1.5 transition';
+      }
+    }
+
+    function selectSplit(mode) {
+      selectedSplit = mode;
+      const hBtn = document.getElementById('splitBtnHalf');
+      const fBtn = document.getElementById('splitBtnFull');
+      if (mode === 'AA') {
+        hBtn.className = 'py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition';
+        fBtn.className = 'py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition';
+      } else {
+        fBtn.className = 'py-2 px-3 rounded-2xl border-2 border-souffle-honey bg-souffle-honeySoft text-souffle-cocoa font-black text-xs transition';
+        hBtn.className = 'py-2 px-3 rounded-2xl border border-souffle-border bg-white text-souffle-cocoaSoft font-black text-xs transition';
+      }
+    }
+
+    let calcExpr = '';
+
+    function toggleCalcPad() {
+      calcExpr = document.getElementById('inputAmount').value.trim();
+      syncCalcScreen();
+      document.getElementById('calcModal').classList.remove('hidden');
+    }
+
+    function closeCalcModal() {
+      document.getElementById('calcModal').classList.add('hidden');
+    }
+
+    function syncCalcScreen() {
+      document.getElementById('calcExprDisplay').textContent = calcExpr || '0';
+      const val = safeEvalMath(calcExpr);
+      document.getElementById('calcResultDisplay').textContent = formatMoney(val);
+    }
+
+    function calcAppend(ch) {
+      calcExpr += ch;
+      syncCalcScreen();
+    }
+
+    function calcClear() {
+      calcExpr = '';
+      syncCalcScreen();
+    }
+
+    function calcBackspace() {
+      calcExpr = calcExpr.slice(0, -1);
+      syncCalcScreen();
+    }
+
+    function safeEvalMath(expr) {
+      const clean = String(expr || '').replace(/[^0-9+\-*/.()]/g, '');
+      if (!clean) return 0;
+      try {
+        const val = Function('"use strict";return (' + clean + ')')();
+        return Number.isFinite(val) ? Math.max(0, Math.round(val)) : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function calcEvaluate() {
+      const res = safeEvalMath(calcExpr);
+      calcExpr = res > 0 ? String(res) : '';
+      syncCalcScreen();
+    }
+
+    function applyCalcToInput() {
+      const res = safeEvalMath(calcExpr);
+      document.getElementById('inputAmount').value = res > 0 ? String(res) : '';
+      updateAmountPreview();
+      closeCalcModal();
+    }
+
+    function updateAmountPreview() {
+      const val = safeEvalMath(document.getElementById('inputAmount').value);
+      document.getElementById('amountPreview').textContent = val > 0 ? `= ${formatMoney(val)}` : '✉️ 待補金額';
+    }
+
+    // =========================================================================
+    // 10. Firebase & Local Mutations
+    // =========================================================================
+    function saveTransaction() {
+      const title = document.getElementById('inputItemName').value.trim() || '美味小點心';
+      const amount = safeEvalMath(document.getElementById('inputAmount').value);
+      const date = document.getElementById('inputDate').value || getTodayStr();
+      const editId = document.getElementById('editTxId').value;
+      const isPending = amount <= 0;
+
+      const payload = {
+        title,
+        item: title,
+        amount,
+        payer: selectedPayer,
+        split: selectedSplit,
+        date,
+        pending: isPending,
+        settled: false,
+        timestamp: Date.now()
+      };
+
+      if (!txRef || editId.startsWith('demo_')) {
+        if (editId) {
+          const idx = allTransactions.findIndex(t => t.id === editId);
+          if (idx !== -1) Object.assign(allTransactions[idx], payload);
+        } else {
+          allTransactions.unshift({ id: 'demo_' + Date.now(), likes: 0, ...payload });
+        }
+        closeEntryModal();
+        renderAll();
+        showToast(isPending ? '✉️ 已存入待補小紙條！' : '🍰 幸福發胖紀錄 +1！');
+        return;
+      }
+
+      if (editId) {
+        txRef.child(editId).update({
+          title: payload.title,
+          item: payload.item,
+          amount: payload.amount,
+          payer: payload.payer,
+          split: payload.split,
+          date: payload.date,
+          pending: payload.pending
+        }).then(() => {
+          closeEntryModal();
+          showToast('✨ 已更新這筆小日常！');
+        });
+      } else {
+        payload.likes = 0;
+        txRef.push(payload).then(() => {
+          closeEntryModal();
+          showToast(isPending ? '✉️ 已存入待補小紙條！' : '🍰 幸福發胖紀錄 +1！');
+        });
+      }
+    }
+
+    function cheerTx(id, currentLikes) {
+      if (!txRef || id.startsWith('demo_')) {
+        const tx = allTransactions.find(t => t.id === id);
+        if (tx) tx.likes = (Number(tx.likes) || 0) + 1;
+        renderAll();
+        showToast('💖 收到你的愛心攻擊！');
+        return;
+      }
+      txRef.child(id).update({ likes: (Number(currentLikes) || 0) + 1 });
+      showToast('💖 收到你的愛心攻擊！');
+    }
+
+    function requestDeleteTx(id) {
+      pendingDeleteId = id;
+      renderTxList();
+    }
+
+    function cancelDeleteTx() {
+      pendingDeleteId = null;
+      renderTxList();
+    }
+
+    function confirmDeleteTx(id) {
+      pendingDeleteId = null;
+      if (!txRef || id.startsWith('demo_')) {
+        allTransactions = allTransactions.filter(t => t.id !== id);
+        renderAll();
+        showToast('🗑️ 已刪除該筆紀錄');
+        return;
+      }
+      txRef.child(id).remove().then(() => {
+        showToast('🗑️ 已刪除該筆紀錄');
+      });
+    }
+
+    function openPendingModal() {
+      const container = document.getElementById('pendingListContainer');
+      const pendings = allTransactions.filter(t => t.pending);
+      if (pendings.length === 0) {
+        container.innerHTML = `<p class="text-xs font-bold text-center text-souffle-cocoaSoft py-4">太棒了！所有待補小紙條都清空囉 ✨</p>`;
+      } else {
+        container.innerHTML = pendings.map(tx => `
+          <div class="p-3 rounded-2xl bg-souffle-bg border border-souffle-border">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-black text-souffle-cocoa">${escapeHtml(tx.title)}</span>
+              <span class="text-[10px] font-bold text-souffle-cocoaSoft">${tx.payer} · ${tx.date}</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="quickPendingInput_${tx.id}" type="number" inputmode="numeric" placeholder="輸入金額" class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-souffle-border text-xs font-black text-souffle-cocoa" />
+              <button onclick="quickFillPending('${tx.id}')" class="px-3 py-1.5 rounded-xl bg-souffle-peach text-white text-xs font-black">補上</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('pendingModal').classList.remove('hidden');
+    }
+
+    function closePendingModal() {
+      document.getElementById('pendingModal').classList.add('hidden');
+    }
+
+    function quickFillPending(id) {
+      const inp = document.getElementById(`quickPendingInput_${id}`);
+      const val = Math.round(Number(inp?.value || 0));
+      if (val <= 0) {
+        showToast('請輸入大於 0 的金額喔');
+        return;
+      }
+      if (!txRef || id.startsWith('demo_')) {
+        const tx = allTransactions.find(t => t.id === id);
+        if (tx) { tx.amount = val; tx.pending = false; }
+        renderAll();
+        showToast('✨ 補帳成功！天秤已重新平衡');
+        if (allTransactions.filter(t => t.pending).length === 0) closePendingModal();
+        else openPendingModal();
+        return;
+      }
+      txRef.child(id).update({ amount: val, pending: false }).then(() => {
+        showToast('✨ 補帳成功！天秤已重新平衡');
+        setTimeout(() => {
+          if (allTransactions.filter(t => t.pending).length === 0) closePendingModal();
+          else openPendingModal();
+        }, 250);
+      });
+    }
+
+    function openSettleModal() {
+      const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      if (unsettled.length === 0) {
+        showToast('目前沒有待結算的帳目喔 🌸');
+        return;
+      }
+      document.getElementById('settleSummaryText').textContent =
+        `本輪共有 ${unsettled.length} 筆消費（${currentDiffSummaryText}）。確認結算清零並開啟第 ${settlementLogs.length + 2} 輪日常嗎？`;
+      document.getElementById('settleModal').classList.remove('hidden');
+    }
+
+    function closeSettleModal() {
+      document.getElementById('settleModal').classList.add('hidden');
+    }
+
+    function confirmSettlement() {
+      const unsettled = allTransactions.filter(t => !t.settled && !t.pending && t.amount > 0);
+      const roundNo = settlementLogs.length + 1;
+      const diffText = currentDiffSummaryText;
+
+      if (!txRef || unsettled.some(t => t.id.startsWith('demo_'))) {
+        unsettled.forEach(t => { t.settled = true; });
+        settlementLogs.unshift({ title: `第 ${roundNo} 關 · 心有靈犀通關`, summary: diffText, count: unsettled.length, date: getTodayStr(), timestamp: Date.now() });
+        closeSettleModal();
+        renderAll();
+        showToast(`🎉 第 ${roundNo} 輪結算清零完成！`);
+        return;
+      }
+
+      const updates = {};
+      unsettled.forEach(t => {
+        updates[`${t.id}/settled`] = true;
+      });
+
+      txRef.update(updates).then(() => {
+        if (logsRef) {
+          logsRef.push({
+            title: `第 ${roundNo} 關 · 心有靈犀通關`,
+            summary: diffText,
+            count: unsettled.length,
+            date: getTodayStr(),
+            timestamp: Date.now()
+          });
+        }
+        closeSettleModal();
+        showToast(`🎉 第 ${roundNo} 輪結算清零完成！`);
+      });
+    }
+
+    // =========================================================================
+    // 11. Master Render & Boot
+    // =========================================================================
+    function renderAll() {
+      renderTransferSummary();
+      if (currentFilter === 'stats') {
+        renderCategoryStats();
+      } else {
+        renderTxList();
+      }
+      if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+        renderCalendar();
+      }
+      if (!document.getElementById('view-base').classList.contains('hidden')) {
+        renderBaseView();
+      }
+    }
+
+    initFirebaseSync();
+    renderAll();
+  </script>
+</body>
+</html>
